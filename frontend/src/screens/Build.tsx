@@ -14,12 +14,13 @@
  * - No vibrate, setTone, or playEarcon in the form
  * - Feel mounts the unchanged Explore screen with scene, announced (work summary), drivers, onBack
  * - Leaving Feel returns to the form with pins preserved and speaks build.backToForm
- * - Speaks build.feelSmall once when Feel canvas scale is under 352 (pinSpacingOk is false), measuring real canvas
+ * - Speaks build.feelSmall once when the drawn scale (canvas side minus 2 * VIEW_INSET_PX) is under 352 (pinSpacingOk is false), measuring real canvas
  * - Hand in displays hand-in panel with share link, not-checked point list, and Copy button
  */
 
 import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type JSX } from 'react';
 import type { DiagramScene } from '../core/scene';
+import { VIEW_INSET_PX } from '../core/geometry';
 import type { Drivers } from '../drivers';
 import { canFeel, canHandIn, describeWork, handInList, pinSpacingOk, pinsOf } from '../core/pegboard';
 import { joinAnnouncements } from '../flow/explore';
@@ -56,6 +57,15 @@ function buildAnnounced(scene: DiagramScene): string {
   const summary = describeWork(scene);
   const parts = summary.lines.map((l) => tf(l.key, stringifyParams(l.params)));
   return joinAnnouncements(parts);
+}
+
+/**
+ * The side of the square the diagram is really drawn in. Explore keeps VIEW_INSET_PX on each side
+ * (core/geometry.ts), so pin spacing is judged on this, not on the canvas side (task 93.3).
+ */
+export function drawnScale(canvasSide: number): number {
+  if (!Number.isFinite(canvasSide)) return 0;
+  return Math.max(0, canvasSide - 2 * VIEW_INSET_PX);
 }
 
 function getCanvasScale(): number {
@@ -164,7 +174,8 @@ export function Build({
         }
       }
 
-      if (scale > 0 && !pinSpacingOk(scale) && !hasSpokenFeelSmallRef.current) {
+      // Judge the drawn scale (canvas side less the inset on both sides), not the canvas side.
+      if (scale > 0 && !pinSpacingOk(drawnScale(scale)) && !hasSpokenFeelSmallRef.current) {
         hasSpokenFeelSmallRef.current = true;
         drivers.speech.speak(t('build.feelSmall'), LANG_BCP47[getLang()]);
       }

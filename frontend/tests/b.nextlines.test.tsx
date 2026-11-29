@@ -13,7 +13,7 @@ import type { DiagramScene } from '../src/core/scene';
 import type { SavedDiagram } from '../src/core/savedDiagrams';
 import { MemoryDiagramStore, type Drivers } from '../src/drivers';
 import { joinAnnouncements } from '../src/flow/explore';
-import { hostEntryAnnouncement } from '../src/flow/host';
+import { hostEntryAnnouncement, withAskBoxNext } from '../src/flow/host';
 import { savedEntryAnnouncement } from '../src/flow/saved';
 import { setLang, t, type Lang } from '../src/i18n';
 import { Correct } from '../src/screens/Correct';
@@ -159,23 +159,27 @@ describe('Saved diagrams entry (53.24b)', () => {
     await view.unmount();
   });
 
-  it('empty list: heading and notice, and no "choose a saved diagram" line', async () => {
+  it.each(LANGS)('empty list: heading, notice, then the empty next step, once (%s)', async (lang) => {
+    setLang(lang);
     const store = new MemoryDiagramStore();
     const { drivers, speak } = makeDrivers(store);
     const view = await mount(
       createElement(SavedDiagrams, { diagramStore: store, speech: drivers.speech, onOpen: vi.fn(), onBack: vi.fn() }),
     );
     const spoken = lines(speak);
-    expect(spoken[spoken.length - 1]).toBe(joinAnnouncements([t('saved.heading'), t('saved.empty')]));
+    expect(spoken[spoken.length - 1]).toBe(
+      joinAnnouncements([t('saved.heading'), t('saved.empty'), t('host.saved.emptyNext')]),
+    );
+    expect(spoken.filter((l) => l.includes(t('host.saved.emptyNext')))).toHaveLength(1);
     expect(spoken.some((l) => l.includes(t('host.saved.next')))).toBe(false);
     await view.unmount();
   });
 
-  it('savedEntryAnnouncement leaves out the next step for empty and error views', () => {
-    for (const phase of ['empty', 'error'] as const) {
-      const text = savedEntryAnnouncement({ phase, entries: [], announcement: 'notice' });
-      expect(text).toBe(joinAnnouncements([t('saved.heading'), 'notice']));
-    }
+  it('savedEntryAnnouncement leaves out the next step for error views, and gives empty its own', () => {
+    const err = savedEntryAnnouncement({ phase: 'error', entries: [], announcement: 'notice' });
+    expect(err).toBe(joinAnnouncements([t('saved.heading'), 'notice']));
+    const empty = savedEntryAnnouncement({ phase: 'empty', entries: [], announcement: 'notice' });
+    expect(empty).toBe(joinAnnouncements([t('saved.heading'), 'notice', t('host.saved.emptyNext')]));
     const list = savedEntryAnnouncement({ phase: 'list', entries: [], announcement: 'one. two' });
     expect(list).toBe(joinAnnouncements([t('saved.heading'), t('host.saved.next'), 'one. two']));
   });
@@ -210,5 +214,25 @@ describe('Ask (53.24d)', () => {
     for (const key of ['ask.errorUnsupported', 'ask.errorEmpty', 'ask.errorNoSpeech']) {
       expect(t(key)).toMatch(/box below the diagram/);
     }
+  });
+});
+
+describe('Ask box opens (53.24d, task 93.3)', () => {
+  it.each(LANGS)('host.ask.next joins the entry line once when the box is open (%s)', (lang) => {
+    setLang(lang);
+    const entry = 'Triangle. Drag one finger.';
+    const out = withAskBoxNext(entry, true);
+    expect(out).toBe(joinAnnouncements([entry, t('host.ask.next')]));
+    expect(out.split(t('host.ask.next'))).toHaveLength(2);
+    expect(withAskBoxNext(entry, false)).toBe(entry);
+  });
+
+  it.each(LANGS)('the new empty-list key exists, differs from the list line, and has no joke (%s)', (lang) => {
+    setLang(lang);
+    const line = t('host.saved.emptyNext');
+    expect(line).not.toBe('host.saved.emptyNext');
+    expect(line.trim()).not.toBe('');
+    expect(line).not.toBe(t('host.saved.next'));
+    expect(line).not.toMatch(/ha ?ha|joke/i);
   });
 });

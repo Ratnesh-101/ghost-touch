@@ -659,6 +659,7 @@ const en: Record<string, string> = {
   'host.teach.next': 'Choose Add point or Add edge, or press Load to open a diagram.',
   'host.build.next': 'Choose x and y on the sliders, then press Pin.',
   'host.saved.next': 'Choose a saved diagram to open, or press Back to return.',
+  'host.saved.emptyNext': 'Press Back, then take a photo or try a sample. It is saved here.',
   'host.settings.next': 'Choose your language and speech speed, or press Close when done.',
   'host.raw.next': 'Drag one finger to feel the rough outlines, or press Back to try another image.',
 };
@@ -1273,6 +1274,7 @@ const hi: Record<string, string> = {
   'host.teach.next': 'बिंदु जोड़ें या किनारा जोड़ें चुनें, या आरेख खोलने के लिए लोड दबाएं।',
   'host.build.next': 'स्लाइडर पर x और y चुनें, फिर पिन दबाएं।',
   'host.saved.next': 'खोलने के लिए कोई सहेजा गया आरेख चुनें, या वापस जाने के लिए बैक दबाएं।',
+  'host.saved.emptyNext': 'बैक दबाएं, फिर फोटो लें या नमूना आज़माएं। वह यहां सहेजा जाएगा।',
   'host.settings.next': 'अपनी भाषा और बोलने की गति चुनें, या पूरा होने पर बंद करें दबाएं।',
   'host.raw.next': 'कच्ची रूपरेखा महसूस करने के लिए एक उंगली खींचें, या दूसरी छवि आज़माने के लिए बैक दबाएं।',
 };
@@ -1888,6 +1890,7 @@ const gu: Record<string, string> = {
   'host.teach.next': 'બિંદુ ઉમેરો અથવા કાંઠો ઉમેરો પસંદ કરો, અથવા આકૃતિ ખોલવા માટે લોડ દબાવો.',
   'host.build.next': 'સ્લાઇડર પર x અને y પસંદ કરો, પછી પિન કરો દબાવો.',
   'host.saved.next': 'ખોલવા માટે કોઈ સેવ કરેલી આકૃતિ પસંદ કરો, અથવા પાછા જવા માટે બેક દબાવો.',
+  'host.saved.emptyNext': 'બેક દબાવો, પછી ફોટો લો અથવા નમૂનો અજમાવો. તે અહીં સેવ થશે.',
   'host.settings.next': 'તમારી ભાષા અને વાણી ગતિ પસંદ કરો, અથવા પૂર્ણ થાય ત્યારે બંધ કરો દબાવો.',
   'host.raw.next': 'કાચી રૂપરેખા અનુભવવા માટે એક આંગળી ખેંચો, અથવા બીજી ઇમેજ અજમાવવા માટે બેક દબાવો.',
 };

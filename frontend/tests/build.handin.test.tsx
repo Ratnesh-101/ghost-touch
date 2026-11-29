@@ -22,7 +22,8 @@ import { MemoryDiagramStore, type Drivers } from '../src/drivers';
 import * as clipboardDriver from '../src/drivers/clipboard';
 import { initialBuildHistory, pressPin, pressStitch, pressUndo } from '../src/flow/build';
 import { getLang, LANG_BCP47, t, tf } from '../src/i18n';
-import { Build } from '../src/screens/Build';
+import { VIEW_INSET_PX } from '../src/core/geometry';
+import { Build, drawnScale } from '../src/screens/Build';
 import * as shareCodec from '../src/share/codec';
 import { decodeShare, ShareError } from '../src/share/codec';
 import { setupRigEnv, teardownRigEnv } from './support/exploreRig';
@@ -240,6 +241,49 @@ describe('Ghost Hand Build Hand-in (Lane hi14)', () => {
     });
   });
 
+  it.each([
+    { side: 400, small: false },
+    { side: 399, small: true },
+    { side: 352, small: true },
+    { side: 20, small: true },
+  ])('judges pin spacing on the drawn scale: canvas  px, small = ', async ({ side, small }) => {
+    const origInnerWidth = window.innerWidth;
+    const origInnerHeight = window.innerHeight;
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 900 });
+    Object.defineProperty(window, 'innerHeight', { writable: true, configurable: true, value: 900 });
+    const origRect = HTMLCanvasElement.prototype.getBoundingClientRect;
+    HTMLCanvasElement.prototype.getBoundingClientRect = vi.fn(() => ({
+      width: side,
+      height: side,
+      top: 0,
+      left: 0,
+      right: side,
+      bottom: side,
+      x: 0,
+      y: 0,
+      toJSON: () => {},
+    }));
+    try {
+      await withTestBuild((rig) => {
+        pinAt(rig, 3, 3);
+        rig.speak.mockClear();
+        act(() => rig.button(t('build.feel')).click());
+        expect(rig.root().getAttribute('data-mode')).toBe('feel');
+        const spoke = rig.speak.mock.calls.some((c: unknown[]) => c[0] === t('build.feelSmall'));
+        expect(spoke).toBe(small);
+      });
+    } finally {
+      HTMLCanvasElement.prototype.getBoundingClientRect = origRect;
+      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: origInnerWidth });
+      Object.defineProperty(window, 'innerHeight', { writable: true, configurable: true, value: origInnerHeight });
+    }
+  });
+
+  it('drawnScale is the canvas side less the inset on both sides, never negative', () => {
+    expect(drawnScale(400)).toBe(400 - 2 * VIEW_INSET_PX);
+    expect(drawnScale(10)).toBe(0);
+    expect(drawnScale(Number.NaN)).toBe(0);
+  });
   it('measures real canvas in Feel mode and speaks build.feelSmall on a 360x800 phone with 328px canvas', async () => {
     const origInnerWidth = window.innerWidth;
     const origInnerHeight = window.innerHeight;
@@ -269,7 +313,7 @@ describe('Ghost Hand Build Hand-in (Lane hi14)', () => {
         // Mode changed to feel
         expect(rig.root().getAttribute('data-mode')).toBe('feel');
 
-        // Spoke build.feelSmall because measured canvas scale (328) < 352
+        // Spoke build.feelSmall because the drawn scale (328 - 2 * 24 = 280) < 352
         expect(rig.speak).toHaveBeenCalledWith(t('build.feelSmall'), LANG_BCP47[getLang()]);
       });
     } finally {
