@@ -38,6 +38,11 @@ export function isGuideEnvOn(): boolean {
   return import.meta.env.VITE_FEATURE_GUIDE === '1';
 }
 
+/** Ghost Hunt on Walk (Requirement 55): env only, no Settings switch. ON only when exactly "1". */
+export function isHuntEnvOn(): boolean {
+  return import.meta.env.VITE_FEATURE_HUNT === '1';
+}
+
 export function isShareEnvOn(): boolean {
   return import.meta.env.VITE_FEATURE_SHARE === '1';
 }
