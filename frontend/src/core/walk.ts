@@ -42,6 +42,9 @@ const RIGHT_ANGLE_DRAWN_TOLERANCE_DEG = 8;
 /** A right angle in a fact counts within this many degrees of 90. */
 const RIGHT_ANGLE_FACT_TOLERANCE_DEG = 0.5;
 
+/** Most steps in one Ghost hunt (Requirement 55). */
+export const HUNT_MAX_STEPS = 3;
+
 /** Every i18n key the walk can ask for. The lane words them in en, hi and gu. */
 export const WALK_KEYS = [
   'walk.start',
@@ -76,6 +79,15 @@ export const WALK_KEYS = [
   'walk.unit.km',
   'walk.unit.in',
   'walk.unit.ft',
+  'walk.hunt.intro',
+  'walk.hunt.prompt.vertex',
+  'walk.hunt.prompt.longest',
+  'walk.hunt.prompt.rightAngle',
+  'walk.hunt.prompt.tallest',
+  'walk.hunt.prompt.shortest',
+  'walk.hunt.found',
+  'walk.hunt.done',
+  'walk.hunt.none',
 ] as const;
 
 export type WalkKey = (typeof WALK_KEYS)[number];
@@ -127,7 +139,7 @@ export interface WalkTurn {
   anchor: WalkAnchor;
 }
 
-export type WalkKind = 'pythagoras' | 'barDifference' | 'longestSide' | 'curveShape';
+export type WalkKind = 'pythagoras' | 'barDifference' | 'longestSide' | 'curveShape' | 'hunt';
 
 export interface Walk {
   kind: WalkKind;
@@ -297,6 +309,17 @@ function lengthOf(scene: DiagramScene, pts: Map<string, Point>, seg: Segment, pf
   return found;
 }
 
+/** The one printed length of a segment as { value, unit }, or 
+ull (see lengthOf). Used by Ghost hunt (Requirement 55.3.3). */
+export function printedSideLength(scene: DiagramScene, seg: Segment, pf: ParsedFactsResult): { value: number; unit: string } | null {
+  try {
+    const l = lengthOf(scene, pointMap(scene), seg, pf);
+    return l === null ? null : { value: l.value, unit: l.unit };
+  } catch {
+    return null;
+  }
+}
+
 function sceneAspect(scene: DiagramScene): number {
   const a = scene.aspect;
   return typeof a === 'number' && Number.isFinite(a) && a > 0 ? a : 1;
@@ -383,6 +406,14 @@ function nameSet(scene: DiagramScene): Set<string> {
   return out;
 }
 
+const HUNT_KEY_PREFIX = 'walk.hunt.';
+
+/** A hunt speaks only walk.hunt.* keys, and no other kind may speak one. Returns 'key' on a mismatch. */
+function huntKeyMismatch(l: unknown, isHunt: boolean): WalkReason | null {
+  if (!isObj(l) || typeof l.key !== 'string') return null;
+  return l.key.startsWith(HUNT_KEY_PREFIX) === isHunt ? null : 'key';
+}
+
 function checkLine(l: unknown, allowNumbers: boolean): WalkReason | null {
   if (!isObj(l) || typeof l.key !== 'string' || !isObj(l.params)) return 'shape';
   if (!KEY_SET.has(l.key)) return 'key';
@@ -408,7 +439,11 @@ export function validateWalk(scene: unknown, walk: unknown): WalkValidation {
     if (!isObj(walk) || !Array.isArray(walk.steps)) return { ok: false, reason: 'shape' };
     const steps = walk.steps as unknown[];
     if (steps.length < 1 || steps.length > WALK_MAX_STEPS) return { ok: false, reason: 'shape' };
-    if (!['pythagoras', 'barDifference', 'longestSide', 'curveShape'].includes(String(walk.kind))) {
+    if (!['pythagoras', 'barDifference', 'longestSide', 'curveShape', 'hunt'].includes(String(walk.kind))) {
+      return { ok: false, reason: 'shape' };
+    }
+    const isHunt = walk.kind === 'hunt';
+    if (isHunt && (steps.length > HUNT_MAX_STEPS || walk.turn !== undefined || walk.conclusion !== undefined)) {
       return { ok: false, reason: 'shape' };
     }
 
@@ -417,11 +452,17 @@ export function validateWalk(scene: unknown, walk: unknown): WalkValidation {
       if (!isObj(raw) || !Array.isArray(raw.numbers)) return { ok: false, reason: 'shape' };
       const bad = checkLine(raw.find, false) ?? checkLine(raw.say, true);
       if (bad !== null) return { ok: false, reason: bad };
+      const wrongKey = huntKeyMismatch(raw.find, isHunt) ?? huntKeyMismatch(raw.say, isHunt);
+      if (wrongKey !== null) return { ok: false, reason: wrongKey };
+      if (isHunt && raw.numbers.length > 0) return { ok: false, reason: 'number' };
+      if (isHunt && Object.values((raw.say as WalkLine).params).some((v) => typeof v === 'number')) {
+        return { ok: false, reason: 'number' };
+      }
     }
     const turn = walk.turn;
     if (turn !== undefined) {
       if (!isObj(turn) || typeof turn.name !== 'string') return { ok: false, reason: 'shape' };
-      const bad = checkLine(turn.prompt, false);
+      const bad = checkLine(turn.prompt, false) ?? huntKeyMismatch(turn.prompt, isHunt);
       if (bad !== null) return { ok: false, reason: bad };
     }
 
@@ -792,11 +833,21 @@ export function startWalk(
     if (!Number.isFinite(t) || !validateWalk(scene, walk).ok) return { state: initialWalkState(), effects: [] };
     return {
       state: { phase: 'find', walk, index: 0, lastActivity: t },
-      effects: [speak(line('walk.intro', { count: walk.steps.length })), speak(walk.steps[0]!.find)],
+      effects: [speak(introLine(walk)), speak(walk.steps[0]!.find)],
     };
   } catch {
     return { state: initialWalkState(), effects: [] };
   }
+}
+
+/** The opening line: a hunt has its own, every other kind speaks walk.intro. */
+function introLine(walk: Walk): WalkLine {
+  return line(walk.kind === 'hunt' ? 'walk.hunt.intro' : 'walk.intro', { count: walk.steps.length });
+}
+
+/** The closing line, chosen by kind. */
+function closingLine(walk: Walk): WalkLine {
+  return walk.kind === 'hunt' ? line('walk.hunt.done', { count: walk.steps.length }) : line('walk.done');
 }
 
 const none = (state: WalkState): { state: WalkState; effects: WalkEffect[] } => ({ state, effects: [] });
@@ -858,7 +909,7 @@ function reduce(state: WalkState, rawInput: WalkInput): { state: WalkState; effe
     if (state.phase === 'find') return stay(s, [speak(walk.steps[state.index]!.find)]);
     if (state.phase === 'said') return stay(s, [speak(walk.steps[state.index]!.say)]);
     if (state.phase === 'turn' && walk.turn) return stay(s, [speak(walk.turn.prompt)]);
-    return stay(s, [speak(line('walk.done'))]);
+    return stay(s, [speak(closingLine(walk))]);
   }
 
   if (input.kind === 'next') {
@@ -887,6 +938,10 @@ function reduce(state: WalkState, rawInput: WalkInput): { state: WalkState; effe
       const step = walk.steps[state.index]!;
       if (!anchorReached(step.anchor, target, finger, view)) return stay({ ...state, lastActivity });
       const lastStep = state.index === walk.steps.length - 1;
+      if (lastStep && !walk.turn && walk.kind === 'hunt') {
+        // the found line ends with the way to the next one, so the last find speaks only the closing line
+        return stay({ phase: 'done', walk, lastActivity }, [speak(closingLine(walk))]);
+      }
       if (lastStep && !walk.turn) return stay({ phase: 'done', walk, lastActivity }, [speak(step.say), speak(line('walk.done'))]);
       return stay({ phase: 'said', walk, index: state.index, lastActivity }, [speak(step.say)]);
     }
