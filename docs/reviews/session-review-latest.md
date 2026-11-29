@@ -1,21 +1,18 @@
-# Session review (Kiro)
-Verdict: SHIP
+﻿# Session review (latest)
+Reviewer: Kiro | Verdict: SHIP
 
-Scope: task 94 follow-up (walk anchors and e2e helpers on the inset viewport).
-
-## Kiro-owned files touched in this session
-- `frontend/src/core/walkAnchor.ts`: one import and one call changed to `makeInsetViewport`. Still pure (no DOM, React or browser API, no `any`).
-- `frontend/tests/walkAnchor.prop.test.ts` (P170): existing cases moved to the inset mapping; one new property (400 runs) and one pinned example. Mutation-checked: reverting the fix fails both.
+## Scope
+Kiro-owned files changed: `.kiro/specs/ghost-touch/requirements.md` (new Requirement 53.25), `.kiro/specs/ghost-touch/tasks.md` (new line 93.3b, ticked). No change to `frontend/src/core/**`, `*.prop.test.ts`, `backend/`, or any `_temp` stub.
 
 ## Checks
-1. Architecture: pass. Core stays pure; e2e helper lives in `e2e/support/`.
-2. Haptic values: unchanged. `git diff` on `frontend/src/core` shows only `geometry.ts` (adds `VIEW_INSET_PX`, `makeInsetViewport`, from task 94) and `walkAnchor.ts`. Hit radii 22 and 14 are untouched.
-3. Property tests: P170 runs 250 and 400 cases through `runs()`. I did not re-audit P1 to P13 this session; the full vitest run was green (270 files).
-4. TEMP stubs: no `TEMP-STUB` in `core/`, no `frontend/src/_temp`.
-5. tasks.md: I did not edit it. The working copy has an uncommitted change (task 94 work from an earlier lane); this follow-up is not recorded there.
+1. Architecture: no browser API added to core. New code is in `flow/host.ts`, `flow/saved.ts`, `screens/Build.tsx`, `App.tsx`. OK.
+2. Haptic values: `core/hapticEngine.ts` untouched (git diff empty). OK.
+3. Property tests: none edited. A grep finds one `numRuns` below 200 in `frontend/tests/*.prop.test.ts`. It predates this session and is not investigated here.
+4. TEMP stubs: none in `frontend/src/_temp`.
+5. tasks.md: 93.3b is ticked and backed by tests (`b.nextlines.test.tsx`, `build.handin.test.tsx`). Parent 93.3 stays open on purpose.
 
 ## Findings
-| # | Severity | Where | Problem | Fix |
-|---|---|---|---|---|
-| 1 | LOW | `screens/Build.tsx` feelSmall | Compares full canvas side to `pinSpacingOk` (352), but Explore now draws 48 px smaller | Decide whether to use `side - 48`; owner/lane decision |
-| 2 | LOW | `.kiro/agents/*.json` | Large uncommitted diffs not from this session | Review separately before committing |
+- Fixed during review: `requirements.md` had its line endings rewritten to CRLF by my edit (883-line diff). I restored LF; the diff is now the 2 added lines plus a trailing-newline change.
+- Not covered: no test runs App with `canListen = false`; the Ask-line wiring is untested beyond `withAskBoxNext`. Not tried on a phone or TalkBack.
+- Hindi and Gujarati for `host.saved.emptyNext` are machine-written and need a native speaker.
+- `.kiro/agents/*.json` show as modified in git status; I did not edit them.

@@ -39,6 +39,7 @@ import {
   pushSavedEntry,
   replaceSavedEntry,
 } from './drivers/navigation';
+import { withAskBoxNext } from './flow/host';
 import { capturePrompt } from './flow/start';
 import {
   exploreAnnouncement,
@@ -315,6 +316,9 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   const lastSavedDiagramId = useRef<string | null>(null);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
 
+  // Explore opens the typing box at once when the browser cannot listen (task 93.3, Req 53.24d).
+  const askBoxNext = (entry: string): string => withAskBoxNext(entry, drivers.speech.canListen === false);
+
   const makeExploreAnnounced = useCallback((baseAnnounced: string): string => {
     const err = pendingStorageError.current;
     pendingStorageError.current = null;
@@ -486,7 +490,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
         buildFeel.current = false;
         if (step.next === 'explore' && lastExploreScene.current) {
           const scene = lastExploreScene.current;
-          const announced = exploreAnnouncement(scene, 'ai');
+          const announced = askBoxNext(exploreAnnouncement(scene, 'ai'));
           drivers.speech.speak(announced, LANG_BCP47[currentLang]);
           setView({ screen: 'explore', scene, announced });
         } else if (step.next === 'capture') {
@@ -532,7 +536,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
         }
         correctDirty.current = false;
         leaveCorrectEntry();
-        const baseAnnounced = exploreAnnouncement(scene, 'ai');
+        const baseAnnounced = askBoxNext(exploreAnnouncement(scene, 'ai'));
         drivers.speech.speak(baseAnnounced, LANG_BCP47[currentLang]);
         setView({
           screen: 'explore',
@@ -703,12 +707,8 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     lastSavedDiagramId.current = null;
     const verifyMode: VerifyMode = source === 'sample' ? 'sample' : mode;
     const resolvedRawReason = mode === 'raw' ? mapRawReason(rawReason) : undefined;
-    const baseAnnounced = exploreAnnouncement(
-      scene,
-      mode,
-      verifyMode,
-      undefined,
-      resolvedRawReason,
+    const baseAnnounced = askBoxNext(
+      exploreAnnouncement(scene, mode, verifyMode, undefined, resolvedRawReason),
     );
     drivers.speech.speak(baseAnnounced, LANG_BCP47[currentLang]);
     setView({
@@ -843,7 +843,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     const lead = overview.length > 0 ? overview : title;
     const base = joinAnnouncements([lead, t('host.explore.next'), t('explore.backHint')]);
     const caveat = verifyCaveatForScene(scene, 'ai');
-    const baseAnnounced = caveat ? joinAnnouncements([base, caveat]) : base;
+    const baseAnnounced = askBoxNext(caveat ? joinAnnouncements([base, caveat]) : base);
     drivers.speech.speak(baseAnnounced, LANG_BCP47[currentLang]);
     setView({
       screen: 'explore',
@@ -858,7 +858,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     clearHash();
     if (lastExploreScene.current) {
       const scene = lastExploreScene.current;
-      const baseAnnounced = exploreAnnouncement(scene, 'ai');
+      const baseAnnounced = askBoxNext(exploreAnnouncement(scene, 'ai'));
       drivers.speech.speak(baseAnnounced, LANG_BCP47[currentLang]);
       setView({
         screen: 'explore',

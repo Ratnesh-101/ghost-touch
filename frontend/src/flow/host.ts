@@ -44,6 +44,16 @@ export function hostEntryAnnouncement(screen: HostScreen, ...lead: readonly stri
   return joinAnnouncements([...lead, t(hostNextKey(screen))]);
 }
 
+/**
+ * Requirement 53.24d (amended, task 93.3): WHEN Explore opens with the typing box already open
+ * (the browser cannot listen), no error line has said so, so `host.ask.next` joins the entry
+ * utterance. One utterance, never a second `speak()`. When the box is closed the entry line is
+ * returned unchanged.
+ */
+export function withAskBoxNext(entry: string, boxOpen: boolean): string {
+  return boxOpen ? joinAnnouncements([entry, t(hostNextKey('ask'))]) : entry;
+}
+
 export interface HostFlow {
   /**
    * The spoken error line for one failure. Counts the failure first, so the second failure in a

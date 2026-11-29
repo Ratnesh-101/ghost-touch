@@ -56,6 +56,11 @@ export function savedEntryAnnouncement(view: SavedLoadView): string {
   if (view.phase === 'list') {
     return joinAnnouncements([t('saved.heading'), t(hostNextKey('saved')), view.announcement]);
   }
+  if (view.phase === 'empty') {
+    // Requirement 53.24b (amended, task 93.3): an empty list gets its own next step, not the
+    // "choose a saved diagram" line.
+    return joinAnnouncements([t('saved.heading'), view.announcement, t('host.saved.emptyNext')]);
+  }
   return joinAnnouncements([t('saved.heading'), view.announcement]);
 }
 
