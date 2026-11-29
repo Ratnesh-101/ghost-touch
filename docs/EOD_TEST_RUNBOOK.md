@@ -61,3 +61,8 @@ Run `docs/PHONE_TEST.md` Step 22.
 ## H. Live Playwright result (2026-11-28, run by Opus 5.5 against the live site)
 Report: `docs/reports/live-test-2026-11-28.md`. All 9 areas pass: Start and greeting, three samples, Back and next-step lines, offline PWA, Hindi and Gujarati (no overflow at 200% font), typed Ask (AB = 5 cm, BC = 3 cm) with a forced-failure joke then plain line, one real upload (AI mode in about 41 s on a cold start), no page errors, 251 KB on throttled 4G.
 Those four issues were fixed in commits 71717d6 and 914b960 (canvas inset so photo corners are whole, Build next-step line, Settings close wording, warm-up ping once per session). Re-verified: tsc clean, vitest 3449 passed, Playwright 220 passed. Please re-check on the phone after Vercel redeploys: take a real photo and confirm all corners show whole dots and labels, and that Walk me through (Planchette) still lands on the right corner. Still open and minor: Build's `feelSmall` check uses the full canvas side while Explore now draws 48 px smaller.
+
+## I. Ghost Hunt (new, flag OFF in production) added 2026-11-29
+Feature flag `VITE_FEATURE_HUNT` is unset on Vercel, so judges see no change. Do NOT set it in Vercel before you have run Step 23 in `docs/PHONE_TEST.md`.
+To try it on your phone: run a local or Vercel preview build with `VITE_FEATURE_HUNT=1` (for example `VITE_FEATURE_HUNT=1 npm run dev -- --host` over HTTPS), open the triangle sample and tap "Ghost hunt".
+Verified by Claude Code: tsc clean, vitest 272 files / 3485 passed, Playwright 222 passed with the flag off, and the Hunt e2e 2 of 2 passed with the flag on. Not tried on a real phone or TalkBack. Hindi and Gujarati text is machine-written.
