@@ -17,7 +17,7 @@ Use Chrome on your OnePlus over HTTPS, in a fresh tab, on the live URL (not loca
 1. Start screen: tap. Pass: vibrates once, speaks a greeting and the next step, and Capture opens.
 2. Samples, eyes closed: triangle, sine, bars. Pass: line buzz, corner "bzzzz-tap" with the label spoken, quiet after a corner, theremin rises and falls on the sine.
 3. Ask by voice on the triangle: "How long is AB?" Pass: an answer naming 5 cm (the sample has AB = 5 cm, BC = 3 cm, AC = 4 cm). Also try "How long is BC?" and expect 3 cm. Then "What colour is it?" Pass: "I don't know from this diagram."
-4. Ask error path: turn mobile data off, then Ask. Pass: a short funny clause then a clear action, and focus moves to the typing box. Ask again. Pass: the second error has no joke.
+4. Ask error path: turn mobile data off, then Ask. Pass: the plain action comes first, then at most one short joke clause, and focus moves to the typing box. Ask again. Pass: the second error has no joke.
 5. Real photo of a printed textbook triangle. Pass: AI mode within about 30 s, and "reading" is spoken while you wait. Then a messy photo. Pass: Raw Mode outlines, no crash.
 6. Airplane mode: open a sample. Pass: it works. Reload while offline. Pass: still works (PWA).
 7. Install as PWA from the Chrome menu and open it.

@@ -1,0 +1,12 @@
+﻿
+ RUN  v5.1.2 C:/Users/Admin/Downloads/ghost-touch-main/ghost-touch-main/frontend
+
+
+ Test Files  272 passed (272)
+      Tests  3487 passed | 1 todo (3488)
+   Start at  00:28:49
+   Duration  211.44s (transform 50%, import 40%, tests 6%, environment 4%)
+
+    Isolate  272 workers spawned ┬╖ ~2.01s startup each (spawn + environment, per file)
+             at least ~15.62s faster with isolate: false ΓÇö reuses workers across files instead of one per file
+
