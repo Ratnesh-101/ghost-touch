@@ -17,7 +17,7 @@
  */
 import { act, createElement, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyDraft, pin, stitchInOrder } from '../src/core/pegboard';
 import type { DiagramScene } from '../src/core/scene';
 import { MemoryDiagramStore, type Drivers } from '../src/drivers';
@@ -51,8 +51,17 @@ interface BuildRig {
   spoken: () => string[];
 }
 
+/**
+ * Loaded once in `beforeAll` (real timers, 60 s budget), not inside each test. The dynamic import
+ * pulls in Build and everything it imports that the static imports above do not; on a loaded
+ * machine that cold transform can take longer than the 5000 ms default test timeout, which failed
+ * exactly the 7 tests that call `withBuild` (lane F2). Same guard as q2.round5 and z3.appMergedFixes.
+ */
+let BuildScreen: ComponentType<BuildProps> | null = null;
+
 async function withBuild(body: (rig: BuildRig) => Promise<void> | void): Promise<void> {
-  const Build = await loadBuild();
+  if (BuildScreen === null) throw new Error('Build was not loaded in beforeAll');
+  const Build = BuildScreen;
   const speak = vi.fn();
   const vibrate = vi.fn(() => true);
   const setTone = vi.fn();
@@ -144,6 +153,9 @@ function pinAt(rig: BuildRig, gx: number, gy: number): void {
 const isDisabled = (b: HTMLButtonElement): boolean => b.disabled || b.getAttribute('aria-disabled') === 'true';
 
 describe('task 86: Requirement 52 oracles (lanes C-screen, C-wire, C-hand-in)', () => {
+  beforeAll(async () => {
+    BuildScreen = await loadBuild();
+  }, 60_000);
   beforeEach(setupRigEnv);
   afterEach(teardownRigEnv);
 

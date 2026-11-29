@@ -18,6 +18,7 @@ const JOKE_KEYS = [
   'ask.errorTimeout',
   'ask.errorBusy',
   'ask.errorServer',
+  'ask.errorServerUnreachable',
   'ask.errorBadResponse',
   'capture.error',
   'capture.errorBusy',
