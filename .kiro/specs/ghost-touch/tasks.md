@@ -786,6 +786,7 @@ Properties P1–P13 validate the core contracts via fast-check and Hypothesis.
   - [x] 93.2 `flow/host.ts` (per-flow tracker over `core/hostPolicy.ts`) wired in `flow/ask.ts` and `flow/capture.ts`; `warmBackend()` on app start; `host.*.next` spoken on Explore, Raw Mode, Back to Start and Capture, and when Teach, Build and Saved open
   - [x] 93.3a Next-step lines on Correct, Teach, Saved diagrams and Settings (Requirement 53.24; `hostEntryAnnouncement` and `savedEntryAnnouncement` build one utterance per screen; App no longer speaks `saved.heading`; tests in `tests/b.nextlines.test.tsx`, e2e in `e2e/host.guide.spec.ts`; evidence in `docs/kiro-evidence/b-next-lines.md`). Ask: decision recorded in 53.24d, no code. Nothing tried on a phone or with TalkBack
   - [ ] 93.3 Still open (93.3a closed the next-step lines): `leave` of the ask flow from the Explore shell; save-flow jokes; W9 to W14
+  - [x] 93.3b Ask box next step on Explore entry, next step for an EMPTY Saved list (key host.saved.emptyNext, en/hi/gu, machine-translated rows in docs/user-test/translation-review.*), and Build eelSmall judged on the drawn scale (Requirement 53.25; tests in 	ests/b.nextlines.test.tsx and 	ests/build.handin.test.tsx; evidence in docs/kiro-evidence/b-open-items.md). 93.3 itself stays open: leave of the ask flow, save-flow jokes and W9 to W14 are not done
   - [x] 93.5 Requirement 53.19 to 53.23 written first; fixes for the four defects of `docs/reports/wb-playwright-probe.md` (Build one utterance, Correct intro once, Raw notice not a live region while speaking, Teach Back to Capture) and the minor items (debug line behind `showDebug`, Settings spoken title); tests in `frontend/tests/b.speech.test.tsx`; evidence in `docs/kiro-evidence/b-speech.md`
   - [x] 93.4 Gate (`tsc --noEmit` 0 errors, `vitest run` 267 files / 3419 tests passed); evidence in `docs/kiro-evidence/b-host.md`; no commit made (wa-index)
   - _Requirements: 53.*_
@@ -795,3 +796,17 @@ Properties P1–P13 validate the core contracts via fast-check and Hypothesis.
   - [x] 94.3 D2 Build speaks `host.build.next`; D3 `lab.settings.closed` wording; D4 `warmBackendOncePerSession`; tests updated where the old wording was asserted
   - [x] 94.4 Gate (`tsc --noEmit`, `vitest run`); evidence in `docs/kiro-evidence/b-live-fixes.md`; no commit made
   - _Requirements: 54.*_
+
+## Ghost Hunt on Walk (Requirement 55; spec written before the code)
+> Spec text only in task 95.1 (lane L0). Do not edit `screens/`, `flow/`, `i18n/`, `App.tsx`, `hitTest.ts`, `hapticEngine.ts`, `core/walkAnchor.ts`, `.kiro/agents` or any tuned value in the core task. Core half: `core/hunt.ts` and the named extension of `core/walk.ts` (Requirement 55.6). The Explore button, the flag helper and the strings are an agy lane (95.6). Numbers checked: Requirement 55, task 95 and P199 to P203 were free. Not tried on a phone (Requirement 55.12).
+
+- [ ] 95. Ghost Hunt on Walk (Requirement 55)
+  - [x] 95.1 Requirement 55, design section and P199 to P203 written before any code (lane L0, this entry)
+  - [x] 95.2 `core/hunt.ts` (`huntWalk`, `huntAnchorPoint`, `isFairAnchor`, `HUNT_KEYS`, `HUNT_I18N_KEYS`) and the extension of `core/walk.ts` (kind `hunt`, key check by kind, hunt intro, auto-advance, hunt stop and closing lines); pure, named exports, no `any`, total; old walk kinds untouched
+  - [ ] 95.3 Properties P199 to P202 in `frontend/tests/hunt.prop.test.ts` (250 to 400 runs), with the pre-task-95 record of old walk output stored as a fixture for P201(b); each property mutation-checked and the mutants recorded in the BUILD_LOG (suggested mutants: fairness skipped at scale 200, machine id allowed, `<` for `<=` on the 22 px test, "strictly" turned into "at least", the not-to-scale skip removed, `walk.intro` used for a hunt, an old kind touched)
+  - [ ] 95.4 P203 in `frontend/tests/hunt.i18n.oracle.test.ts` as `it.fails` until 95.6
+  - [ ] 95.5 Explore oracles H1 to H7 in `frontend/tests/explore.hunt.oracle.test.tsx`, `it.fails` until 95.6
+  - [ ] 95.6 Lane (agy, not Kiro; starts after 95.2 and 95.3 are committed): `isHuntEnvOn()` in `config/features.ts`; the "Ghost hunt" button in `screens/Explore.tsx` behind `VITE_FEATURE_HUNT` only (no Settings switch, no storage key); one `WalkState` slot, mutual exclusion with "Walk me through", silent stop of the other; `hunt.none` spoken and shown; `hunt.*` strings in `en`, `hi` and `gu` (hi and gu machine-written) and rows in `docs/user-test/translation-review.csv` and `.md`; `.env.example` gets `VITE_FEATURE_HUNT=` (empty); removes `.fails` from P203 and H1 to H7
+  - [ ] 95.7 Phone-test rows added to `docs/PHONE_TEST.md` (owner runs them): a hunt on the triangle sample and on the bar chart sample, the same hunt with TalkBack on, the "no hunt" sentence on the sine sample and in Raw Mode, starting a walk during a hunt, a lift during a sentence; results recorded before any tick of 95
+  - [ ] 95.8 Gate (`tsc --noEmit`, `vitest run`, `npm run build`); BUILD_LOG entry (tool = Kiro for 95.1 to 95.5); no commit unless the owner asks
+  - _Requirements: 55.*_
