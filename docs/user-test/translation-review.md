@@ -903,3 +903,20 @@ Hindi and Gujarati are plain and joke-free on purpose. Please check they read na
 | `host.saved.emptyNext (spoken)` | Press Back, then take a photo or try a sample. It is saved here. | बैक दबाएं, फिर फोटो लें या नमूना आज़माएं। वह यहां सहेजा जाएगा। | બેક દબાવો, પછી ફોટો લો અથવા નમૂનો અજમાવો. તે અહીં સેવ થશે. | | | | Task 93.3 (Requirement 53.24b); next step for an EMPTY saved list; machine-translated Hindi & Gujarati, plain and joke-free |
 | `host.settings.next (spoken)` | Choose your language and speech speed, or press Close when done. | अपनी भाषा और बोलने की गति चुनें, या पूरा होने पर बंद करें दबाएं। | તમારી ભાષા અને વાણી ગતિ પસંદ કરો, અથવા પૂર્ણ થાય ત્યારે બંધ કરો દબાવો. | | | | Lane H-copy (task 92.5); settings next step; machine-translated Hindi & Gujarati |
 | `host.raw.next (spoken)` | Drag one finger to feel the rough outlines, or press Back to try another image. | कच्ची रूपरेखा महसूस करने के लिए एक उंगली खींचें, या दूसरी छवि आज़माने के लिए बैक दबाएं। | કાચી રૂપરેખા અનુભવવા માટે એક આંગળી ખેંચો, અથવા બીજી ઇમેજ અજમાવવા માટે બેક દબાવો. | | | | Lane H-copy (task 92.5); raw next step; machine-translated Hindi & Gujarati |
+
+---
+
+## 32. Ghost Hunt on Walk (`walk.hunt.*`, `hunt.start`, Requirement 55, Lane L2)
+
+| Key | English | Hindi | Gujarati | Hindi OK? | Gujarati OK? | Better wording | Notes |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `walk.hunt.intro (spoken)` | Ghost hunt. I hid {count} things in this picture. Find each one with your finger. | घोस्ट हंट। मैंने इस चित्र में {count} चीजें छिपाई हैं। अपनी उंगली से प्रत्येक को ढूंढें। | ગોસ્ટ હન્ટ. મેં આ આકૃતિમાં {count} વસ્તુઓ છુપાવી છે. તમારી આંગળીથી દરેકને શોધો. | | | | keep {count}; Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.prompt.vertex (spoken)` | Hunt for corner {name}. | कोना {name} ढूंढें। | ખૂણો {name} શોધો. | | | | keep {name}; Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.prompt.longest (spoken)` | Hunt for the side that is drawn longest. | उस भुजा को ढूंढें जो सबसे लंबी खींची गई है। | તે બાજુ શોધો જે સૌથી લાંબી દોરેલી છે. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.prompt.rightAngle (spoken)` | Hunt for the corner that looks like a right angle in the drawing. | उस कोने को ढूंढें जो चित्र में समकोण जैसा दिखता है। | તે ખૂણો શોધો જે આકૃતિમાં કાટખૂણા જેવો દેખાય છે. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.prompt.tallest (spoken)` | Hunt for the bar that is drawn tallest. | उस बार को ढूंढें जो सबसे ऊंचा खींचा गया है। | તે સ્તંભ શોધો જે સૌથી ઊંચો દોરેલો છે. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.prompt.shortest (spoken)` | Hunt for the bar that is drawn shortest. | उस बार को ढूंढें जो सबसे छोटा खींचा गया है। | તે સ્તંભ શોધો જે સૌથી નીચો દોરેલો છે. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.found (spoken)` | You caught {name}. Say next step for the next one. | आपने {name} को पकड़ लिया। अगले के लिए अगला कदम कहें। | તમે {name} ને પકડી લીધું. આગળના માટે આગળનું પગલું બોલો. | | | | keep {name}; Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.done (spoken)` | You caught all {count}. Tap Ghost hunt to play again. | आपने सभी {count} को पकड़ लिया। फिर से खेलने के लिए घोस्ट हंट पर टैप करें। | તમે બધા {count} ને પકડી લીધા. ફરી રમવા માટે ગોસ્ટ હન્ટ પર ટેપ કરો. | | | | keep {count}; Lane L2 (Requirement 55); machine-translated, native review pending |
+| `walk.hunt.none (spoken)` | There is no hunt for this picture. | इस चित्र के लिए कोई हंट नहीं है। | આ આકૃતિ માટે કોઈ હન્ટ નથી. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
+| `hunt.start` | Ghost hunt | घोस्ट हंट | ગોસ્ટ હન્ટ | | | | Lane L2 (Requirement 55); Ghost hunt button; machine-translated, native review pending |

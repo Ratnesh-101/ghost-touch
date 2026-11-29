@@ -613,6 +613,20 @@ const en: Record<string, string> = {
   'walk.unit.in': 'inches',
   'walk.unit.ft': 'feet',
 
+  // Ghost Hunt on Walk (Requirement 55, Lane L2)
+  'walk.hunt.intro':
+    'Ghost hunt. I hid {count} things in this picture. Find each one with your finger.',
+  'walk.hunt.prompt.vertex': 'Hunt for corner {name}.',
+  'walk.hunt.prompt.longest': 'Hunt for the side that is drawn longest.',
+  'walk.hunt.prompt.rightAngle':
+    'Hunt for the corner that looks like a right angle in the drawing.',
+  'walk.hunt.prompt.tallest': 'Hunt for the bar that is drawn tallest.',
+  'walk.hunt.prompt.shortest': 'Hunt for the bar that is drawn shortest.',
+  'walk.hunt.found': 'You caught {name}. Say next step for the next one.',
+  'walk.hunt.done': 'You caught all {count}. Tap Ghost hunt to play again.',
+  'walk.hunt.none': 'There is no hunt for this picture.',
+  'hunt.start': 'Ghost hunt',
+
   // Ghost Hand Build screen (Lane hi12, Requirement 52)
   'build.open': 'Make my own graph',
   'build.title': 'Plot a graph',
@@ -1227,6 +1241,21 @@ const hi: Record<string, string> = {
   'walk.unit.km': 'किलोमीटर',
   'walk.unit.in': 'इंच',
   'walk.unit.ft': 'फ़ीट',
+
+  // Ghost Hunt on Walk (Requirement 55, Lane L2)
+  'walk.hunt.intro':
+    'घोस्ट हंट। मैंने इस चित्र में {count} चीजें छिपाई हैं। अपनी उंगली से प्रत्येक को ढूंढें।',
+  'walk.hunt.prompt.vertex': 'कोना {name} ढूंढें।',
+  'walk.hunt.prompt.longest': 'उस भुजा को ढूंढें जो सबसे लंबी खींची गई है।',
+  'walk.hunt.prompt.rightAngle':
+    'उस कोने को ढूंढें जो चित्र में समकोण जैसा दिखता है।',
+  'walk.hunt.prompt.tallest': 'उस बार को ढूंढें जो सबसे ऊंचा खींचा गया है।',
+  'walk.hunt.prompt.shortest': 'उस बार को ढूंढें जो सबसे छोटा खींचा गया है।',
+  'walk.hunt.found': 'आपने {name} को पकड़ लिया। अगले के लिए अगला कदम कहें।',
+  'walk.hunt.done':
+    'आपने सभी {count} को पकड़ लिया। फिर से खेलने के लिए घोस्ट हंट पर टैप करें।',
+  'walk.hunt.none': 'इस चित्र के लिए कोई हंट नहीं है।',
+  'hunt.start': 'घोस्ट हंट',
 
   // Ghost Hand Build screen (Lane hi12, Requirement 52)
   'build.open': 'मेरा अपना ग्राफ़ बनाएं',
@@ -1843,6 +1872,21 @@ const gu: Record<string, string> = {
   'walk.unit.km': 'કિલોમીટર',
   'walk.unit.in': 'ઇંચ',
   'walk.unit.ft': 'ફૂટ',
+
+  // Ghost Hunt on Walk (Requirement 55, Lane L2)
+  'walk.hunt.intro':
+    'ગોસ્ટ હન્ટ. મેં આ આકૃતિમાં {count} વસ્તુઓ છુપાવી છે. તમારી આંગળીથી દરેકને શોધો.',
+  'walk.hunt.prompt.vertex': 'ખૂણો {name} શોધો.',
+  'walk.hunt.prompt.longest': 'તે બાજુ શોધો જે સૌથી લાંબી દોરેલી છે.',
+  'walk.hunt.prompt.rightAngle':
+    'તે ખૂણો શોધો જે આકૃતિમાં કાટખૂણા જેવો દેખાય છે.',
+  'walk.hunt.prompt.tallest': 'તે સ્તંભ શોધો જે સૌથી ઊંચો દોરેલો છે.',
+  'walk.hunt.prompt.shortest': 'તે સ્તંભ શોધો જે સૌથી નીચો દોરેલો છે.',
+  'walk.hunt.found': 'તમે {name} ને પકડી લીધું. આગળના માટે આગળનું પગલું બોલો.',
+  'walk.hunt.done':
+    'તમે બધા {count} ને પકડી લીધા. ફરી રમવા માટે ગોસ્ટ હન્ટ પર ટેપ કરો.',
+  'walk.hunt.none': 'આ આકૃતિ માટે કોઈ હન્ટ નથી.',
+  'hunt.start': 'ગોસ્ટ હન્ટ',
 
   // Ghost Hand Build screen (Lane hi12, Requirement 52)
   'build.open': 'મારો પોતાનો આલેખ બનાવો',
