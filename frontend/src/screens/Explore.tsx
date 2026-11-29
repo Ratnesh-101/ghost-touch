@@ -32,7 +32,8 @@ import type { PulseKind } from '../drivers/haptics';
 import { leaveExploreEntry, onBack as subscribeBack, pushExploreEntry } from '../drivers/navigation';
 import { askErrorMessage, AskManager, LISTENING_BEEP_HZ, LISTENING_BEEP_MS, type AskOutcome } from '../flow/ask';
 import type { GuideTarget } from '../api/ask';
-import { isGuideActive } from '../config/features';
+import { isGuideActive, isHuntEnvOn } from '../config/features';
+import { huntWalk } from '../core/hunt';
 import { cappedDpr, reconcileCanvasBox, type CanvasBox } from '../flow/canvasSize';
 import { GuideController } from '../flow/guide';
 import { resolveTarget, type ResolvedTarget } from '../guide';
@@ -710,6 +711,9 @@ export function Explore({
   const isRawScene = isRaw ?? (scene.kind === 'unknown' || announced.includes(t('raw.announce')));
   const walk = useMemo(() => templateWalk(scene, { raw: isRawScene }), [scene, isRawScene]);
   const isWalkRunning = walkPhase !== 'idle' && walkPhase !== 'done';
+  const hunt = useMemo(() => (isHuntEnvOn() ? huntWalk(scene, { raw: isRawScene }) : null), [scene, isRawScene]);
+  const huntRunningRef = useRef<boolean>(false);
+  const activeWalk = walk ?? hunt;
 
   const deriveAnnouncement = useCallback((): string => {
     const mode = isRawScene ? 'raw' : verified ? 'shared' : 'ai';
@@ -1034,7 +1038,23 @@ export function Explore({
     }
   };
 
+  const handleStartHunt = (now = performance.now()): void => {
+    if (hunt === null) return;
+    clearWalkInterval();
+    walkRef.current = initialWalkState();
+    walkSpeechRef.current = false;
+    huntRunningRef.current = true;
+    const { state, effects } = startWalk(sceneRef.current, hunt, now);
+    walkRef.current = state;
+    syncWalkPhase(state.phase);
+    runWalkEffects(effects, now);
+    if (state.phase !== 'idle' && state.phase !== 'done') {
+      startWalkInterval();
+    }
+  };
+
   const handleStartWalk = (now = performance.now()): void => {
+    huntRunningRef.current = false;
     if (!walk) {
       speakWalkKey('walk.none', now);
       return;
@@ -1050,7 +1070,7 @@ export function Explore({
   };
 
   const handleWalkNext = (now = performance.now()): void => {
-    if (walk === null) {
+    if (activeWalk === null) {
       speakWalkKey('walk.none', now);
       return;
     }
@@ -1077,7 +1097,7 @@ export function Explore({
   };
 
   const handleWalkRepeat = (now = performance.now()): void => {
-    if (walk === null) {
+    if (activeWalk === null) {
       speakWalkKey('walk.none', now);
       return;
     }
@@ -1125,6 +1145,13 @@ export function Explore({
 
   const walkTap = useTouchTap(handleWalkClick);
 
+  const handleHuntClick = (): void => {
+    if (isBusy || leaving.current || hunt === null) return;
+    drivers.audio.unlock();
+    handleStartHunt(performance.now());
+  };
+  const huntTap = useTouchTap(handleHuntClick);
+
   const stepWalkTouch = (
     target: Target,
     finger: ScreenPoint,
@@ -1132,7 +1159,7 @@ export function Explore({
     now: number,
     held = false,
   ): string[] => {
-    if (walk === null || walkRef.current.phase === 'idle') {
+    if (activeWalk === null || walkRef.current.phase === 'idle') {
       walkTouchSpokenRef.current = false;
       return [];
     }
@@ -1249,7 +1276,7 @@ export function Explore({
       if (leaving.current) return;
 
       const isGuide = isGuideActive();
-      const isWalk = walk !== null && walkRef.current.phase !== 'idle' && walkRef.current.phase !== 'done';
+      const isWalk = activeWalk !== null && walkRef.current.phase !== 'idle' && walkRef.current.phase !== 'done';
       // Check if recognized phrase is an Explore voice command
       const cmd = parseExploreCommand(transcript, { isGuideActive: isGuide, isWalkActive: isWalk });
       if (cmd.type === 'walk_start') {
@@ -1261,7 +1288,7 @@ export function Explore({
         return;
       }
       if (cmd.type === 'walk_next') {
-        if (walk === null) {
+        if (activeWalk === null) {
           speakWalkKey('walk.none');
         } else if (!isWalk) {
           speakWalkKey('walk.notRunning');
@@ -2266,7 +2293,7 @@ export function Explore({
         checkLineDwell(moveResult.target, coords, now, lang);
 
         const walkLines =
-          walk !== null && walkRef.current.phase !== 'idle'
+          activeWalk !== null && walkRef.current.phase !== 'idle'
             ? stepWalkTouch(moveResult.target, coords, view, now, true)
             : [];
         applyMoveResult(
@@ -3063,7 +3090,22 @@ export function Explore({
               {t('ask.guideMe')}
             </AccessibleButton>
           )}
-          {walk !== null && (
+          {hunt !== null && !isWalkRunning && (
+            <AccessibleButton
+              data-testid="explore-hunt"
+              className="gt-control gt-explore__hunt"
+              onPointerDown={huntTap.onPointerDown}
+              onPointerUp={huntTap.onPointerUp}
+              onPointerCancel={huntTap.onPointerCancel}
+              onClick={huntTap.onClick}
+              disabled={isBusy}
+              aria-label={t('hunt.start')}
+              style={{ minWidth: '48px', minHeight: '48px' }}
+            >
+              {t('hunt.start')}
+            </AccessibleButton>
+          )}
+          {walk !== null && !(isWalkRunning && huntRunningRef.current) && (
             <AccessibleButton
               data-testid="explore-walk"
               className="gt-control gt-explore__walk"
