@@ -527,3 +527,10 @@ Tester: ____  Phone model: ____  Android / Chrome: ____  Date: ____
 
 - [ ] Open the worst-case share link from docs/reports (the 12,000-character link that decompresses to about 19 million characters, produced by frontend/tests/share.decodeBound.test.ts). The app must show the 'too large' message without freezing, restarting or running out of memory. Result: ____
 - If it freezes or crashes, or if Share is turned on by default for students, switch task 63.4 to GO (bounded decoder).
+
+## Step 23: Ghost hunt (flag on only, tester ticks)
+
+Tester: ____  Phone model: ____  Android / Chrome: ____  Date: ____
+
+- [ ] Ghost hunt on Walk (build flag VITE_FEATURE_HUNT=1 only): on the triangle sample, tap Ghost hunt, hear intro ("Ghost hunt. I hid 3 things in this picture. Find each one with your finger.") and prompt ("Hunt for corner A."), drag to corner A and rest 600 ms, hear found ("You caught A. Say next step for the next one."), and continue until done ("You caught all 3. Tap Ghost hunt to play again."). With flag off, button is absent. Result: ____
+

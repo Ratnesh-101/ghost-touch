@@ -1,0 +1,9 @@
+﻿
+ RUN  v5.1.2 C:/Users/Admin/Downloads/ghost-touch-main/ghost-touch-main/frontend
+
+
+ Test Files  6 passed (6)
+      Tests  119 passed (119)
+   Start at  22:46:33
+   Duration  3.87s (tests 87%, import 7%, transform 5%, worker 1%)
+
