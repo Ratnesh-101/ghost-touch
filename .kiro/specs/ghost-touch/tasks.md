@@ -810,3 +810,9 @@ Properties P1–P13 validate the core contracts via fast-check and Hypothesis.
   - [ ] 95.7 Phone-test rows added to `docs/PHONE_TEST.md` (owner runs them): a hunt on the triangle sample and on the bar chart sample, the same hunt with TalkBack on, the "no hunt" sentence on the sine sample and in Raw Mode, starting a walk during a hunt, a lift during a sentence; results recorded before any tick of 95
   - [ ] 95.8 Gate (`tsc --noEmit`, `vitest run`, `npm run build`); BUILD_LOG entry (tool = Kiro for 95.1 to 95.5); no commit unless the owner asks
   - _Requirements: 55.*_
+
+- [x] 96. Ask error accuracy, lane F1 (no requirement text changes; wording and routing only)
+  - [x] 96.1 Finding: skErrorMessage spoke sk.errorOffline ("I can't reach the internet") for every network-level AskRequestError, even when the phone is online and only the backend is down. Rule: offline device gives sk.errorOffline; online device gives the new sk.errorServerUnreachable (plain part first: answer service not reached, try again in a few seconds or type the question; one English-only joke clause as a separate .joke key; hi and gu plain, machine-written, rows marked machine-translated in docs/user-test/translation-review.*)
+  - [x] 96.2 low/ask.ts: skErrorMessage(error, flow, isOffline) takes an injected online check (default is the existing isNavigatorOffline, the same pattern as captureErrorMessage); Requirement 53.4 and 53.6 unchanged (action word, lintHostLine, second failure plain)
+  - [x] 96.3 Tests in 	ests/flow.ask.test.ts (offline vs online, generic Error path, action word, lint, second failure plain); two existing expectations moved from sk.errorOffline to sk.errorServerUnreachable because those tests run online; the offline case stays covered by hx5.askResilience.test.ts
+  - [x] 96.4 Gate: 	sc --noEmit, targeted vitest run; evidence in docs/kiro-evidence/f1.md; no commit
