@@ -27,6 +27,7 @@ const REPLACED_ERRORS = [
   'ask.errorTimeout',
   'ask.errorListenTimeout',
   'ask.errorServer',
+  'ask.errorServerUnreachable',
   'ask.errorOffline',
   'ask.errorFailed',
   'ask.errorBusy',

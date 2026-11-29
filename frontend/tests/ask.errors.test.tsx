@@ -87,10 +87,10 @@ describe('Finding 11: Ask error handling in AskManager and Explore', () => {
     const outcome = await manager.submitTextAsk('Where is point A?', deps);
     expect(outcome.kind).toBe('failed');
     if (outcome.kind === 'failed') {
-      expect(outcome.message).toContain(t('ask.errorOffline'));
+      expect(outcome.message).toContain(t('ask.errorServerUnreachable'));
     }
     expect(audio.playEarcon).toHaveBeenCalledWith('error');
-    expect(spoken.some((s) => s.startsWith(t('ask.errorOffline')))).toBe(true);
+    expect(spoken.some((s) => s.startsWith(t('ask.errorServerUnreachable')))).toBe(true);
     expect(manager.isBusy()).toBe(false);
   });
 

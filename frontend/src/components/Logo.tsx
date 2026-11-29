@@ -19,6 +19,52 @@ export interface LogoProps {
   height?: number;
 }
 
+interface Wordmark {
+  head: string;
+  tail: string;
+}
+
+/** Split the app name at its last space: the head is white, the tail is green. */
+export function splitWordmark(name: string): Wordmark {
+  const cut = name.lastIndexOf(' ');
+  if (cut <= 0) return { head: '', tail: name };
+  return { head: name.slice(0, cut + 1), tail: name.slice(cut + 1) };
+}
+
+interface Suture {
+  x1: number;
+  x2: number;
+  ticks: number[];
+}
+
+const WORDMARK_X = 82;
+const VIEW_WIDTH = 340;
+/** Room for the wordmark: from its start to 8 units before the right edge of the 340-wide box. */
+const WORDMARK_ROOM = VIEW_WIDTH - WORDMARK_X - 8;
+// Rough advance of one base letter at font-size 34 for non-Latin names (Devanagari, Gujarati).
+const LETTER_ADVANCE = 20;
+
+/** Base letters only: combining marks (matras, virama, nukta) add no width of their own. */
+function letterCount(text: string): number {
+  return [...text.replace(/\p{M}/gu, '')].length;
+}
+
+/** Estimated width in SVG units; used only to place the suture and to cap overflow. */
+export function wordmarkWidth(name: string): number {
+  return letterCount(name) * LETTER_ADVANCE;
+}
+
+/** Suture under the last word. The English name keeps its hand-placed position. */
+function sutureFor(head: string, tail: string): Suture {
+  if (head === 'Ghost ' && tail === 'Touch') {
+    return { x1: 184, x2: 282, ticks: [198, 222, 246, 270] };
+  }
+  const x1 = Math.min(WORDMARK_X + letterCount(head) * LETTER_ADVANCE, VIEW_WIDTH - 40);
+  const x2 = Math.min(x1 + Math.max(letterCount(tail), 2) * LETTER_ADVANCE, VIEW_WIDTH - 8);
+  const ticks: number[] = [];
+  for (let x = x1 + 10; x < x2 - 6; x += 24) ticks.push(x);
+  return { x1, x2, ticks };
+}
 export function Logo({
   variant = 'full',
   decorative = false,
@@ -98,6 +144,12 @@ export function Logo({
   }
 
   // variant === 'full'
+  const word = splitWordmark(t('app.name'));
+  const suture = sutureFor(word.head, word.tail);
+  // A longer future translation is squeezed to fit instead of running past the edge.
+  const squeeze = wordmarkWidth(word.head + word.tail) > WORDMARK_ROOM
+    ? { textLength: WORDMARK_ROOM, lengthAdjust: 'spacingAndGlyphs' as const }
+    : {};
   const fullHeight = height ?? 80;
   const fullWidth = height ? Math.round(height * (340 / 80)) : 340;
 
@@ -158,7 +210,7 @@ export function Logo({
         <path d="M91 26 A 30 30 0 0 1 91 74" stroke="#39ff88" strokeWidth="1.5" strokeDasharray="4 3" strokeLinecap="round" opacity="0.55" />
       </g>
 
-      {/* Wordmark */}
+      {/* Wordmark: translated through t('app.name'); last word in life green */}
       <text
         x="82"
         y="48"
@@ -167,16 +219,17 @@ export function Logo({
         fontWeight="700"
         fill="#f5fff8"
         letterSpacing="-0.5"
+        data-testid="gt-logo-wordmark"
+        {...squeeze}
       >
-        Ghost <tspan fill="#39ff88">Touch</tspan>
+        {word.head}
+        <tspan fill="#39ff88">{word.tail}</tspan>
       </text>
 
-      {/* Thin Suture Line under "Touch" */}
-      <line x1="184" y1="58" x2="282" y2="58" stroke="#e8dfc8" strokeWidth="2" strokeDasharray="4 3" strokeLinecap="round" />
-      <line x1="198" y1="54" x2="202" y2="62" stroke="#e8dfc8" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="222" y1="54" x2="226" y2="62" stroke="#e8dfc8" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="246" y1="54" x2="250" y2="62" stroke="#e8dfc8" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="270" y1="54" x2="274" y2="62" stroke="#e8dfc8" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+      {/* Thin Suture Line under the last word */}
+      <line x1={suture.x1} y1="58" x2={suture.x2} y2="58" stroke="#e8dfc8" strokeWidth="2" strokeDasharray="4 3" strokeLinecap="round" />
+      {suture.ticks.map((x) => (
+        <line key={x} x1={x} y1="54" x2={x + 4} y2="62" stroke="#e8dfc8" strokeWidth="1.5" strokeLinecap="round" />
+      ))}    </svg>
   );
 }

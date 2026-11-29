@@ -105,8 +105,16 @@ export interface AskDeps {
  * in the ask flow, so the joke clause of Requirement 53.6 appears at most on the first failure of
  * a run and never on a protected (permission) line.
  */
-export function askErrorMessage(error: unknown, flow: HostFlow = hostFlows.ask): string {
+export function askErrorMessage(
+  error: unknown,
+  flow: HostFlow = hostFlows.ask,
+  isOffline: () => boolean = isNavigatorOffline,
+): string {
   const say = (key: string, jokeless = false): string => flow.errorLine(key, { jokeless });
+  // A network-level failure is sk.errorOffline only when the device is really offline; when it
+  // is online the server could not be reached (task 96).
+  const sayNetwork = (): string =>
+    say(isOffline() ? 'ask.errorOffline' : 'ask.errorServerUnreachable');
 
   if (error instanceof ListenError) {
     switch (error.reason) {
@@ -129,7 +137,7 @@ export function askErrorMessage(error: unknown, flow: HostFlow = hostFlows.ask):
       case 'timeout':
         return say('ask.errorTimeout');
       case 'network':
-        return say('ask.errorOffline');
+        return sayNetwork();
       case 'busy':
         return say('ask.errorBusy');
       case 'bad-response':
@@ -146,7 +154,7 @@ export function askErrorMessage(error: unknown, flow: HostFlow = hostFlows.ask):
       return say('ask.errorTimeout');
     }
     if (msg.includes('network') || msg.includes('offline') || msg.includes('fetch')) {
-      return say('ask.errorOffline');
+      return sayNetwork();
     }
   }
 

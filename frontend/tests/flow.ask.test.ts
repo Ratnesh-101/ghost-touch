@@ -11,6 +11,7 @@ import {
   type AskDeps,
 } from '../src/flow/ask';
 import { createHostFlow } from '../src/flow/host';
+import { lintHostLine } from '../src/core/hostPolicy';
 import { englishOnly, t } from '../src/i18n';
 
 const sampleScene: DiagramScene = {
@@ -65,7 +66,35 @@ describe('askErrorMessage', () => {
 
   it('maps AskRequestError failures to translated failure lines offering text box', () => {
     expect(first(new AskRequestError('timeout'))).toBe(withJoke('ask.errorTimeout'));
-    expect(first(new AskRequestError('network'))).toBe(withJoke('ask.errorOffline'));
+    // Online by default under test: the phone is fine, the server is not.
+    expect(first(new AskRequestError('network'))).toBe(withJoke('ask.errorServerUnreachable'));
+  });
+
+  it('task 96: a network failure says offline only when the device is offline', () => {
+    const net = new AskRequestError('network');
+    const offline = askErrorMessage(net, createHostFlow(), () => true);
+    const online = askErrorMessage(net, createHostFlow(), () => false);
+    expect(offline).toBe(withJoke('ask.errorOffline'));
+    expect(online).toBe(withJoke('ask.errorServerUnreachable'));
+    expect(online).not.toContain(t('ask.errorOffline'));
+    // The generic Error path (message mentions fetch) follows the same rule.
+    const generic = new Error('Failed to fetch');
+    expect(askErrorMessage(generic, createHostFlow(), () => true)).toBe(withJoke('ask.errorOffline'));
+    expect(askErrorMessage(generic, createHostFlow(), () => false)).toBe(
+      withJoke('ask.errorServerUnreachable'),
+    );
+  });
+
+  it('task 96: the unreachable line has an action word, passes lintHostLine, and is plain the second time', () => {
+    const net = new AskRequestError('network');
+    const flow = createHostFlow();
+    const first1 = askErrorMessage(net, flow, () => false);
+    const second = askErrorMessage(net, flow, () => false);
+    expect(first1.startsWith(t('ask.errorServerUnreachable'))).toBe(true);
+    expect(second).toBe(t('ask.errorServerUnreachable'));
+    expect(t('ask.errorServerUnreachable')).toMatch(/try again|type your question/i);
+    expect(lintHostLine(t('ask.errorServerUnreachable'), 'en', 'error').problems).toEqual([]);
+    expect(englishOnly('ask.errorServerUnreachable.joke')).toBeTruthy();
   });
 
   it('gives busy, http and bad-response three different lines (Requirement 53.4)', () => {
@@ -278,7 +307,7 @@ describe('AskManager failures and text fallback offer', () => {
     });
 
     expect(outcome.kind).toBe('failed');
-    expect(spoken).toEqual([t('ask.thinking'), t('ask.errorOffline')]);
+    expect(spoken).toEqual([t('ask.thinking'), t('ask.errorServerUnreachable')]);
     expect(fallbackOffered).toBe(true);
     expect(manager.isBusy()).toBe(false);
   });
