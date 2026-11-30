@@ -5,7 +5,7 @@
  *
  * Rules:
  *  - Every rule begins with html.gt-spooky AND names an allowed surface class.
- *  - Allowed surfaces: .gt-start-surface, .gt-capture, .gt-lab-settings__sheet
+ *  - Allowed surfaces: .gt-start-surface, .gt-capture, .gt-lab-settings__sheet, .gt-spooky-ghost
  *  - NO selector touches .gt-explore*, body, *, :root, #root, or any Explore class.
  *  - Every colour is var(--gt-...) or transparent or currentColor — no hex and no functional colour notation,
  *    or named colour, in rules or keyframes.
@@ -80,6 +80,32 @@ html.gt-spooky .gt-start-surface .gt-start__action-badge {
 html.gt-spooky .gt-mascot--eye-glow {
   filter: drop-shadow(0 0 10px var(--gt-green-glow));
   animation: gt-spooky-eye-glow var(--gt-spooky-eye-ms) ease-out forwards;
+}
+
+/* Spooky ghost in empty lower area: floats gently, faint moon glow, behind content */
+html.gt-spooky .gt-start-surface .gt-spooky-ghost {
+  display: block !important;
+  position: absolute;
+  bottom: var(--gt-space-2xl);
+  right: var(--gt-space-xl);
+  width: 96px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--gt-spooky-ghost);
+  opacity: 0.45;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--gt-spooky-moon) 0%,
+    transparent 70%
+  );
+  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* ==========================================================================
@@ -201,11 +227,28 @@ html.gt-spooky .gt-lab-settings__sheet::before {
   }
 }
 
+/* Ghost float: gentle up-and-down oscillation, period 9 s (looping) */
+@keyframes gt-spooky-ghost-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 /* ==========================================================================
    REDUCED MOTION — every animation above is disabled; end state is shown.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  /* Ghost on Start: show at static position, no float */
+  html.gt-spooky .gt-start-surface .gt-spooky-ghost {
+    animation: none;
+    transition: none;
+    transform: translateY(0);
+  }
+
   /* Fog on Start: show at mid-opacity, no drift */
   html.gt-spooky .gt-start-surface::before {
     animation: none;
