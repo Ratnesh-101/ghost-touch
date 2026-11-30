@@ -319,7 +319,7 @@ Thank you for helping review the translations for Ghost Touch!
 | `lab.settings.opened (spoken)` | Lab settings opened | लैब सेटिंग्स खुली | લેબ સેટિંગ્સ ખુલી | | | | |
 | `lab.settings.closed (spoken)` | Lab settings closed | लैब सेटिंग्स बंद | લેબ સેટિંગ્સ બંધ | | | | |
 | `lab.loading.title` | The lab is powering up | प्रयोगशाला चालू हो रही है | લેબ ચાલુ થઈ રહી છે | | | | |
-| `lab.loading.hint` | Reading your diagram… | आपके चित्र को पढ़ा जा रहा है… | તમારી આકૃતિ વાંચી રહ્યા છીએ… | | | | |
+| `lab.loading.hint` | Stitching the creature eyes to your diagram. | आपके चित्र को पढ़ा जा रहा है… | તમારી આકૃતિ વાંચી રહ્યા છીએ… | | | | Lane S2 (Requirement 56); screen only |
 | `lab.raw.notice` | The creature's eyes are blurry — you can still feel the outlines. | जीव की आंखें धुंधली हैं — आप अभी भी रूपरेखा महसूस कर सकते हैं। | પ્રાણીની આંખો ઝાંખી છે — તમે હજી પણ રૂપરેખા અનુભવી શકો છો। | | | | |
 | `lab.specimen.triangle` | Right triangle | समकोण त्रिभुज | કાટકોણ ત્રિકોણ | | | | |
 | `lab.specimen.sine` | Sine wave | साइन तरंग | સાઇન તરંગ | | | | |
@@ -921,3 +921,20 @@ Hindi and Gujarati are plain and joke-free on purpose. Please check they read na
 | `walk.hunt.done (spoken)` | You caught all {count}. Tap Ghost hunt to play again. | आपने सभी {count} को पकड़ लिया। फिर से खेलने के लिए घोस्ट हंट पर टैप करें। | તમે બધા {count} ને પકડી લીધા. ફરી રમવા માટે ગોસ્ટ હન્ટ પર ટેપ કરો. | | | | keep {count}; Lane L2 (Requirement 55); machine-translated, native review pending |
 | `walk.hunt.none (spoken)` | There is no hunt for this picture. | इस चित्र के लिए कोई हंट नहीं है। | આ આકૃતિ માટે કોઈ હન્ટ નથી. | | | | Lane L2 (Requirement 55); machine-translated, native review pending |
 | `hunt.start` | Ghost hunt | घोस्ट हंट | ગોસ્ટ હન્ટ | | | | Lane L2 (Requirement 55); Ghost hunt button; machine-translated, native review pending |
+| `settings.spooky` | Spooky effects | डरावने प्रभाव | ડરામણી અસરો | | | | Lane S1 (Requirement 56); machine-written, plain, no jokes; native review pending |
+| `settings.spooky.hint` | Fog, glowing eyes and creature jokes. | कोहरा, चमकती आँखें और जीव के मज़ाक। | ધુમ્મસ, ચમકતી આંખો અને જીવની મજાક. | | | | Lane S1 (Requirement 56); machine-written, plain, no jokes; native review pending |
+| `settings.spooky.on (spoken)` | Spooky effects on. | डरावने प्रभाव चालू। | ડરામણી અસરો ચાલુ. | | | | Lane S1 (Requirement 56); machine-written, plain, no jokes; native review pending |
+| `settings.spooky.off (spoken)` | Spooky effects off. | डरावने प्रभाव बंद। | ડરામણી અસરો બંધ. | | | | Lane S1 (Requirement 56); machine-written, plain, no jokes; native review pending |
+
+---
+
+## 33. Spooky Ghost Host Copy (`spooky.*`, Requirement 56, Lane S2)
+
+| Key | English | Hindi | Gujarati | Hindi OK? | Gujarati OK? | Better wording | Notes |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `spooky.capture.success (spoken)` | It is alive. The creature opened its eyes on this diagram. Drag one finger to feel it, or press Help. | चित्र महसूस करने के लिए एक उंगली खींचें, या मदद दबाएं। | આકૃતિ અનુભવવા માટે એક આંગળી ખેંચો, અથવા મદદ દબાવો. | | | | Lane S2 (Requirement 56); spooky success after capture; English-only joke in en; Hindi & Gujarati plain and joke-free |
+| `spooky.sample.loaded (spoken)` | The bolts are tight and the sample is ready. Drag one finger to feel it, or press Help. | नमूना तैयार है। महसूस करने के लिए एक उंगली खींचें, या मदद दबाएं। | નમૂનો તૈયાર છે. અનુભવવા માટે એક આંગળી ખેંચો, અથવા મદદ દબાવો. | | | | Lane S2 (Requirement 56); spooky sample loaded; English-only joke in en; Hindi & Gujarati plain and joke-free |
+| `spooky.saved (spoken)` | Locked in the creature memory jar. Press Back to return, or choose another diagram. | आरेख सहेजा गया। वापस जाने के लिए बैक दबाएं, या दूसरा आरेख चुनें। | આકૃતિ સેવ થઈ. પાછા જવા માટે બેક દબાવો, અથવા બીજી આકૃતિ પસંદ કરો. | | | | Lane S2 (Requirement 56); spooky saved diagram; English-only joke in en; Hindi & Gujarati plain and joke-free |
+| `spooky.capture.photo (spoken)` | A bat flew off with my lens cap. The photo did not reach me. Press Take photo to try again, or try a sample. | फोटो मुझ तक नहीं पहुंचा। पुनः प्रयास करने के लिए फोटो लें दबाएं, या कोई नमूना आज़माएं। | ફોટો મારા સુધી પહોંચ્યો નથી. ફરી પ્રયાસ કરવા માટે ફોટો લો દબાવો, અથવા નમૂનો અજમાવો. | | | | Lane S2 (Requirement 56); spooky photo error; English-only joke in en; Hindi & Gujarati plain and joke-free |
+| `spooky.capture.busy (spoken)` | My bolts came loose in the storm. The diagram did not load. Wait a moment, then press Take photo again. | चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं। | આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો. | | | | Lane S2 (Requirement 56); spooky slow or busy error; English-only joke in en; Hindi & Gujarati plain and joke-free |
+| `spooky.ask.noSpeech (spoken)` | Cobwebs got tangled in my ears. I did not hear a question. Press Ask to try again. | मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं। | મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો. | | | | Lane S2 (Requirement 56); spooky no speech heard error; English-only joke in en; Hindi & Gujarati plain and joke-free |

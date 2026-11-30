@@ -534,3 +534,10 @@ Tester: ____  Phone model: ____  Android / Chrome: ____  Date: ____
 
 - [ ] Ghost hunt on Walk (build flag VITE_FEATURE_HUNT=1 only): on the triangle sample, tap Ghost hunt, hear intro ("Ghost hunt. I hid 3 things in this picture. Find each one with your finger.") and prompt ("Hunt for corner A."), drag to corner A and rest 600 ms, hear found ("You caught A. Say next step for the next one."), and continue until done ("You caught all 3. Tap Ghost hunt to play again."). With flag off, button is absent. Result: ____
 
+## Step 24: Spooky effects (tester ticks)
+
+Tester: ____  Phone model: ____  Android / Chrome: ____  Date: ____
+
+- [ ] Spooky effects: TalkBack announces nothing extra, effects off via Settings in one tap, reduced motion on the phone freezes motion, no jump scares. Result: ____
+
+
