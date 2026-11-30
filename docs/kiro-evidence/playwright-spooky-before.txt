@@ -1,0 +1,169 @@
+﻿
+node.exe : [WebServer] [plugin builtin:vite-reporter] 
+At line:1 char:1
++ & "C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\OpenJS.Node ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] [pl...vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 18 tests using 2 workers
+
+[1/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:31:3 ΓÇ║ Spooky lab disabled via build env (VITE_FEATURE_SPOOKY="0") ΓÇ║ when VITE_FEATURE_SPOOKY is "0", gt-spooky class is absent and no fog or spooky decorative element exists anywhere
+[2/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:50:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ html has class gt-spooky by default and loses it when localStorage gt_spooky_enabled is false
+[3/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:31:3 ΓÇ║ Spooky lab disabled via build env (VITE_FEATURE_SPOOKY="0") ΓÇ║ when VITE_FEATURE_SPOOKY is "0", gt-spooky class is absent and no fog or spooky decorative element exists anywhere
+[4/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:68:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the Settings switch turns it off in one tap and the setting persists across reload
+[5/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:50:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ html has class gt-spooky by default and loses it when localStorage gt_spooky_enabled is false
+[6/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:68:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the Settings switch turns it off in one tap and the setting persists across reload
+[7/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:114:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ with emulateMedia reducedMotion reduce there are no running CSS animations on Start, Capture and Settings (document.getAnimations() filtered to spooky)
+[8/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:114:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ with emulateMedia reducedMotion reduce there are no running CSS animations on Start, Capture and Settings (document.getAnimations() filtered to spooky)
+[9/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:155:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ luminance-flash sampling every 50 ms for 3 s of the Start screen after a tap shows at most 3 transitions per second
+[10/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:155:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ luminance-flash sampling every 50 ms for 3 s of the Start screen after a tap shows at most 3 transitions per second
+[11/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on
+[12/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on
+  1) [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on 
+
+    Error: Control problems found on Settings
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   "elementFromPoint at (206, 117) returned <DIV class=\"gt-lab-settings__backdrop\"> instead of <BUTTON class=\"gt-control gt-control gt-capture__button gt-capture__button--settings\">",
+    +   "elementFromPoint at (206, 297) returned <SPAN class=\"gt-lang-selector__native\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--primary\">",
+    +   "elementFromPoint at (108, 371) returned <H3 class=\"gt-lab-settings__section-title\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--secondary\">",
+    +   "elementFromPoint at (304, 371) returned <H3 class=\"gt-lab-settings__section-title\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--saved\">",
+    +   "elementFromPoint at (206, 435) returned <BUTTON class=\"gt-control gt-control gt-rate-selector__btn gt-rate-selector__btn--active\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--secondary gt-capture__button--build\">",
+    +   "elementFromPoint at (75, 581) returned <BUTTON class=\"gt-control gt-control gt-preset-radio gt-preset-radio--active\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--triangle\">",
+    +   "elementFromPoint at (206, 581) returned <BUTTON class=\"gt-control gt-control gt-preset-radio gt-preset-radio--active\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--sine\">",
+    +   "elementFromPoint at (337, 581) returned <BUTTON class=\"gt-control gt-control gt-preset-radio gt-preset-radio--active\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--barchart\">",
+    +   "elementFromPoint at (206, 981) returned <undefined class=\"undefined\"> instead of <BUTTON class=\"gt-control gt-control gt-btn gt-btn--secondary gt-lab-settings__more-toggle\">",
+    + ]
+
+      275 |       });
+      276 |
+    > 277 |       expect(problems, `Control problems found on ${screenName}`).toEqual([]);
+          |                                                                   ^
+      278 |     };
+      279 |
+      280 |     // 1. Start screen
+        at checkScreenControls (C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:277:67)
+        at C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:293:5
+
+    Error Context: test-results\spooky-Spooky-lab-effects--f1597-that-control-with-spooky-on-galaxy-s24plus-412x915-dpr3-5\error-context.md
+
+
+  2) [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on 
+
+    Error: Control problems found on Settings
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 13
+
+    - Array []
+    + Array [
+    +   "elementFromPoint at (192, 117) returned <DIV class=\"gt-lab-settings__backdrop\"> instead of <BUTTON class=\"gt-control gt-control gt-capture__button gt-capture__button--settings\">",
+    +   "elementFromPoint at (192, 320) returned <DIV class=\"gt-lab-settings__content\"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--primary\">",
+    +   "elementFromPoint at (101, 394) returned <BUTTON class=\"gt-control gt-control gt-rate-selector__btn \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--secondary\">",
+    +   "elementFromPoint at (283, 394) returned <DIV class=\"gt-rate-selector \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--saved\">",
+    +   "elementFromPoint at (192, 458) returned <DIV class=\"gt-rate-selector \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__button--secondary gt-capture__button--build\">",
+    +   "elementFromPoint at (71, 604) returned <BUTTON class=\"gt-control gt-control gt-preset-radio \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--triangle\">",
+    +   "elementFromPoint at (192, 604) returned <BUTTON class=\"gt-control gt-control gt-preset-radio \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--sine\">",
+    +   "elementFromPoint at (313, 604) returned <BUTTON class=\"gt-control gt-control gt-preset-radio \"> instead of <BUTTON class=\"gt-control gt-capture__button gt-capture__sample-btn gt-capture__sample-btn--barchart\">",
+    +   "elementFromPoint at (192, 848) returned <undefined class=\"undefined\"> instead of <BUTTON class=\"gt-control gt-control gt-btn gt-btn--secondary gt-preset-reset-btn\">",
+    +   "elementFromPoint at (46, 918) returned <undefined class=\"undefined\"> instead of <INPUT class=\"\">",
+    +   "elementFromPoint at (192, 1029) returned <undefined class=\"undefined\"> instead of <BUTTON class=\"gt-control gt-control gt-btn gt-btn--secondary gt-lab-settings__more-toggle\">",
+    + ]
+
+      275 |       });
+      276 |
+    > 277 |       expect(problems, `Control problems found on ${screenName}`).toEqual([]);
+          |                                                                   ^
+      278 |     };
+      279 |
+      280 |     // 1. Start screen
+        at checkScreenControls (C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:277:67)
+        at C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:293:5
+
+    Error Context: test-results\spooky-Spooky-lab-effects--f1597-that-control-with-spooky-on-galaxy-s24-384x832-dpr3\error-context.md
+
+
+[13/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off
+[14/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off
+  3) [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('html')
+    Expected pattern: /(^|\s)gt-spooky(\s|$)/
+    Received string:  ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 ├ù locator resolved to <html lang="en">ΓÇª</html>
+           - unexpected value ""
+
+
+      325 |     await page.evaluate(() => window.localStorage.removeItem('gt_spooky_enabled'));
+      326 |     await page.goto('/');
+    > 327 |     await expect(page.locator('html')).toHaveClass(/(^|\s)gt-spooky(\s|$)/);
+          |                                        ^
+      328 |     await page.locator('.gt-start-surface').click();
+      329 |     await expect(page.locator('.gt-capture')).toBeVisible();
+      330 |     const captureAriaOn = await page.locator('.gt-capture').ariaSnapshot();
+        at C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:327:40
+
+    Error Context: test-results\spooky-Spooky-lab-effects--c80cf-ical-with-spooky-on-and-off-galaxy-s24plus-412x915-dpr3-5\error-context.md
+
+
+  4) [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('html')
+    Expected pattern: /(^|\s)gt-spooky(\s|$)/
+    Received string:  ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('html') with timeout 5000ms
+      - waiting for locator('html')
+        14 ├ù locator resolved to <html lang="en">ΓÇª</html>
+           - unexpected value ""
+
+
+      325 |     await page.evaluate(() => window.localStorage.removeItem('gt_spooky_enabled'));
+      326 |     await page.goto('/');
+    > 327 |     await expect(page.locator('html')).toHaveClass(/(^|\s)gt-spooky(\s|$)/);
+          |                                        ^
+      328 |     await page.locator('.gt-start-surface').click();
+      329 |     await expect(page.locator('.gt-capture')).toBeVisible();
+      330 |     const captureAriaOn = await page.locator('.gt-capture').ariaSnapshot();
+        at C:\Users\Admin\Downloads\ghost-touch-main\ghost-touch-main\frontend\e2e\spooky.spec.ts:327:40
+
+    Error Context: test-results\spooky-Spooky-lab-effects--c80cf-ical-with-spooky-on-and-off-galaxy-s24-384x832-dpr3\error-context.md
+
+
+[15/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:335:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the Explore screen has no fog or spooky decorative element
+[16/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:335:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the Explore screen has no fog or spooky decorative element
+[17/18] [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:369:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ no AudioContext is created before the first click
+[18/18] [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:369:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ no AudioContext is created before the first click
+  4 failed
+    [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on 
+    [galaxy-s24-384x832-dpr3] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off 
+    [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:240:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ all buttons are at least 48 px and elementFromPoint at each control centre returns that control with spooky on 
+    [galaxy-s24plus-412x915-dpr3.5] ΓÇ║ e2e\spooky.spec.ts:296:3 ΓÇ║ Spooky lab effects (Requirement 56, Lane S4 e2e) ΓÇ║ the ariaSnapshot of Start and Capture is identical with spooky on and off 
+  2 skipped
+  12 passed (36.7s)
