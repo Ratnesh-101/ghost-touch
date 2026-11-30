@@ -15,6 +15,7 @@
 import { useEffect, useRef, type JSX } from 'react';
 import { Logo } from '../components/Logo';
 import { Mascot } from '../components/Mascot';
+import { SpookyGhost } from '../components/SpookyGhost';
 import { Seam } from '../components/lab/Seam';
 import { OrganTiles, type OrganItem } from '../components/start/OrganTiles';
 import type { Drivers } from '../drivers';
@@ -99,6 +100,9 @@ export function Start({ drivers, onBegin }: StartProps): JSX.Element {
         {/* Accessible subhint: Touch, sound and speech */}
         <span className="gt-start__subhint">{t('lab.start.subhint')}</span>
       </span>
+
+      {/* Decorative Halloween ghost (Requirement 56): aria-hidden, hidden unless html.gt-spooky */}
+      <SpookyGhost />
     </button>
   );
 }
