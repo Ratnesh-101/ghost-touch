@@ -32,9 +32,12 @@ import {
 } from '../core/presets';
 import {
   getStoredGuideSetting,
+  getStoredSpookySetting,
   isGuideEnvOn,
   isShareEnvOn,
+  isSpookyEnvOn,
   setStoredGuideSetting,
+  setStoredSpookySetting,
 } from '../config/features';
 import {
   getStoredCornerHeartbeatSetting,
@@ -96,6 +99,7 @@ export function LabSettings({
   const wasOpen = useRef(false);
   const hasSpokenClose = useRef(false);
   const [guideEnabled, setGuideEnabled] = useState(() => getStoredGuideSetting());
+  const [spookyEnabled, setSpookyEnabled] = useState(() => getStoredSpookySetting());
   const [directionsEnabled, setDirectionsEnabled] = useState(() => getStoredDirectionsSetting());
   const [findingSoundEnabled, setFindingSoundEnabled] = useState(() => getStoredFindingSoundSetting());
   const [stickyLineEnabled, setStickyLineEnabled] = useState(() => getStoredStickyLineSetting());
@@ -141,6 +145,13 @@ export function LabSettings({
 
     setCornerHeartbeatEnabled(nextSettings.cornerHeartbeat);
     setStoredCornerHeartbeatSetting(nextSettings.cornerHeartbeat);
+
+    // Requirement 56.3c: Simple also turns the spooky layer off (PRESETS stays unchanged).
+    // Standard and Explorer never turn it back on.
+    if (id === 'simple') {
+      setSpookyEnabled(false);
+      setStoredSpookySetting(false);
+    }
 
     const spokenMap: Record<PresetId, string> = {
       simple: t('lab.settings.presetAppliedSimple'),
@@ -237,6 +248,13 @@ export function LabSettings({
     doSpeak(spoken);
   };
 
+  const handleToggleSpooky = (): void => {
+    const next = !spookyEnabled;
+    setSpookyEnabled(next);
+    setStoredSpookySetting(next);
+    doSpeak(next ? t('settings.spooky.on') : t('settings.spooky.off'));
+  };
+
   const handleToggleTeacher = (): void => {
     const next = !teacherEnabled;
     setTeacherEnabled(next);
@@ -267,6 +285,7 @@ export function LabSettings({
         doSpeak(hostEntryAnnouncement('settings', t('lab.settings.opened')), LANG_BCP47[getLang()] ?? 'en-IN');
       }
       setGuideEnabled(getStoredGuideSetting());
+      setSpookyEnabled(getStoredSpookySetting());
       setDirectionsEnabled(getStoredDirectionsSetting());
       setFindingSoundEnabled(getStoredFindingSoundSetting());
       setStickyLineEnabled(getStoredStickyLineSetting());
@@ -501,6 +520,47 @@ export function LabSettings({
               </AccessibleButton>
             </div>
           </section>
+
+          {isSpookyEnvOn() && (
+            <section
+              className="gt-lab-settings__section gt-lab-settings__spooky"
+              aria-labelledby="lab-settings-section-spooky"
+            >
+              <label
+                id="lab-settings-section-spooky"
+                htmlFor="lab-settings-spooky-switch"
+                className="gt-lab-settings__section-title"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 'var(--gt-space-sm, 8px)',
+                  minHeight: '48px',
+                }}
+              >
+                <input
+                  id="lab-settings-spooky-switch"
+                  type="checkbox"
+                  role="switch"
+                  checked={spookyEnabled}
+                  aria-describedby="lab-settings-hint-spooky"
+                  onChange={handleToggleSpooky}
+                  style={{ width: '48px', height: '48px', margin: 0, flex: '0 0 auto' }}
+                />
+                <span>{t('settings.spooky')}</span>
+              </label>
+              <p
+                id="lab-settings-hint-spooky"
+                className="gt-lab-settings__hint"
+                style={{
+                  margin: '0 0 var(--gt-space-sm, 8px) 0',
+                  fontSize: '0.9rem',
+                  color: 'var(--gt-bone, #ded6c4)',
+                }}
+              >
+                {t('settings.spooky.hint')}
+              </p>
+            </section>
+          )}
 
           <AccessibleButton
             type="button"

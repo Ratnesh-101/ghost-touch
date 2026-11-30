@@ -13,8 +13,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { Logo } from '../src/components/Logo';
-import { getLang, setLang } from '../src/i18n';
+import { Logo, splitWordmark, wordmarkWidth } from '../src/components/Logo';
+import { getLang, setLang, t } from '../src/i18n';
 
 describe('Logo component (Logo.tsx & Lane Lab-Brand)', () => {
   it('renders default full logo with accessible role and aria-label', () => {
@@ -100,5 +100,81 @@ describe('Logo component (Logo.tsx & Lane Lab-Brand)', () => {
     expect(html).not.toContain('<image');
     expect(html).not.toContain('href="http');
     expect(html).not.toContain('src="http');
+  });
+
+  // Lane F2: the visible wordmark comes from t('app.name'), so hi and gu Start screens show it in
+  // their own script. The accessible name (aria-label and <title>) is unchanged.
+  describe('visible wordmark follows the active language (lane F2)', () => {
+    const wordmarkText = (html: string): string => {
+      const m = /<text[^>]*data-testid="gt-logo-wordmark"[^>]*>([\s\S]*?)<\/text>/.exec(html);
+      if (m === null) throw new Error('no wordmark <text>');
+      return (m[1] ?? '').replace(/<[^>]+>/g, '');
+    };
+
+    it.each([
+      ['en', 'Ghost Touch'],
+      ['hi', 'घोस्ट टच'],
+      ['gu', 'ગોસ્ટ ટચ'],
+    ] as const)('%s: wordmark is %s and the accessible name is unchanged', (lang, name) => {
+      const prevLang = getLang();
+      try {
+        setLang(lang);
+        expect(t('app.name')).toBe(name);
+        const html = renderToStaticMarkup(createElement(Logo));
+        expect(wordmarkText(html)).toBe(name);
+        expect(html).toContain(`aria-label="${name}"`);
+        expect(html).toContain(`<title>${name}</title>`);
+        if (lang !== 'en') expect(html).not.toMatch(/Ghost|Touch/);
+      } finally {
+        setLang(prevLang);
+      }
+    });
+
+    it('en keeps the original layout: "Ghost " white, "Touch" green, suture at 184-282', () => {
+      const prevLang = getLang();
+      try {
+        setLang('en');
+        const html = renderToStaticMarkup(createElement(Logo));
+        expect(html).toMatch(/>Ghost <tspan fill="#39ff88">Touch<\/tspan><\/text>/);
+        expect(html).toContain('x1="184" y1="58" x2="282" y2="58"');
+        expect(html).not.toContain('textLength');
+      } finally {
+        setLang(prevLang);
+      }
+    });
+
+    it('hi and gu: last word is green, suture stays inside the 340-wide box, no squeeze needed', () => {
+      const prevLang = getLang();
+      try {
+        for (const lang of ['hi', 'gu'] as const) {
+          setLang(lang);
+          const word = splitWordmark(t('app.name'));
+          expect(word.head.length).toBeGreaterThan(0);
+          const html = renderToStaticMarkup(createElement(Logo));
+          expect(html).toContain(`<tspan fill="#39ff88">${word.tail}</tspan>`);
+          expect(wordmarkWidth(t('app.name'))).toBeLessThanOrEqual(340 - 82 - 8);
+          expect(html).not.toContain('textLength');
+          const suture = /<line x1="([\d.]+)" y1="58" x2="([\d.]+)" y2="58"/.exec(html);
+          expect(suture).not.toBeNull();
+          const [x1, x2] = [Number(suture?.[1]), Number(suture?.[2])];
+          expect(x1).toBeGreaterThanOrEqual(82);
+          expect(x2).toBeGreaterThan(x1);
+          expect(x2).toBeLessThanOrEqual(340);
+        }
+      } finally {
+        setLang(prevLang);
+      }
+    });
+
+    it('splitWordmark keeps a one-word name whole and splits at the last space', () => {
+      expect(splitWordmark('Ghost Touch')).toEqual({ head: 'Ghost ', tail: 'Touch' });
+      expect(splitWordmark('Ghost')).toEqual({ head: '', tail: 'Ghost' });
+      expect(splitWordmark('a b c')).toEqual({ head: 'a b ', tail: 'c' });
+    });
+
+    it('wordmarkWidth counts base letters, not combining marks', () => {
+      // घोस्ट is घ + ो + स + ् + ट; the matra and the virama add no width.
+      expect(wordmarkWidth('घोस्ट')).toBe(wordmarkWidth('घसट'));
+    });
   });
 });

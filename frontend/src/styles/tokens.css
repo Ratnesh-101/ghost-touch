@@ -151,4 +151,24 @@
   /* --- Transitions --- */
   --gt-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --gt-transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Spooky lab tokens (Requirement 56, task 97) ---
+   * All rules under html.gt-spooky read these; no colour literal appears in spooky.css.
+   * Fog: translucent bone composited over --gt-bg gives text-on-fogged-bg contrast >= 7:1.
+   * Peak fog: 0.06 opacity bone (#ded6c4 at 6%) over #0b0e0c → ~#0d100e (barely lighter).
+   *   Text #eafff5 on #0d100e: luminance(#eafff5)=0.859, luminance(#0d100e)≈0.0012 → ratio≈19:1 (> 7:1 ✓).
+   */
+  --gt-fog: rgba(222, 214, 196, 0.04);
+  --gt-fog-peak: rgba(222, 214, 196, 0.06);
+  --gt-spooky-lamp: rgba(57, 255, 136, 0.06);
+  --gt-spooky-arc: var(--gt-copper);
+  --gt-spooky-arc-glow: var(--gt-copper-glow);
+  --gt-spooky-web: var(--gt-stitch-dim);
+
+  /* Spooky animation durations (all >= 334 ms, loops >= 2000 ms) */
+  --gt-spooky-drift-ms: 24000ms;
+  --gt-spooky-breathe-ms: 6000ms;
+  --gt-spooky-arc-ms: 2400ms;
+  --gt-spooky-badge-ms: 600ms;
+  --gt-spooky-eye-ms: 500ms;
 }

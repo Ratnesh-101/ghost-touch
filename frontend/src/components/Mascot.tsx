@@ -11,7 +11,7 @@
  * Used on screens/Start.tsx only (Requirement 12 / Lane G).
  */
 
-import type { JSX } from 'react';
+import { useCallback, useRef, type JSX } from 'react';
 
 export interface MascotProps {
   className?: string;
@@ -19,8 +19,24 @@ export interface MascotProps {
 }
 
 export function Mascot({ className = '', size = 96 }: MascotProps): JSX.Element {
+  const ref = useRef<SVGSVGElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleGlow = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.classList.add('gt-mascot--eye-glow');
+    if (timer.current !== null) clearTimeout(timer.current);
+    // Remove after animation completes (500 ms eye-glow + 100 ms margin)
+    timer.current = setTimeout(() => {
+      el.classList.remove('gt-mascot--eye-glow');
+      timer.current = null;
+    }, 700);
+  }, []);
+
   return (
     <svg
+      ref={ref}
       className={`gt-mascot ${className}`}
       width={size}
       height={size}
@@ -30,6 +46,7 @@ export function Mascot({ className = '', size = 96 }: MascotProps): JSX.Element 
       aria-hidden="true"
       focusable="false"
       data-testid="gt-creature-mascot"
+      onPointerDown={handleGlow}
     >
       {/* --- Voice: Theremin Pitch Waves (Tone Synthesizer) --- */}
       <path

@@ -55,3 +55,48 @@ export function isGuideActive(settingOn: boolean = getStoredGuideSetting()): boo
 export function isShareActive(settingOn: boolean): boolean {
   return isShareEnvOn() && settingOn;
 }
+
+/**
+ * Spooky lab (Requirement 56.3). ON by default. The build flag is off only when
+ * VITE_FEATURE_SPOOKY is exactly "0"; the stored setting is off only when it is exactly "false".
+ */
+export const STORAGE_KEY_SPOOKY = 'gt_spooky_enabled';
+
+export function isSpookyEnvOn(): boolean {
+  return import.meta.env.VITE_FEATURE_SPOOKY !== '0';
+}
+
+/** Active = build flag on AND the setting not switched off (`false` or "false"; anything else is on). */
+export function isSpookyActive(settingValue: unknown = getStoredSpookySetting()): boolean {
+  return isSpookyEnvOn() && settingValue !== false && settingValue !== 'false';
+}
+
+let inMemorySpookySetting: boolean | null = null;
+const spookyListeners = new Set<() => void>();
+
+export function getStoredSpookySetting(): boolean {
+  if (inMemorySpookySetting !== null) {
+    return inMemorySpookySetting;
+  }
+  return safeGet(STORAGE_KEY_SPOOKY) !== 'false';
+}
+
+export function setStoredSpookySetting(enabled: boolean): void {
+  safeSet(STORAGE_KEY_SPOOKY, enabled ? 'true' : 'false');
+  inMemorySpookySetting = enabled;
+  spookyListeners.forEach((listener) => listener());
+}
+
+/** Lets the app react at once when the switch changes (56.3e). Returns an unsubscribe function. */
+export function subscribeSpooky(listener: () => void): () => void {
+  spookyListeners.add(listener);
+  return () => {
+    spookyListeners.delete(listener);
+  };
+}
+
+export function _resetSpookySettingForTesting(): void {
+  inMemorySpookySetting = null;
+  safeRemove(STORAGE_KEY_SPOOKY);
+  spookyListeners.forEach((listener) => listener());
+}

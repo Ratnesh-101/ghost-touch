@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_FEATURE_GUIDE?: string;
   readonly VITE_FEATURE_SHARE?: string;
   readonly VITE_FEATURE_HUNT?: string;
+  readonly VITE_FEATURE_SPOOKY?: string;
 }
 
 interface ImportMeta {
