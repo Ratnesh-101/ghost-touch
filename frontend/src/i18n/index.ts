@@ -315,7 +315,7 @@ const en: Record<string, string> = {
   'lab.settings.vibrationHelpNote':
     'Menu names and paths may vary across Android versions and phone makers.',
   'lab.loading.title': 'The lab is powering up',
-  'lab.loading.hint': 'Reading your diagram…',
+  'lab.loading.hint': 'Stitching the creature eyes to your diagram.',
   'lab.raw.notice': "The creature's eyes are blurry. You can still feel the outlines.",
   'lab.specimen.triangle': 'Right triangle',
   'lab.specimen.sine': 'Sine wave',
@@ -344,6 +344,10 @@ const en: Record<string, string> = {
   'lab.settings.guideOn': 'Finger guidance enabled.',
   'lab.settings.guideOff': 'Finger guidance disabled.',
   'lab.settings.guideHint': 'Tones and vibration guide your finger to targets.',
+  'settings.spooky': 'Spooky effects',
+  'settings.spooky.hint': 'Fog, glowing eyes and creature jokes.',
+  'settings.spooky.on': 'Spooky effects on.',
+  'settings.spooky.off': 'Spooky effects off.',
   // Semantic voice targets (Lane g4-semantic-voice)
   'guide.semantic.none.peak': 'There is no peak in this diagram.',
   'guide.semantic.none.trough': 'There is no lowest point in this diagram.',
@@ -677,6 +681,36 @@ const en: Record<string, string> = {
   'host.saved.emptyNext': 'Press Back, then take a photo or try a sample. It is saved here.',
   'host.settings.next': 'Choose your language and speech speed, or press Close when done.',
   'host.raw.next': 'Drag one finger to feel the rough outlines, or press Back to try another image.',
+
+  // Spooky Ghost Host copy (Lane S2, Requirement 56)
+  'spooky.capture.success':
+    'It is alive. The creature opened its eyes on this diagram. Drag one finger to feel it, or press Help.',
+  'spooky.sample.loaded':
+    'The bolts are tight and the sample is ready. Drag one finger to feel it, or press Help.',
+  'spooky.capture.sampleLoaded':
+    'The bolts are tight and the sample is ready. Drag one finger to feel it, or press Help.',
+  'spooky.saved':
+    'Locked in the creature memory jar. Press Back to return, or choose another diagram.',
+  'spooky.saved.success':
+    'Locked in the creature memory jar. Press Back to return, or choose another diagram.',
+  'spooky.capture.photo':
+    'The photo did not reach me. Press Take photo to try again, or try a sample.',
+  'spooky.capture.photoError':
+    'The photo did not reach me. Press Take photo to try again, or try a sample.',
+  'spooky.capture.errorPhoto':
+    'The photo did not reach me. Press Take photo to try again, or try a sample.',
+  'spooky.capture.busy':
+    'The diagram did not load. Wait a moment, then press Take photo again.',
+  'spooky.capture.slow':
+    'The diagram did not load. Wait a moment, then press Take photo again.',
+  'spooky.capture.errorSlow':
+    'The diagram did not load. Wait a moment, then press Take photo again.',
+  'spooky.capture.errorBusy':
+    'The diagram did not load. Wait a moment, then press Take photo again.',
+  'spooky.ask.noSpeech':
+    'I did not hear a question. Press Ask to try again.',
+  'spooky.ask.errorNoSpeech':
+    'I did not hear a question. Press Ask to try again.',
 };
 
 // TODO-REVIEW: machine-translated strings for Hindi
@@ -971,6 +1005,10 @@ const hi: Record<string, string> = {
   'lab.settings.guideOn': 'उंगली मार्गदर्शन सक्षम किया गया।',
   'lab.settings.guideOff': 'उंगली मार्गदर्शन अक्षम किया गया।',
   'lab.settings.guideHint': 'टोन और कंपन आपकी उंगली को लक्ष्य तक ले जाते हैं।',
+  'settings.spooky': 'डरावने प्रभाव',
+  'settings.spooky.hint': 'कोहरा, चमकती आँखें और जीव के मज़ाक।',
+  'settings.spooky.on': 'डरावने प्रभाव चालू।',
+  'settings.spooky.off': 'डरावने प्रभाव बंद।',
   // Semantic voice targets (Lane g4-semantic-voice)
   'guide.semantic.none.peak': 'इस आरेख में कोई शिखर नहीं है।',
   'guide.semantic.none.trough': 'इस आरेख में कोई न्यूनतम बिंदु नहीं है।',
@@ -1308,6 +1346,22 @@ const hi: Record<string, string> = {
   'host.saved.emptyNext': 'बैक दबाएं, फिर फोटो लें या नमूना आज़माएं। वह यहां सहेजा जाएगा।',
   'host.settings.next': 'अपनी भाषा और बोलने की गति चुनें, या पूरा होने पर बंद करें दबाएं।',
   'host.raw.next': 'कच्ची रूपरेखा महसूस करने के लिए एक उंगली खींचें, या दूसरी छवि आज़माने के लिए बैक दबाएं।',
+
+  // Spooky Ghost Host copy (Lane S2, Requirement 56; plain, joke-free)
+  'spooky.capture.success': 'चित्र महसूस करने के लिए एक उंगली खींचें, या मदद दबाएं।',
+  'spooky.sample.loaded': 'नमूना तैयार है। महसूस करने के लिए एक उंगली खींचें, या मदद दबाएं।',
+  'spooky.capture.sampleLoaded': 'नमूना तैयार है। महसूस करने के लिए एक उंगली खींचें, या मदद दबाएं।',
+  'spooky.saved': 'आरेख सहेजा गया। वापस जाने के लिए बैक दबाएं, या दूसरा आरेख चुनें।',
+  'spooky.saved.success': 'आरेख सहेजा गया। वापस जाने के लिए बैक दबाएं, या दूसरा आरेख चुनें।',
+  'spooky.capture.photo': 'फोटो मुझ तक नहीं पहुंचा। पुनः प्रयास करने के लिए फोटो लें दबाएं, या कोई नमूना आज़माएं।',
+  'spooky.capture.photoError': 'फोटो मुझ तक नहीं पहुंचा। पुनः प्रयास करने के लिए फोटो लें दबाएं, या कोई नमूना आज़माएं।',
+  'spooky.capture.errorPhoto': 'फोटो मुझ तक नहीं पहुंचा। पुनः प्रयास करने के लिए फोटो लें दबाएं, या कोई नमूना आज़माएं।',
+  'spooky.capture.busy': 'चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं।',
+  'spooky.capture.slow': 'चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं।',
+  'spooky.capture.errorSlow': 'चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं।',
+  'spooky.capture.errorBusy': 'चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं।',
+  'spooky.ask.noSpeech': 'मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं।',
+  'spooky.ask.errorNoSpeech': 'मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं।',
 };
 
 // TODO-REVIEW: machine-translated strings for Gujarati
@@ -1602,6 +1656,10 @@ const gu: Record<string, string> = {
   'lab.settings.guideOn': 'આંગળી માર્ગદર્શન સક્ષમ કર્યું.',
   'lab.settings.guideOff': 'આંગળી માર્ગદર્શન અક્ષમ કર્યું.',
   'lab.settings.guideHint': 'ટોન અને વાઇબ્રેશન તમારી આંગળીને લક્ષ્ય સુધી લઈ જાય છે.',
+  'settings.spooky': 'ડરામણી અસરો',
+  'settings.spooky.hint': 'ધુમ્મસ, ચમકતી આંખો અને જીવની મજાક.',
+  'settings.spooky.on': 'ડરામણી અસરો ચાલુ.',
+  'settings.spooky.off': 'ડરામણી અસરો બંધ.',
   // Semantic voice targets (Lane g4-semantic-voice)
   'guide.semantic.none.peak': 'આ આકૃતિમાં કોઈ શિખર નથી.',
   'guide.semantic.none.trough': 'આ આકૃતિમાં કોઈ સૌથી નીચું બિંદુ નથી.',
@@ -1940,6 +1998,22 @@ const gu: Record<string, string> = {
   'host.saved.emptyNext': 'બેક દબાવો, પછી ફોટો લો અથવા નમૂનો અજમાવો. તે અહીં સેવ થશે.',
   'host.settings.next': 'તમારી ભાષા અને વાણી ગતિ પસંદ કરો, અથવા પૂર્ણ થાય ત્યારે બંધ કરો દબાવો.',
   'host.raw.next': 'કાચી રૂપરેખા અનુભવવા માટે એક આંગળી ખેંચો, અથવા બીજી ઇમેજ અજમાવવા માટે બેક દબાવો.',
+
+  // Spooky Ghost Host copy (Lane S2, Requirement 56; plain, joke-free)
+  'spooky.capture.success': 'આકૃતિ અનુભવવા માટે એક આંગળી ખેંચો, અથવા મદદ દબાવો.',
+  'spooky.sample.loaded': 'નમૂનો તૈયાર છે. અનુભવવા માટે એક આંગળી ખેંચો, અથવા મદદ દબાવો.',
+  'spooky.capture.sampleLoaded': 'નમૂનો તૈયાર છે. અનુભવવા માટે એક આંગળી ખેંચો, અથવા મદદ દબાવો.',
+  'spooky.saved': 'આકૃતિ સેવ થઈ. પાછા જવા માટે બેક દબાવો, અથવા બીજી આકૃતિ પસંદ કરો.',
+  'spooky.saved.success': 'આકૃતિ સેવ થઈ. પાછા જવા માટે બેક દબાવો, અથવા બીજી આકૃતિ પસંદ કરો.',
+  'spooky.capture.photo': 'ફોટો મારા સુધી પહોંચ્યો નથી. ફરી પ્રયાસ કરવા માટે ફોટો લો દબાવો, અથવા નમૂનો અજમાવો.',
+  'spooky.capture.photoError': 'ફોટો મારા સુધી પહોંચ્યો નથી. ફરી પ્રયાસ કરવા માટે ફોટો લો દબાવો, અથવા નમૂનો અજમાવો.',
+  'spooky.capture.errorPhoto': 'ફોટો મારા સુધી પહોંચ્યો નથી. ફરી પ્રયાસ કરવા માટે ફોટો લો દબાવો, અથવા નમૂનો અજમાવો.',
+  'spooky.capture.busy': 'આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો.',
+  'spooky.capture.slow': 'આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો.',
+  'spooky.capture.errorSlow': 'આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો.',
+  'spooky.capture.errorBusy': 'આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો.',
+  'spooky.ask.noSpeech': 'મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો.',
+  'spooky.ask.errorNoSpeech': 'મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો.',
 };
 
 /**
@@ -1965,6 +2039,28 @@ export const ENGLISH_ONLY: Readonly<Record<string, string>> = {
   'capture.errorServer.joke': 'My lightning rod lost its spark.',
   'speech.noVoiceNotice': "I don't have a {lang} voice on this phone, so I'll use my default voice for now.",
   'capture.errorOffline.joke': 'My antenna lost its cloud signal.',
+
+  // Spooky Ghost Host copy (Lane S2, Requirement 56; English only, never in hi or gu)
+  'spooky.capture.success':
+    'It is alive. The creature opened its eyes on this diagram. Drag one finger to feel it, or press Help.',
+  'spooky.sample.loaded':
+    'The bolts are tight and the sample is ready. Drag one finger to feel it, or press Help.',
+  'spooky.capture.sampleLoaded':
+    'The bolts are tight and the sample is ready. Drag one finger to feel it, or press Help.',
+  'spooky.saved':
+    'Locked in the creature memory jar. Press Back to return, or choose another diagram.',
+  'spooky.saved.success':
+    'Locked in the creature memory jar. Press Back to return, or choose another diagram.',
+  'spooky.capture.photo.joke': 'A bat flew off with my lens cap.',
+  'spooky.capture.photoError.joke': 'A bat flew off with my lens cap.',
+  'spooky.capture.errorPhoto.joke': 'A bat flew off with my lens cap.',
+  'spooky.capture.error.joke': 'A bat flew off with my lens cap.',
+  'spooky.capture.busy.joke': 'My bolts came loose in the storm.',
+  'spooky.capture.slow.joke': 'My bolts came loose in the storm.',
+  'spooky.capture.errorSlow.joke': 'My bolts came loose in the storm.',
+  'spooky.capture.errorBusy.joke': 'My bolts came loose in the storm.',
+  'spooky.ask.noSpeech.joke': 'Cobwebs got tangled in my ears.',
+  'spooky.ask.errorNoSpeech.joke': 'Cobwebs got tangled in my ears.',
 };
 
 /** The English-only line for a key, or null when there is none. Never falls back to another language. */

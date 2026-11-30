@@ -154,3 +154,51 @@
     filter: none !important;
   }
 }
+
+/* ==========================================================================
+   SPOOKY LAB LOADING ARC (Requirement 56, task 97 - html.gt-spooky only)
+   A thin copper arc sweeps across the loading component at ~1 Hz (2400 ms).
+   Scoped to html.gt-spooky .gt-capture so it NEVER appears on Explore.
+   ========================================================================== */
+html.gt-spooky .gt-capture .gt-lab-loading {
+  position: relative;
+  overflow: visible;
+}
+
+html.gt-spooky .gt-capture .gt-lab-loading::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border-radius: var(--gt-radius-md, 12px);
+  border: 2px solid transparent;
+  border-bottom-color: var(--gt-spooky-arc, var(--gt-copper));
+  box-shadow: 0 0 8px var(--gt-spooky-arc-glow, var(--gt-copper-glow));
+  opacity: 0.6;
+  animation: gt-spooky-arc-sweep var(--gt-spooky-arc-ms, 2400ms) ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes gt-spooky-arc-sweep {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.gt-spooky .gt-capture .gt-lab-loading::after {
+    animation: none;
+    transition: none;
+    transform: rotate(0deg);
+    opacity: 1;
+    border-bottom-color: var(--gt-spooky-arc, var(--gt-copper));
+  }
+}

@@ -163,4 +163,72 @@ describe('a11y contrast (Requirement 12.2)', () => {
       });
     }
   });
+
+  /**
+   * Spooky fog contrast (Requirement 56.6, task 97, P206).
+   *
+   * --gt-fog-peak is rgba(222, 214, 196, 0.06) over the dark background.
+   * Compositing at 6% opacity: result ≈ bg + 0.06 * (fog_rgb - bg).
+   * We compute the worst-case (lightest) fogged surface and confirm text >= 7:1 against it.
+   */
+  describe('spooky fog contrast (Requirement 56.6, task 97)', () => {
+    /**
+     * Alpha-composite a foreground rgba colour over an opaque background.
+     * Returns the resulting hex colour string.
+     */
+    function compositeOver(fgHex: string, fgAlpha: number, bgHex: string): string {
+      const [fr, fg_, fb] = hexToRgb(fgHex);
+      const [br, bg_g, bb] = hexToRgb(bgHex);
+      const a = Math.min(1, Math.max(0, fgAlpha));
+      const r = Math.round(fr * a + br * (1 - a));
+      const g = Math.round(fg_ * a + bg_g * (1 - a));
+      const b = Math.round(fb * a + bb * (1 - a));
+      return '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+    }
+
+    it('fog-peak token (--gt-fog-peak) exists in tokens.css as an rgba value referencing bone over bg', () => {
+      // The token is defined as rgba() in tokens.css; the hex extractor won't pick it up.
+      // We verify the token name is present and reason about its value directly.
+      expect(tokensCss).toContain('--gt-fog-peak');
+    });
+
+    it('text (#eafff5) on worst-case fogged background (6% bone over gt-bg) is >= 7:1 (AAA)', () => {
+      // --gt-bg = #0b0e0c, fog = rgba(#ded6c4, 0.06)
+      const bgHex = tokens['--gt-bg'];
+      expect(bgHex).toBeDefined();
+      if (!bgHex) return;
+      // Composite 6% bone (#ded6c4) over bg
+      const foggedBg = compositeOver('#ded6c4', 0.06, bgHex);
+      // Text colour: --gt-text = #eafff5
+      const textHex = tokens['--gt-text'];
+      expect(textHex).toBeDefined();
+      if (!textHex) return;
+      const ratio = contrastRatio(textHex, foggedBg);
+      expect(ratio).toBeGreaterThanOrEqual(7.0);
+    });
+
+    it('primary text (#f5fff8) on fogged gt-surface (6% bone) is >= 7:1 (AAA)', () => {
+      const bgHex = tokens['--gt-surface'];
+      expect(bgHex).toBeDefined();
+      if (!bgHex) return;
+      const foggedBg = compositeOver('#ded6c4', 0.06, bgHex);
+      const textHex = tokens['--gt-text-primary'];
+      expect(textHex).toBeDefined();
+      if (!textHex) return;
+      const ratio = contrastRatio(textHex, foggedBg);
+      expect(ratio).toBeGreaterThanOrEqual(7.0);
+    });
+
+    it('bone text (#ded6c4) on fogged gt-bg (6% bone) is >= 7:1 (AAA, secondary text)', () => {
+      const bgHex = tokens['--gt-bg'];
+      expect(bgHex).toBeDefined();
+      if (!bgHex) return;
+      const foggedBg = compositeOver('#ded6c4', 0.06, bgHex);
+      const textHex = tokens['--gt-text-secondary'];
+      expect(textHex).toBeDefined();
+      if (!textHex) return;
+      const ratio = contrastRatio(textHex, foggedBg);
+      expect(ratio).toBeGreaterThanOrEqual(7.0);
+    });
+  });
 });

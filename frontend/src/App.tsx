@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type JSX } from 'react';
 import { warmBackendOncePerSession } from './api/health';
 import type { SceneMode } from './api/scene';
-import { isShareEnvOn } from './config/features';
+import { isShareEnvOn, isSpookyActive, subscribeSpooky } from './config/features';
 import type { DiagramScene } from './core/scene';
 import {
   makeId,
@@ -272,9 +272,28 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   const hash = useSyncExternalStore(subscribeHash, readHash, readHash);
   const currentLang = useSyncExternalStore(subscribeLang, getLang, getLang);
   const [drivers] = useState<Drivers>(() => initialDrivers ?? createBrowserDrivers());
+  useEffect(() => {
+    // Spooky lab (Requirement 56.3e): class on <html> at start and at once when the switch changes.
+    const apply = (): void => {
+      document.documentElement.classList.toggle('gt-spooky', isSpookyActive());
+    };
+    apply();
+    const unsubscribe = subscribeSpooky(apply);
+    return () => {
+      unsubscribe();
+      document.documentElement.classList.remove('gt-spooky');
+    };
+  }, []);
   const lastExploreScene = useRef<DiagramScene | null>(null);
+  // Tracks whether the cold-load share error speech has been spoken within a user gesture.
+  // Starts false; set to true the first time handleGoToStart fires from a shareError cold load
+  // so subsequent taps don't re-speak the error (the user has already heard it once on tap).
+  const coldLoadSpeechRef = useRef(false);
+  // The initial hash at mount time, captured once so cold-load effects can read it without
+  // subscribing to hash changes (the hash effect below handles subsequent changes separately).
+  const initialHashRef = useRef(readHash());
   const [view, setView] = useState<View>(() => {
-    const currentHash = readHash();
+    const currentHash = initialHashRef.current;
     if (isTeachHash(currentHash) && isTeacherActive()) {
       return { screen: 'teach' };
     }
@@ -296,7 +315,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   });
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const photoTracker = useRef<PhotoUrlTracker>(createPhotoUrlTracker());
-  const lastProcessedHash = useRef<string | null>(readHash());
+  const lastProcessedHash = useRef<string | null>(initialHashRef.current);
   // The hash handler runs after the browser has already moved the URL, so it reads the screen
   // that is showing through a ref instead of a stale closure.
   const viewRef = useRef(view);
@@ -353,6 +372,34 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
       return;
     }
     void warmBackendOncePerSession();
+  }, []);
+
+  // Task 98 — G2: speak the share error (or share-gate announcement) on cold load.
+  //
+  // On a hashchange the hash effect below calls speakShareAnnouncements. On a cold tab open
+  // there is no hashchange, so a blind user opening a bad share link hears silence.
+  //
+  // Pattern mirrors Start's speakIntro: attempt speech on mount; if Chrome blocked it
+  // (speech requires a user gesture), the first tap on "Go to start" speaks the error again
+  // before the navigation message so the user always hears it (Task 98 / G2).
+  //
+  // Share-gate users tap "Open" which already calls speakShareAnnouncements via openSharedDiagram,
+  // so we only need to speak for shareError here (the gate is a user-initiated flow anyway).
+  useEffect(() => {
+    const initView = viewRef.current;
+    if (initView.screen !== 'shareError') {
+      // If we started on the teach hash but teacher tools are disabled, clear the stale hash
+      // so the browser's back-button history is not polluted and the URL is clean.
+      if (isTeachHash(initialHashRef.current) && !isTeacherActive()) {
+        clearHash();
+      }
+      return;
+    }
+    if (!drivers.speech.canSpeak) return;
+    // Attempt speech on mount — Chrome may block it before the first gesture.
+    // coldLoadSpeechRef stays false so handleGoToStart knows to re-speak on the first tap.
+    drivers.speech.speak(initView.announced, LANG_BCP47[getLang()]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -739,8 +786,16 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
 
   const handleGoToStart = (): void => {
     clearHash();
-    const announced = t('host.start.next');
-    drivers.speech.speak(announced, LANG_BCP47[currentLang]);
+    // Task 98 / G2: if the app cold-loaded on shareError, speak the error on the first gesture
+    // (Chrome blocks speech synthesis before a user gesture; the mount-time speak may have been
+    // silent). We use coldLoadSpeechRef to fire only once and avoid a double-speak loop.
+    if (!coldLoadSpeechRef.current && viewRef.current.screen === 'shareError') {
+      coldLoadSpeechRef.current = true;
+      drivers.speech.speak(viewRef.current.announced, LANG_BCP47[getLang()]);
+      drivers.speech.speak(t('host.start.next'), LANG_BCP47[currentLang], { queue: true });
+    } else {
+      drivers.speech.speak(t('host.start.next'), LANG_BCP47[currentLang]);
+    }
     setView({ screen: 'start' });
   };
 

@@ -1,0 +1,247 @@
+/**
+ * Ghost Touch — Spooky Lab Layer (Requirement 56, task 97, lane S3 visuals)
+ *
+ * Halloween lives in the creature, never the user (product.md principle 5).
+ *
+ * Rules:
+ *  - Every rule begins with html.gt-spooky AND names an allowed surface class.
+ *  - Allowed surfaces: .gt-start-surface, .gt-capture, .gt-lab-settings__sheet
+ *  - NO selector touches .gt-explore*, body, *, :root, #root, or any Explore class.
+ *  - Every colour is var(--gt-...) or transparent or currentColor — no hex and no functional colour notation,
+ *    or named colour, in rules or keyframes.
+ *  - Every animation-duration >= 334 ms (SPOOKY_MIN_MS). Every loop period >= 2000 ms.
+ *  - Every @keyframes block used here has a prefers-reduced-motion twin below.
+ *  - No stepped timing function.
+ *  - Effects sit behind content (z-index: 0); content is lifted to z-index: 1.
+ *  - Effect pseudo-elements: pointer-events: none; content: ""; z-index: 0.
+ *  - No new sounds, vibrations, speech, focusable elements, live regions, or roles.
+ *  - NOTHING on Explore.
+ */
+
+/* ==========================================================================
+   START SCREEN — fog band, lab-lamp glow, badge stitch glow, mascot eye glow
+   ========================================================================== */
+
+/* Lift content above pseudo-element effects */
+html.gt-spooky .gt-start-surface {
+  position: relative;
+}
+
+html.gt-spooky .gt-start-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fog band: faint bone fog drifting behind content, peak opacity 0.06 */
+html.gt-spooky .gt-start-surface::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to top,
+    var(--gt-fog-peak) 0%,
+    var(--gt-fog) 40%,
+    transparent 100%
+  );
+  animation: gt-spooky-fog-drift var(--gt-spooky-drift-ms) ease-in-out infinite;
+}
+
+/* Lab-lamp glow: soft green radial behind the logo area */
+html.gt-spooky .gt-start-surface::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 320px;
+  height: 240px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--gt-spooky-lamp) 0%,
+    transparent 70%
+  );
+  opacity: 0.8;
+  animation: gt-spooky-lamp-breathe var(--gt-spooky-breathe-ms) ease-in-out infinite;
+}
+
+/* Badge stitch glow: copper pulse on the "Wake the creature" CTA badge (~600 ms, once).
+   The badge's existing cta-idle-glow runs alongside this via the multi-animation shorthand. */
+html.gt-spooky .gt-start-surface .gt-start__action-badge {
+  animation:
+    cta-idle-glow 3s ease-in-out infinite,
+    gt-spooky-badge-pulse var(--gt-spooky-badge-ms) ease-out 1 forwards;
+}
+
+/* Mascot eye glow: .gt-mascot--eye-glow class toggled by Mascot.tsx on pointer-down */
+html.gt-spooky .gt-mascot--eye-glow {
+  filter: drop-shadow(0 0 10px var(--gt-green-glow));
+  animation: gt-spooky-eye-glow var(--gt-spooky-eye-ms) ease-out forwards;
+}
+
+/* ==========================================================================
+   CAPTURE SCREEN (idle and loading state) — fog band behind content
+   ========================================================================== */
+
+html.gt-spooky .gt-capture {
+  position: relative;
+}
+
+html.gt-spooky .gt-capture > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.gt-spooky .gt-capture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to top,
+    var(--gt-fog-peak) 0%,
+    var(--gt-fog) 50%,
+    transparent 100%
+  );
+  animation: gt-spooky-fog-drift var(--gt-spooky-drift-ms) ease-in-out infinite;
+}
+
+/* ==========================================================================
+   SETTINGS SHEET — faint static fog band (no motion)
+   ========================================================================== */
+
+html.gt-spooky .gt-lab-settings__sheet {
+  position: relative;
+}
+
+html.gt-spooky .gt-lab-settings__sheet > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.gt-spooky .gt-lab-settings__sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    var(--gt-fog-peak) 0%,
+    transparent 60%
+  );
+  opacity: 1;
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   Rules: no hex and no functional colour notation; all durations >= 334 ms; all loops >= 2000 ms; no stepped timing.
+   Every keyframe block has a prefers-reduced-motion twin below.
+   ========================================================================== */
+
+/* Fog drift: slow sideways oscillation, period 24 s (looping) */
+@keyframes gt-spooky-fog-drift {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(12px);
+    opacity: 0.75;
+  }
+}
+
+/* Lab lamp breathe: gentle green radial pulse, period 6 s (looping) */
+@keyframes gt-spooky-lamp-breathe {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Eye glow: single green flash, 500 ms, plays once (forwards) */
+@keyframes gt-spooky-eye-glow {
+  0% {
+    filter: drop-shadow(0 0 6px var(--gt-green-glow));
+    opacity: 0.9;
+  }
+  40% {
+    filter: drop-shadow(0 0 18px var(--gt-green-glow-strong));
+    opacity: 1;
+  }
+  100% {
+    filter: drop-shadow(0 0 10px var(--gt-green-glow));
+    opacity: 1;
+  }
+}
+
+/* Badge stitch glow: copper pulse ~600 ms, plays once (forwards) */
+@keyframes gt-spooky-badge-pulse {
+  0% {
+    box-shadow:
+      0 4px 20px transparent,
+      0 0 14px var(--gt-copper-glow);
+  }
+  40% {
+    box-shadow:
+      0 4px 28px transparent,
+      0 0 32px var(--gt-copper-bright);
+  }
+  100% {
+    box-shadow:
+      0 4px 20px transparent,
+      0 0 16px var(--gt-copper-glow);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — every animation above is disabled; end state is shown.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Fog on Start: show at mid-opacity, no drift */
+  html.gt-spooky .gt-start-surface::before {
+    animation: none;
+    transition: none;
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* Lamp on Start: show at mid-glow, no breathe */
+  html.gt-spooky .gt-start-surface::after {
+    animation: none;
+    transition: none;
+    opacity: 0.8;
+  }
+
+  /* Badge: show glowing end state, no animation */
+  html.gt-spooky .gt-start-surface .gt-start__action-badge {
+    animation: none;
+    transition: none;
+    box-shadow: 0 4px 20px transparent, 0 0 16px var(--gt-copper-glow);
+  }
+
+  /* Mascot eye: show glowing end state, no animation */
+  html.gt-spooky .gt-mascot--eye-glow {
+    animation: none;
+    transition: none;
+    filter: drop-shadow(0 0 10px var(--gt-green-glow));
+  }
+
+  /* Fog on Capture: show at mid-opacity, no drift */
+  html.gt-spooky .gt-capture::before {
+    animation: none;
+    transition: none;
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* Settings sheet::before has no animation — no twin needed. */
+}

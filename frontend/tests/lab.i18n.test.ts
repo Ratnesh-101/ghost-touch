@@ -98,7 +98,7 @@ describe('Lab theme i18n & copy parity (Lane lab-i18n)', () => {
     expect(t('lab.settings.closed')).toBe('Settings closed');
 
     expect(t('lab.loading.title')).toBe('The lab is powering up');
-    expect(t('lab.loading.hint')).toBe('Reading your diagram…');
+    expect(t('lab.loading.hint')).toBe('Stitching the creature eyes to your diagram.');
 
     expect(t('lab.raw.notice')).toBe("The creature's eyes are blurry. You can still feel the outlines.");
 
