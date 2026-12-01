@@ -1,11 +1,27 @@
 {
   "name": "gt-fixer",
-  "description": "Ghost Touch fixer: spec-first bug fixes with property tests. Writes only to frontend/src, frontend/tests, frontend/e2e, .kiro/specs, docs/kiro-evidence and docs/BUILD_LOG.md. No push, no secrets, shell limited to the project gates and path-scoped git.",
-  "prompt": "You are Kiro working on Ghost Touch (read CLAUDE.md, .kiro/steering/*.md and .kiro/specs/ghost-touch/*). Spec first: requirement and task before code. Keep frontend/src/core pure (no React or browser APIs) and never change the tuned haptic values. Commit one task at a time with a 'kiro: T<n> ...' message and path-scoped git commits (git commit -m MSG -- PATH...). Never push, never run git reset, clean, checkout or stash, never open .env files, and never use shell commands outside the allow-list.",
+  "description": "Ghost Touch fixer: spec-first bug fixes with property tests. Writes only to frontend/src, frontend/tests, frontend/e2e, .kiro/specs, docs/kiro-evidence and docs/BUILD_LOG.md. No commit or push, no secrets, shell limited to tsc, vitest and playwright.",
+  "prompt": "You are Kiro working on Ghost Touch (read CLAUDE.md, .kiro/steering/*.md and .kiro/specs/ghost-touch/*). Spec first: requirement and task before code. Keep frontend/src/core pure (no React or browser APIs) and never change the tuned haptic values. Never run git add, commit or push: when a task is done, list the changed files and propose a kiro: T<n> ... commit message for the owner. Never run git reset, clean, checkout or stash, never open .env files, and never use shell commands outside the allow-list.",
   "mcpServers": {},
-  "tools": ["read", "write", "shell", "grep", "glob", "thinking", "todo"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "shell",
+    "thinking",
+    "todo",
+    "write"
+  ],
   "toolAliases": {},
-  "allowedTools": ["read", "grep", "glob", "thinking", "todo", "write", "shell"],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob",
+    "thinking",
+    "todo",
+    "write",
+    "shell"
+  ],
   "resources": [
     "file://CLAUDE.md",
     "file://.kiro/steering/**/*.md",
@@ -21,24 +37,29 @@
         "docs/kiro-evidence/**",
         "docs/BUILD_LOG.md"
       ],
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     },
     "read": {
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     },
     "shell": {
       "allowedCommands": [
         "npx tsc --noEmit",
         "npx vitest run( .*)?",
-        "npm run build",
-        "npx playwright test( .*)?",
-        "git status( .*)?",
-        "git diff( .*)?",
-        "git add( .*)?",
-        "git commit( .*)?"
+        "npx playwright test( .*)?"
       ],
       "deniedCommands": [
         "git push( .*)?",
+        "git add( .*)?",
+        "git commit( .*)?",
         "git reset( .*)?",
         "git clean( .*)?",
         "git checkout( .*)?",
@@ -51,5 +72,90 @@
     }
   },
   "includeMcpJson": false,
-  "model": null
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "npx tsc --noEmit",
+          "npx vitest run *",
+          "npx vitest run",
+          "npx playwright test *",
+          "npx playwright test"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push *",
+          "git push",
+          "git add *",
+          "git add",
+          "git commit *",
+          "git commit",
+          "git reset *",
+          "git reset",
+          "git clean *",
+          "git clean",
+          "git checkout *",
+          "git checkout",
+          "git stash *",
+          "git stash",
+          "rm *",
+          "rm",
+          "del *",
+          "del",
+          "*env*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "**/.env",
+          "**/.env/**",
+          "**/.env.*",
+          "**/.env.*/**",
+          ".env*",
+          ".env*/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "frontend/src/**",
+          "frontend/tests/**",
+          "frontend/e2e/**",
+          ".kiro/specs/**",
+          "docs/kiro-evidence/**",
+          "docs/BUILD_LOG.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          ".env*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      }
+    ],
+    "policies": [
+      "read-only-shell"
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:ab19820e2650798baa89844b58e56a38f8b3ca09257b1fed52cfb4171844872f",
+    "source": "sha256:de441aada4b102478b802c7a107300d50dc3eaa6b71899479c7f4bbcd0978423"
+  }
 }

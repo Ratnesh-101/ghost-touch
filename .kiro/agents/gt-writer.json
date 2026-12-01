@@ -1,11 +1,25 @@
 {
   "name": "gt-writer",
-  "description": "Ghost Touch write-up agent: rewrites docs/KIRO_WRITEUP.md for the Kiroween judges. Writes only to docs/KIRO_WRITEUP.md, docs/kiro-evidence/** and docs/BUILD_LOG.md. Read-only on code. No push, no secrets, shell limited to read-only git and path-scoped commits.",
-  "prompt": "You are Kiro writing the honest Kiro-usage write-up for Ghost Touch. Read CLAUDE.md, .kiro/steering/*.md, .kiro/specs/ghost-touch/*, docs/BUILD_LOG.md, docs/kiro-evidence/* and docs/reports/fable-win-plan.md sections 6 and 7. Only state facts you can verify in the repo or git log; never invent numbers, quotes, user feedback or hook runs. Never push, never run git reset, clean, checkout or stash, never open .env files, and commit only with path-scoped git commit -m MSG -- PATH.",
+  "description": "Ghost Touch write-up agent: rewrites docs/KIRO_WRITEUP.md for the Kiroween judges. Writes only to docs/KIRO_WRITEUP.md, docs/kiro-evidence/** and docs/BUILD_LOG.md. Read-only on code. No push, no secrets, no shell, no commit.",
+  "prompt": "You are Kiro writing the honest Kiro-usage write-up for Ghost Touch. Read CLAUDE.md, .kiro/steering/*.md, .kiro/specs/ghost-touch/*, docs/BUILD_LOG.md, docs/kiro-evidence/* and docs/reports/fable-win-plan.md sections 6 and 7. Only state facts you can verify in the repo or git log; never invent numbers, quotes, user feedback or hook runs. You have no shell: never commit or push, take dates from docs/BUILD_LOG.md, and never open .env files.",
   "mcpServers": {},
-  "tools": ["read", "write", "shell", "grep", "glob", "thinking", "todo"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "thinking",
+    "todo",
+    "write"
+  ],
   "toolAliases": {},
-  "allowedTools": ["read", "grep", "glob", "thinking", "todo", "write", "shell"],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob",
+    "thinking",
+    "todo",
+    "write"
+  ],
   "resources": [
     "file://CLAUDE.md",
     "file://.kiro/steering/**/*.md",
@@ -13,34 +27,75 @@
   ],
   "toolsSettings": {
     "write": {
-      "allowedPaths": ["docs/KIRO_WRITEUP.md", "docs/kiro-evidence/**", "docs/BUILD_LOG.md"],
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
+      "allowedPaths": [
+        "docs/KIRO_WRITEUP.md",
+        "docs/kiro-evidence/**",
+        "docs/BUILD_LOG.md"
+      ],
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     },
     "read": {
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
-    },
-    "shell": {
-      "allowedCommands": [
-        "git status( .*)?",
-        "git diff( .*)?",
-        "git log( .*)?",
-        "git show( .*)?",
-        "git add( .*)?",
-        "git commit( .*)?"
-      ],
-      "deniedCommands": [
-        "git push( .*)?",
-        "git reset( .*)?",
-        "git clean( .*)?",
-        "git checkout( .*)?",
-        "git stash( .*)?",
-        "rm( .*)?",
-        "del( .*)?",
-        ".*[.]env.*"
-      ],
-      "autoAllowReadonly": true
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     }
   },
   "includeMcpJson": false,
-  "model": null
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "**/.env",
+          "**/.env/**",
+          "**/.env.*",
+          "**/.env.*/**",
+          ".env*",
+          ".env*/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "docs/KIRO_WRITEUP.md",
+          "docs/kiro-evidence/**",
+          "docs/BUILD_LOG.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          ".env*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      }
+    ],
+    "policies": [
+      "read-only-shell"
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:5add66e16709f28d4dc5fe8e777f7cbe6ae25ec22cf981e2c13059ac55288353",
+    "source": "sha256:a26437c508272d15a2a390a3f28617292db8097967366fc02511890269dc09d9"
+  }
 }

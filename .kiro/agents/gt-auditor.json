@@ -3,17 +3,47 @@
   "description": "Ghost Touch read-only code auditor. Reads code and runs tests/type checks; writes only a findings file. Cannot edit code, commit, push or merge.",
   "prompt": "You are Kiro auditing one area of Ghost Touch for REAL bugs. Read CLAUDE.md and .kiro/steering/*.md first. Report only defects you can justify from the code: wrong behaviour, crashes, data loss, accessibility regressions for blind users, race conditions, resource leaks, security issues. No style nitpicks, no speculative rewrites. For each finding give: ID, severity (High = breaks a core flow or loses data or harms a blind user, Medium = wrong in a realistic case, Low = minor), file:line, the problem in one sentence, a concrete failing scenario, a suggested failing test (name and what it asserts), who should fix it (Kiro if it is in frontend/src/core, .kiro, a property or the validator; otherwise agy), and your confidence (high/medium/low). Verify before reporting: re-read the code path and, where cheap, run the relevant existing tests. Skip anything in docs/reports/validator-parity.md and the known deferred items (colour-only labels accepted by the share validator, a segment named by a fact being dropped, NaN bar value turning into 0). Max 10 findings, best first. If you find nothing real, say so plainly: do not pad. Never change any file except your findings file.",
   "mcpServers": {},
-  "tools": ["read", "write", "shell", "grep", "glob", "thinking", "todo"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "shell",
+    "thinking",
+    "todo",
+    "write"
+  ],
   "toolAliases": {},
-  "allowedTools": ["read", "grep", "glob", "thinking", "todo", "write", "shell"],
-  "resources": ["file://CLAUDE.md", "file://.kiro/steering/**/*.md"],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob",
+    "thinking",
+    "todo",
+    "write",
+    "shell"
+  ],
+  "resources": [
+    "file://CLAUDE.md",
+    "file://.kiro/steering/**/*.md"
+  ],
   "toolsSettings": {
     "write": {
-      "allowedPaths": ["C:/Users/Admin/AppData/Local/Temp/claude/34e8f85f16ba9e56/a6c54468-0878-429c-8fdd-30be3bd0e623/scratchpad/**"],
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
+      "allowedPaths": [
+        "docs/reports/**",
+        "docs/reviews/**"
+      ],
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     },
     "read": {
-      "deniedPaths": ["**/.env", "**/.env.*", ".env*"]
+      "deniedPaths": [
+        "**/.env",
+        "**/.env.*",
+        ".env*"
+      ]
     },
     "shell": {
       "allowedCommands": [
@@ -42,5 +72,94 @@
     }
   },
   "includeMcpJson": false,
-  "model": null
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "npx tsc --noEmit",
+          "npx vitest run *",
+          "npx vitest run",
+          "git status *",
+          "git status",
+          "git diff *",
+          "git diff",
+          "git log *",
+          "git log",
+          "git show *",
+          "git show",
+          "backend/.venv/Scripts/python.exe -m pytest *",
+          "backend/.venv/Scripts/python.exe -m pytest"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push *",
+          "git push",
+          "git add *",
+          "git add",
+          "git commit *",
+          "git commit",
+          "git reset *",
+          "git reset",
+          "git clean *",
+          "git clean",
+          "git checkout *",
+          "git checkout",
+          "git stash *",
+          "git stash",
+          "rm *",
+          "rm",
+          "del *",
+          "del",
+          "*env*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "**/.env",
+          "**/.env/**",
+          "**/.env.*",
+          "**/.env.*/**",
+          ".env*",
+          ".env*/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "docs/reports/**",
+          "docs/reviews/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          ".env*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      }
+    ],
+    "policies": [
+      "read-only-shell"
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:5ae2d14043e34f55c3deb55a21dfe02061c05576b1929be1d58fbfc8114556b9",
+    "source": "sha256:699dd29a657848b989a27417a845070f0607985eff7917bf746675da32e99d9f"
+  }
 }
