@@ -1,0 +1,34 @@
+﻿Kiro
+Kiro specs
+Kiro hooks
+Kiro steering
+Kiro custom agents
+TypeScript
+React 19
+Vite
+vite-plugin-pwa (installable PWA)
+Vitest
+fast-check
+Playwright
+pdf.js (pdfjs-dist)
+Web Vibration API
+Web Audio API
+Web Speech API
+Python 3.11
+FastAPI
+Uvicorn
+Pydantic v2
+OpenCV (opencv-python-headless)
+NumPy
+httpx
+pytest
+Hypothesis
+Ruff
+Google Gemini API (google-genai)
+OpenAI API
+Nebius Token Factory
+Vercel
+Render
+GitHub Actions
+Antigravity
+Claude Code
