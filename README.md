@@ -167,7 +167,7 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 
 ## Tests
 
-Current test suite status: On 2026-11-25 (at main d78a941): frontend tests 3,318 passed (plus 1 todo) in 261 files; backend tests 931 passed; the Playwright suite passes in CI across two Galaxy phone viewports and includes emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 52; properties numbered to P186; tasks 89; commits 1041, of which 129 carry the kiro: prefix.
+Current test suite status: On 2026-11-25 (at main d95f05c): frontend tests 3,318 passed (plus 1 todo) in 261 files; backend tests 931 passed; the Playwright suite passes in CI across two Galaxy phone viewports and includes emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 52; properties numbered to P186; tasks 89; commits 1041, of which 129 carry the kiro: prefix.
 
 ```bash
 # Frontend: Vitest and fast-check property tests
