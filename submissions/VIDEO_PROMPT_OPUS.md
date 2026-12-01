@@ -18,7 +18,7 @@ READ FIRST (if present; if `submissions/` is missing, use the facts below and `d
 - Three samples work fully offline: right triangle, sine wave, bar chart.
 
 ## What Kiro did (this is the point of the video)
-- 56 numbered requirements in `.kiro/specs/ghost-touch/requirements.md` (specs written before the behaviour: Requirement 53 Ghost Host, 55 Ghost Hunt, 56 Spooky lab), with design properties and tasks. Property-based tests (fast-check) check the pure core, for example the haptic engine, hit testing, pitch mapping and the Ghost Host joke gating.
+- 56 numbered requirements in `.kiro/specs/ghost-touch/requirements.md` (spec-first: the task log in `.kiro/specs/ghost-touch/tasks.md` records each requirement being written before its code, for example Requirement 53 Ghost Host and 56 Spooky lab; do not claim more than the task log shows), with design properties and tasks. Property-based tests (fast-check) check the pure core, for example the haptic engine, hit testing, pitch mapping and the Ghost Host joke gating.
 - Steering docs in `.kiro/steering/` hold the tuned haptic values (line 80 ms, corner 50-90-50, 450 ms quiet) and rules like "the core stays pure".
 - Hooks in `.kiro/hooks/` (property tests on save, a11y on save, type regeneration when the schema changes, and others).
 - Four custom Kiro agents in `.kiro/agents/` with narrow permissions (auditor and reviewer write only reports; the fixer can only run tsc, vitest and playwright and never commits; the writer has no shell).
