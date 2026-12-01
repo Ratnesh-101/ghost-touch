@@ -5124,12 +5124,12 @@ Format for each entry:
 - Verified by Claude Code: `tsc --noEmit` clean, full `vitest run` 264 files / 3381 passed, `npm run build` ok, no change to core haptic files. Ran `kiro-cli agent upgrade .kiro/agents` (format and engine fields only; prompts unchanged).
 - Wrote `submission/` (Devpost draft, demo script, checklist, built_with, STEMergent notes) with a Kiro default-agent lane; nothing committed. Opus 5.5 planned the work and advised on the start-date wording, Hindi/Gujarati disclosure and the commit plan.
 
-## 2026-11-15 — Kiro — Task 92: close low review findings (92.7, 92.9)
+## 2026-11-27 to 2026-11-28 (date corrected 2026-12-01; first written as 2026-11-15) — Kiro — Task 92: close low review findings (92.7, 92.9)
 - P194 gap: added a test in `frontend/tests/host.screen.oracle.test.tsx` that builds the Explore entry line with `exploreAnnouncement`, checks it with `lintHostLine` (en, hi, gu), renders `Explore`, and confirms the line is shown once and Explore does not speak it again on mount.
 - P196: jsdom has no layout, so a 200 % font scale cannot be measured. Kept the stylesheet check and renamed the test to say "stylesheet text only (no 200% font measurement)". The 200 % font row stays with the phone test (92.8, open, owner runs it).
 - No `frontend/src` change; no bug found. Gate: `tsc --noEmit` 0 errors, `vitest run` 264 files / 3384 passed / 1 todo, `npm run build` ok. Ticked 92.7 and 92.9 in `tasks.md`; 92.8 left open. Nothing committed.
 
-## 2026-11-15 - Kiro - e2e: Start tap now speaks host.capture.next (Requirement 53.2)
+## 2026-11-27 to 2026-11-28 (date corrected 2026-12-01; first written as 2026-11-15) - Kiro - e2e: Start tap now speaks host.capture.next (Requirement 53.2)
 - `frontend/e2e/phone-test-emulated.spec.ts`: PT 2.1/2.2, PT 3.8/3.9 and PT 12 hi/gu expected `capture.prompt`; the app speaks `host.capture.next` after the Start tap. The three assertions now use `host.capture.next` per language (`t(...)`, `tables.hi[...]`, `tables[lang][...]`). Vibration 50, the persistence reload and the language selection are unchanged. Not a source regression, so no `src` change.
 - Results: `phone-test-emulated.spec.ts` 32 passed (both projects); full `npx playwright test` 188 passed, 0 failed (output in `playwright-full.txt` at the repo root). Nothing committed.
 
@@ -5139,3 +5139,12 @@ Format for each entry:
 - Verified by Claude Code: tsc clean, vitest 268 files / 3428 passed, build ok, Playwright 210 passed on both emulated phones. No commits made. `.kiro/agents` permission rules added by `kiro-cli agent upgrade` are flagged for the owner (audit A4-1).
 
 - 2026-11-28 (Claude Code): updated one stale assertion in frontend/e2e/phone-test-emulated-2.spec.ts:174 (PT 11 expects host.correct.next, per task 93.3a).
+
+## 2026-11-29 to 2026-11-30 - Kiro, agy, Claude Code - Ghost Hunt, Spooky lab, history rewrite
+- Requirement 55, P199 to P203 and task 95 were written spec first; pure huntWalk with fairness property tests; the Explore Ghost hunt button sits behind VITE_FEATURE_HUNT, off on the live site, not phone-tested.
+- Task 96: the Ask error says the answer service is unreachable when the phone is online.
+- Kiro task TG1 fixed two spooky e2e tests.
+- Requirement 56, P204 to P208, task 97 and task 98 were written spec first; the Spooky lab layer is on by default with a Settings switch and VITE_FEATURE_SPOOKY=0 to disable it; it is not on Explore; not phone-tested.
+- 2026-11-30: main was rewritten and force-pushed to remove Co-Authored-By: Claude trailers. Every commit hash changed and the content did not; hashes in earlier entries are the pre-rewrite hashes.
+- Kiro reached its monthly usage limit; later work used Claude Code (Haiku) and agy.
+- 2026-12-01: agent permissions in .kiro/agents were tightened (see docs/kiro-evidence/agents-tighten.md); commit hashes cited in docs/KIRO_WRITEUP.md and README.md were updated to the post-rewrite hashes.
