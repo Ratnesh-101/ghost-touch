@@ -45,3 +45,9 @@ frontend/test-results/
 frontend/playwright-report/
 # Devpost gallery images are uploaded to Devpost, not committed (D11)
 docs/media/devpost/*.png
+
+# Submission video outputs (large files stay out of git)
+submissions/video/clips/
+submissions/video/*.mp4
+submissions/video/*.mov
+submissions/video/*.webm
