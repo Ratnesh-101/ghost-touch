@@ -711,6 +711,13 @@ const en: Record<string, string> = {
     'I did not hear a question. Press Ask to try again.',
   'spooky.ask.errorNoSpeech':
     'I did not hear a question. Press Ask to try again.',
+
+  // Wake intro (Requirement 57)
+  'host.intro.greeting': "Hi, I'm Ghost Host. I turn diagrams into touch and sound.",
+  'intro.skip': 'Skip intro',
+  'intro.label': 'Ghost Touch intro',
+  'settings.replayIntro': 'Replay intro',
+  'settings.replayIntro.hint': 'Hear and feel the short introduction again.',
 };
 
 // TODO-REVIEW: machine-translated strings for Hindi
@@ -1362,6 +1369,13 @@ const hi: Record<string, string> = {
   'spooky.capture.errorBusy': 'चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं।',
   'spooky.ask.noSpeech': 'मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं।',
   'spooky.ask.errorNoSpeech': 'मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं।',
+
+  // Wake intro (Requirement 57, machine-translated)
+  'host.intro.greeting': 'नमस्ते, मैं घोस्ट होस्ट हूँ। मैं चित्रों को स्पर्श और ध्वनि में बदलता हूँ।',
+  'intro.skip': 'परिचय छोड़ें',
+  'intro.label': 'घोस्ट टच परिचय',
+  'settings.replayIntro': 'परिचय फिर से चलाएं',
+  'settings.replayIntro.hint': 'संक्षिप्त परिचय फिर से सुनें और महसूस करें।',
 };
 
 // TODO-REVIEW: machine-translated strings for Gujarati
@@ -2014,6 +2028,13 @@ const gu: Record<string, string> = {
   'spooky.capture.errorBusy': 'આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો.',
   'spooky.ask.noSpeech': 'મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો.',
   'spooky.ask.errorNoSpeech': 'મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો.',
+
+  // Wake intro (Requirement 57, machine-translated)
+  'host.intro.greeting': 'નમસ્તે, હું ગોસ્ટ હોસ્ટ છું. હું આકૃતિઓને સ્પર્શ અને અવાજમાં બદલું છું.',
+  'intro.skip': 'પરિચય છોડો',
+  'intro.label': 'ગોસ્ટ ટચ પરિચય',
+  'settings.replayIntro': 'પરિચય ફરીથી ચલાવો',
+  'settings.replayIntro.hint': 'ટૂંકો પરિચય ફરીથી સાંભળો અને અનુભવો.',
 };
 
 /**

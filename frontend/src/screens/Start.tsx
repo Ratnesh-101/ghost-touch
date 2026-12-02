@@ -12,38 +12,83 @@
  * - All hero contents are aria-hidden="true" for screen readers.
  * - All visible strings flow through t() with full en, hi, gu translations.
  */
-import { useEffect, useRef, type JSX } from 'react';
+import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { Logo } from '../components/Logo';
 import { Mascot } from '../components/Mascot';
 import { SpookyGhost } from '../components/SpookyGhost';
+import { SpookyScene } from '../components/SpookyScene';
 import { Seam } from '../components/lab/Seam';
 import { OrganTiles, type OrganItem } from '../components/start/OrganTiles';
+import { WakeIntro } from '../components/start/WakeIntro';
+import { isIntroEnvOn } from '../config/features';
 import type { Drivers } from '../drivers';
+import { hasSeenIntro, markIntroSeen } from '../drivers/intro';
 import { handleStartTap, speakIntro, speakLangOffer } from '../flow/start';
 import { t } from '../i18n';
 
 interface StartProps {
   drivers: Drivers;
   onBegin: () => void;
+  onIntroDone?: () => void;
+  startInIntro?: boolean;
 }
 
-export function Start({ drivers, onBegin }: StartProps): JSX.Element {
+export function Start({
+  drivers,
+  onBegin,
+  onIntroDone,
+  startInIntro = false,
+}: StartProps): JSX.Element {
   const surface = useRef<HTMLButtonElement>(null);
   const started = useRef(false);
+  const greetingHeardRef = useRef(false);
+  const [phase, setPhase] = useState<'start' | 'intro'>(() =>
+    startInIntro && isIntroEnvOn() ? 'intro' : 'start',
+  );
 
   useEffect(() => {
+    if (phase !== 'start') return;
     // Chrome may refuse to speak before the first tap; the tap speaks again.
-    speakIntro(drivers);
+    speakIntro(drivers, undefined, {
+      onEnd: () => {
+        greetingHeardRef.current = true;
+      },
+    });
     speakLangOffer(drivers);
     surface.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drivers]);
+
+  const handleIntroDone = useCallback((): void => {
+    if (onIntroDone) {
+      onIntroDone();
+    } else {
+      onBegin();
+    }
+  }, [onIntroDone, onBegin]);
 
   const begin = (): void => {
     if (started.current) return;
     started.current = true;
-    handleStartTap(drivers);
-    onBegin();
+    if (isIntroEnvOn() && !hasSeenIntro()) {
+      handleStartTap(drivers, undefined, { speakNext: false });
+      markIntroSeen();
+      setPhase('intro');
+    } else {
+      handleStartTap(drivers);
+      onBegin();
+    }
   };
+
+  if (phase === 'intro') {
+    return (
+      <WakeIntro
+        drivers={drivers}
+        greetingHeard={greetingHeardRef.current}
+        onDone={handleIntroDone}
+      />
+    );
+  }
 
   const organs: OrganItem[] = [
     {
@@ -101,7 +146,8 @@ export function Start({ drivers, onBegin }: StartProps): JSX.Element {
         <span className="gt-start__subhint">{t('lab.start.subhint')}</span>
       </span>
 
-      {/* Decorative Halloween ghost (Requirement 56): aria-hidden, hidden unless html.gt-spooky */}
+      {/* Decorative Halloween scene & ghost (Requirement 56): aria-hidden, hidden unless html.gt-spooky */}
+      <SpookyScene />
       <SpookyGhost />
     </button>
   );

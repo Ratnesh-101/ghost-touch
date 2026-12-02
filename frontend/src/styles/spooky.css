@@ -48,6 +48,32 @@ html.gt-spooky .gt-start-surface::before {
   animation: gt-spooky-fog-drift var(--gt-spooky-drift-ms) ease-in-out infinite;
 }
 
+/* Spooky ghost on Capture: small in bottom-right corner, behind content */
+html.gt-spooky .gt-capture .gt-spooky-ghost {
+  display: block !important;
+  position: fixed;
+  bottom: 4px;
+  right: 6px;
+  width: 52px;
+  height: 62px;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--gt-spooky-ghost);
+  opacity: 0.68;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--gt-spooky-moon-halo) 0%,
+    transparent 70%
+  );
+  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-capture .gt-spooky-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* Lab-lamp glow: soft green radial behind the logo area */
 html.gt-spooky .gt-start-surface::after {
   content: "";
@@ -82,21 +108,21 @@ html.gt-spooky .gt-mascot--eye-glow {
   animation: gt-spooky-eye-glow var(--gt-spooky-eye-ms) ease-out forwards;
 }
 
-/* Spooky ghost in empty lower area: floats gently, faint moon glow, behind content */
+/* Spooky ghost in empty lower area: floats gently, bigger & clearer, behind content */
 html.gt-spooky .gt-start-surface .gt-spooky-ghost {
   display: block !important;
   position: absolute;
-  bottom: var(--gt-space-2xl);
-  right: var(--gt-space-xl);
-  width: 96px;
-  height: 112px;
+  bottom: var(--gt-space-xl);
+  right: var(--gt-space-md);
+  width: 124px;
+  height: 148px;
   pointer-events: none;
   z-index: 0;
   color: var(--gt-spooky-ghost);
-  opacity: 0.45;
+  opacity: 0.78;
   background: radial-gradient(
     circle at 50% 50%,
-    var(--gt-spooky-moon) 0%,
+    var(--gt-spooky-moon-halo) 0%,
     transparent 70%
   );
   animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
@@ -106,6 +132,173 @@ html.gt-spooky .gt-start-surface .gt-spooky-ghost svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+@media (max-height: 760px) {
+  html.gt-spooky .gt-start-surface .gt-spooky-ghost {
+    width: 56px;
+    height: 66px;
+    bottom: 4px;
+    right: 4px;
+  }
+}
+
+/* ==========================================================================
+   SPOOKY SCENE BACKDROP — Start & Capture (moon, webs, bats, eyes, hill, fog)
+   ========================================================================== */
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene,
+html.gt-spooky .gt-capture .gt-spooky-scene {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__vignette,
+html.gt-spooky .gt-capture .gt-spooky-scene__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--gt-spooky-night-tint) 0%,
+    transparent 62%,
+    var(--gt-spooky-vignette) 100%
+  );
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__moon,
+html.gt-spooky .gt-capture .gt-spooky-scene__moon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  animation: gt-spooky-moon-glow var(--gt-spooky-moon-glow-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__web,
+html.gt-spooky .gt-capture .gt-spooky-scene__web {
+  position: absolute;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__web--left,
+html.gt-spooky .gt-capture .gt-spooky-scene__web--left {
+  left: 0;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__web--right,
+html.gt-spooky .gt-capture .gt-spooky-scene__web--right {
+  right: 0;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__bat,
+html.gt-spooky .gt-capture .gt-spooky-scene__bat {
+  position: absolute;
+  pointer-events: none;
+  filter: brightness(1.5) drop-shadow(0 0 4px var(--gt-spooky-moon-halo));
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--1,
+html.gt-spooky .gt-capture .gt-spooky-scene__bat--1 {
+  top: 18px;
+  left: 12px;
+  width: 88px;
+  height: 44px;
+  animation: gt-spooky-bat-1 var(--gt-spooky-bat-1-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--2,
+html.gt-spooky .gt-capture .gt-spooky-scene__bat--2 {
+  top: 22%;
+  right: 14%;
+  width: 64px;
+  height: 32px;
+  animation: gt-spooky-bat-2 var(--gt-spooky-bat-2-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--3,
+html.gt-spooky .gt-capture .gt-spooky-scene__bat--3 {
+  top: 9%;
+  left: 48%;
+  width: 46px;
+  height: 23px;
+  animation: gt-spooky-bat-3 var(--gt-spooky-bat-3-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__silhouette,
+html.gt-spooky .gt-capture .gt-spooky-scene__silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 116px;
+  pointer-events: none;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__eyes,
+html.gt-spooky .gt-capture .gt-spooky-scene__eyes {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--gt-spooky-eyes-glow));
+  animation: gt-spooky-eyes-open var(--gt-spooky-eyes-open-ms) ease-out 1 forwards;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__eyes--left,
+html.gt-spooky .gt-capture .gt-spooky-scene__eyes--left {
+  bottom: 24px;
+  left: 16px;
+  width: 42px;
+  height: 18px;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__eyes--right,
+html.gt-spooky .gt-capture .gt-spooky-scene__eyes--right {
+  bottom: 28px;
+  right: 18px;
+  width: 38px;
+  height: 16px;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__fog-back,
+html.gt-spooky .gt-capture .gt-spooky-scene__fog-back {
+  position: absolute;
+  bottom: 0;
+  left: -6%;
+  right: -6%;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--gt-spooky-fog-back) 0%,
+    var(--gt-fog) 52%,
+    transparent 100%
+  );
+  animation: gt-spooky-fog-back var(--gt-spooky-fog-back-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-scene__fog-front,
+html.gt-spooky .gt-capture .gt-spooky-scene__fog-front {
+  position: absolute;
+  bottom: 0;
+  left: -6%;
+  right: -6%;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--gt-spooky-fog-front) 0%,
+    transparent 100%
+  );
+  animation: gt-spooky-fog-front var(--gt-spooky-fog-front-ms) ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -136,8 +329,34 @@ html.gt-spooky .gt-capture::before {
   animation: gt-spooky-fog-drift var(--gt-spooky-drift-ms) ease-in-out infinite;
 }
 
+/* Spooky ghost on Capture: small in bottom-right corner, behind content */
+html.gt-spooky .gt-capture .gt-spooky-ghost {
+  display: block !important;
+  position: fixed;
+  bottom: 4px;
+  right: 6px;
+  width: 52px;
+  height: 62px;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--gt-spooky-ghost);
+  opacity: 0.68;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--gt-spooky-moon-halo) 0%,
+    transparent 70%
+  );
+  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
+}
+
+html.gt-spooky .gt-capture .gt-spooky-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* ==========================================================================
-   SETTINGS SHEET — faint static fog band (no motion)
+   SETTINGS SHEET — stronger static fog band + one corner cobweb (no motion)
    ========================================================================== */
 
 html.gt-spooky .gt-lab-settings__sheet {
@@ -159,9 +378,35 @@ html.gt-spooky .gt-lab-settings__sheet::before {
   background: linear-gradient(
     to top,
     var(--gt-fog-peak) 0%,
-    transparent 60%
+    var(--gt-fog) 38%,
+    transparent 74%
   );
   opacity: 1;
+}
+
+html.gt-spooky .gt-lab-settings__sheet::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 0;
+  border-bottom-right-radius: inherit;
+  background:
+    repeating-radial-gradient(
+      circle at 100% 100%,
+      transparent 0 14px,
+      var(--gt-spooky-web) 14px 15.5px
+    ),
+    repeating-conic-gradient(
+      from 270deg at 100% 100%,
+      var(--gt-spooky-web) 0deg 1.5deg,
+      transparent 1.5deg 22.5deg
+    );
+  mask-image: radial-gradient(circle at 100% 100%, var(--gt-spooky-web) 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, var(--gt-spooky-web) 0%, transparent 72%);
 }
 
 /* ==========================================================================
@@ -179,6 +424,79 @@ html.gt-spooky .gt-lab-settings__sheet::before {
   50% {
     transform: translateX(12px);
     opacity: 0.75;
+  }
+}
+
+/* Two-layer scene fog drift: slow horizontal & gentle vertical swell */
+@keyframes gt-spooky-fog-back {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 1;
+  }
+}
+
+@keyframes gt-spooky-fog-front {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateX(-16px);
+    opacity: 0.72;
+  }
+}
+
+/* Moon soft halo pulse: 10 s (looping) */
+@keyframes gt-spooky-moon-glow {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Three bats crossing/hovering slowly (>= 11 s) */
+@keyframes gt-spooky-bat-1 {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate(34px, -10px) rotate(4deg);
+  }
+}
+
+@keyframes gt-spooky-bat-2 {
+  0%, 100% {
+    transform: translate(0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate(-38px, 12px) rotate(-4deg);
+  }
+}
+
+@keyframes gt-spooky-bat-3 {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(18px, 9px) rotate(5deg);
+  }
+}
+
+/* Lower-corner glowing eyes: single fade-in once (1200 ms), then stay */
+@keyframes gt-spooky-eyes-open {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scaleY(1);
   }
 }
 
@@ -242,8 +560,9 @@ html.gt-spooky .gt-lab-settings__sheet::before {
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  /* Ghost on Start: show at static position, no float */
-  html.gt-spooky .gt-start-surface .gt-spooky-ghost {
+  /* Ghost on Start & Capture: show at static position, no float */
+  html.gt-spooky .gt-start-surface .gt-spooky-ghost,
+  html.gt-spooky .gt-capture .gt-spooky-ghost {
     animation: none;
     transition: none;
     transform: translateY(0);
@@ -286,5 +605,42 @@ html.gt-spooky .gt-lab-settings__sheet::before {
     opacity: 1;
   }
 
-  /* Settings sheet::before has no animation — no twin needed. */
+  /* Scene moon, bats, eyes, and two-layer fog: static end state */
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__moon,
+  html.gt-spooky .gt-capture .gt-spooky-scene__moon {
+    animation: none;
+    transition: none;
+    opacity: 0.94;
+  }
+
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--1,
+  html.gt-spooky .gt-capture .gt-spooky-scene__bat--1,
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--2,
+  html.gt-spooky .gt-capture .gt-spooky-scene__bat--2,
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__bat--3,
+  html.gt-spooky .gt-capture .gt-spooky-scene__bat--3 {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__eyes,
+  html.gt-spooky .gt-capture .gt-spooky-scene__eyes {
+    animation: none;
+    transition: none;
+    opacity: 0.92;
+    transform: scaleY(1);
+  }
+
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__fog-back,
+  html.gt-spooky .gt-capture .gt-spooky-scene__fog-back,
+  html.gt-spooky .gt-start-surface .gt-spooky-scene__fog-front,
+  html.gt-spooky .gt-capture .gt-spooky-scene__fog-front {
+    animation: none;
+    transition: none;
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+
+  /* Settings sheet::before and ::after have no animation — no twin needed. */
 }

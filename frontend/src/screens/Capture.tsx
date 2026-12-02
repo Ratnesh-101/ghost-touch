@@ -36,6 +36,8 @@ import { LabLoading } from '../components/loading/LabLoading';
 import { LabSettings, describeSettings } from '../components/LabSettings';
 import { Logo } from '../components/Logo';
 import { SpecimenPreview } from '../components/SpecimenPreview';
+import { SpookyGhost } from '../components/SpookyGhost';
+import { SpookyScene } from '../components/SpookyScene';
 import { StatusText } from '../components/StatusText';
 import type { DiagramScene } from '../core/scene';
 import type { Drivers, SpeechRateSetting } from '../drivers';
@@ -60,6 +62,8 @@ interface CaptureProps {
   onSavedDiagrams?: () => void;
   /** Opens the Ghost Hand Build screen. */
   onBuild?: () => void;
+  /** Replays the Wake intro from Settings. */
+  onReplayIntro?: () => void;
 }
 
 const SAMPLES: ReadonlyArray<{
@@ -78,6 +82,7 @@ export function Capture({
   onScene,
   onSavedDiagrams,
   onBuild,
+  onReplayIntro,
 }: CaptureProps): JSX.Element {
   const [status, setStatus] = useState(initialStatus);
   const [busy, setBusy] = useState(false);
@@ -276,6 +281,9 @@ export function Capture({
 
   return (
     <main className="gt-capture" aria-busy={busy}>
+      {/* Decorative Halloween scene & ghost (Requirement 56): aria-hidden, hidden unless html.gt-spooky */}
+      <SpookyScene />
+      <SpookyGhost />
       {/* Brand-first header with decorative mark beside real heading & tagline */}
       <header className="gt-capture__header">
         <div className="gt-capture__top-row">
@@ -378,6 +386,7 @@ export function Capture({
         speak={say}
         drivers={drivers}
         triggerRef={settingsButtonRef}
+        onReplayIntro={onReplayIntro}
       />
 
       <input

@@ -1,0 +1,4 @@
+# T100 fix round 3. Two tiny CSS fixes; the laptop battery is almost empty, be quick. Edit only `frontend/src/styles/spooky.css`, `frontend/src/styles/intro.css` and `docs/handoffs/T100-fix-r3-report.md`. Never open `.env*`. Read only those two CSS files (the ghost rules).
+1. `intro.css`: the media query `(max-height: 760px), (max-width: 420px)` hides the intro ghost on every phone. Use only `(max-height: 760px)` to hide it, so tall phones such as 412x839 show it again.
+2. `spooky.css`: on Start, at 360x640 the 124x148 ghost covers the text "Touch, sound and speech" and crowds the "Wake the creature" button. Add `@media (max-height: 760px) { html.gt-spooky .gt-start-surface .gt-spooky-ghost { width: 56px; height: 66px; bottom: 4px; right: 4px; } }` after the existing Start ghost rules, so it stays in the corner clear of text.
+Definition of Done: `npm --prefix frontend run build` only. Do not run tests.

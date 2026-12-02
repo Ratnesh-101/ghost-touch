@@ -243,7 +243,7 @@ export function openSharedDiagram(
 }
 
 type View =
-  | { screen: 'start' }
+  | { screen: 'start'; startInIntro?: boolean }
   | { screen: 'capture'; announced: string }
   | {
       screen: 'explore';
@@ -647,6 +647,16 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     setView({ screen: 'capture', announced: capturePrompt(drivers.haptics.supported) });
   };
 
+  const handleIntroDone = useCallback((): void => {
+    const announced = capturePrompt(drivers.haptics.supported);
+    drivers.speech.speak(announced, LANG_BCP47[getLang()]);
+    setView({ screen: 'capture', announced });
+  }, [drivers]);
+
+  const handleReplayIntro = useCallback((): void => {
+    setView({ screen: 'start', startInIntro: true });
+  }, []);
+
   /**
    * Save a diagram entry to the store, evicting oldest unpinned entry if needed.
    * Called inside handleScene after navigation so it doesn't block exploration.
@@ -934,7 +944,14 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
 
   switch (view.screen) {
     case 'start':
-      return <Start drivers={drivers} onBegin={openCapture} />;
+      return (
+        <Start
+          drivers={drivers}
+          onBegin={openCapture}
+          onIntroDone={handleIntroDone}
+          startInIntro={view.startInIntro}
+        />
+      );
     case 'capture':
       return (
         <Capture
@@ -943,6 +960,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
           onScene={handleScene}
           onSavedDiagrams={openSaved}
           onBuild={openBuild}
+          onReplayIntro={handleReplayIntro}
         />
       );
     case 'build':
