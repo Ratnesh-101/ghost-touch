@@ -5148,3 +5148,11 @@ Format for each entry:
 - 2026-11-30: main was rewritten and force-pushed to remove Co-Authored-By: Claude trailers. Every commit hash changed and the content did not; hashes in earlier entries are the pre-rewrite hashes.
 - Kiro reached its monthly usage limit; later work used Claude Code (Haiku) and agy.
 - 2026-12-01: agent permissions in .kiro/agents were tightened (see docs/kiro-evidence/agents-tighten.md); commit hashes cited in docs/KIRO_WRITEUP.md and README.md were updated to the post-rewrite hashes.
+
+## 2026-12-02: Wake intro (T99) and spookier Halloween layer (T100)
+**Tools:** Claude Code planned, supervised and reviewed. Antigravity (agy) built. Not Kiro's work: Requirement 57 is written in `docs/briefs/T99-wake-intro.md` by Claude Code and is not in `.kiro/specs/`.
+**Built:** a skippable intro of at most 8 s between Start and Capture (first visit only, Replay in Settings, `VITE_FEATURE_INTRO=0` switches it off); `SpookyScene` (moon, cobwebs, bats, eyes, lab silhouette, fog) and a bolder ghost on Start, Capture and the intro.
+**What broke:** agy could not write until each session had a `gravitas` task contract; the Mac slept on battery and stalled three runs; Node 20 gave false test failures (Node 22 used). Review caught that skip-on-`pointerdown` (an error in Claude Code's own spec) also pressed the Capture button under the finger; reduced motion lost the creature after beat 1; art too small; caption cross-fade missing.
+**Verified (emulation only):** `tsc` clean; vitest 277 files, 3574 passed, 1 todo; Playwright 270 passed, 2 skipped (2 workers). Intro added 3.8 KB gzip of JS. Not tried on a phone or with TalkBack. Review: `docs/reviews/T99-review.md`.
+**Files:** `frontend/src/{App.tsx,screens/Start.tsx,screens/Capture.tsx,flow/{intro,introMotion,introTypes,start}.ts,drivers/{intro,motion}.ts,components/{LabSettings,SpookyGhost,SpookyScene}.tsx,components/start/WakeIntro.tsx,styles/{intro,spooky,tokens}.css,config/features.ts,i18n/index.ts}`, tests, e2e, translation review sheets, `.env.example`.
+- Final run after the fix rounds: vitest 277 files, 3574 passed, 1 todo; Playwright 270 passed, 2 skipped; JS gzip +5.1 KB total. Opus agent Playwright review run; its findings fixed by agy.

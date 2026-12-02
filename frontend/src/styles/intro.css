@@ -1,0 +1,513 @@
+/**
+ * Wake Intro — Full-screen dark stage stylesheet (Requirement 57, Lane T99b).
+ *
+ * Rules:
+ *  - Uses var(--gt-*) tokens, transparent, or currentColor only (zero hex/rgb/hsl literals).
+ *  - Zero CSS animations or CSS transitions: all motion is driven by Web Animations
+ *    through the motion driver so reduced-motion stays a single clean switch.
+ *  - Spooky rules are scoped to html.gt-spooky .gt-intro ..., sit below content (z-index: 0),
+ *    and use pointer-events: none.
+ *  - Skip control >= 48x48 CSS px; captions >= 1.25rem with >= 7:1 contrast; safe at 360-412px and 200% zoom.
+ */
+
+.gt-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gt-space-md);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: max(var(--gt-space-md), env(safe-area-inset-top, 0px));
+  padding-right: max(var(--gt-space-md), env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--gt-space-xl), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--gt-space-md), env(safe-area-inset-left, 0px));
+  background-color: var(--gt-bg);
+  background-image: var(--gt-bg-radial);
+  color: var(--gt-text);
+  font-family: var(--gt-font-sans);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gt-intro__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  flex-shrink: 0;
+}
+
+.gt-intro__skip {
+  min-width: var(--gt-target);
+  min-height: var(--gt-target);
+  padding: 12px 20px;
+  border-radius: var(--gt-radius-md);
+  border: 2px solid var(--gt-border-copper);
+  background-color: var(--gt-surface);
+  color: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: var(--gt-text-base);
+  font-weight: 700;
+  line-height: var(--gt-line-height-tight);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gt-intro__skip:hover {
+  background-color: var(--gt-surface-hover);
+  border-color: var(--gt-green);
+}
+
+.gt-intro__skip:focus-visible {
+  border-color: var(--gt-copper-bright);
+  outline: 3px solid var(--gt-cyan);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--gt-bg), 0 0 12px var(--gt-cyan-glow);
+}
+
+.gt-intro__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gt-space-lg);
+  width: 100%;
+  max-width: 520px;
+  min-height: 0;
+}
+
+.gt-intro__svg {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 92vw);
+  max-height: 52dvh;
+  height: auto;
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.gt-intro__svg [data-intro] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gt-intro__chassis {
+  fill: var(--gt-surface-card);
+  stroke: var(--gt-green-dim);
+  stroke-width: 2;
+}
+
+.gt-intro__screen-bezel {
+  fill: var(--gt-bg);
+  stroke: var(--gt-border);
+  stroke-width: 1.5;
+}
+
+.gt-intro__bolt {
+  fill: var(--gt-copper);
+  stroke: var(--gt-copper-dim);
+  stroke-width: 1.25;
+}
+
+.gt-intro__eye-ring {
+  fill: var(--gt-green-subtle);
+  stroke: var(--gt-green);
+  stroke-width: 1.5;
+}
+
+.gt-intro__eye-pupil {
+  fill: var(--gt-green);
+}
+
+.gt-intro__eye-glint {
+  fill: var(--gt-text-white);
+}
+
+.gt-intro__eye-brow {
+  stroke: var(--gt-green);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.gt-intro__stitch {
+  stroke: var(--gt-bone);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--gt-copper-glow));
+}
+
+.gt-intro__tether {
+  fill: none;
+  stroke: var(--gt-green-dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  opacity: 0.65;
+}
+
+.gt-intro__triangle-shape {
+  fill: var(--gt-green-subtle);
+  stroke: var(--gt-green-dim);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.gt-intro__nerve-line {
+  stroke: var(--gt-green);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--gt-green-glow));
+}
+
+.gt-intro__beam-line {
+  stroke: var(--gt-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px var(--gt-cyan-glow-strong));
+}
+
+.gt-intro__corner-halo {
+  fill: var(--gt-green-surface);
+  stroke: var(--gt-green);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 8px var(--gt-green-glow));
+}
+
+.gt-intro__corner-dot {
+  fill: var(--gt-green);
+}
+
+.gt-intro__wave {
+  fill: none;
+  stroke: var(--gt-cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--gt-cyan-glow));
+}
+
+.gt-intro__label-a {
+  fill: var(--gt-text-primary);
+  font-family: var(--gt-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Initial hidden states for normal motion (revealed and held by Web Animations fill: 'forwards') */
+.gt-intro[data-reduced="false"] [data-intro="eye"],
+.gt-intro[data-reduced="false"] [data-intro="stitch1"],
+.gt-intro[data-reduced="false"] [data-intro="stitch2"],
+.gt-intro[data-reduced="false"] [data-intro="stitch3"],
+.gt-intro[data-reduced="false"] [data-intro="triangle"],
+.gt-intro[data-reduced="false"] [data-intro="cornerA"],
+.gt-intro[data-reduced="false"] [data-intro="cornerB"],
+.gt-intro[data-reduced="false"] [data-intro="cornerC"],
+.gt-intro[data-reduced="false"] [data-intro="wave1"],
+.gt-intro[data-reduced="false"] [data-intro="wave2"],
+.gt-intro[data-reduced="false"] [data-intro="wave3"],
+.gt-intro[data-reduced="false"] [data-intro="labelA"],
+.gt-intro[data-reduced="false"] [data-intro="fog"],
+.gt-intro[data-reduced="false"] [data-intro="ghost"] {
+  opacity: 0;
+}
+
+.gt-intro[data-reduced="false"] [data-intro="nerveLine"] {
+  stroke-dashoffset: 100;
+}
+
+.gt-intro[data-reduced="false"] [data-intro="beam"] {
+  transform: translateX(-110px);
+}
+
+/* Reduced motion: instant static beat cards determined by currentBeat.elements (never hide caption) */
+.gt-intro[data-reduced="true"] [data-intro]:not([data-intro="caption"]) {
+  opacity: 0;
+}
+
+.gt-intro[data-reduced="true"] [data-intro][data-visible="true"] {
+  opacity: 1;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="ghost"][data-visible="true"] {
+  opacity: 0.48;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="wave1"][data-visible="true"] {
+  opacity: 0.9;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="wave2"][data-visible="true"] {
+  opacity: 0.72;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="wave3"][data-visible="true"] {
+  opacity: 0.55;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="nerveLine"][data-visible="true"] {
+  stroke-dashoffset: 0;
+}
+
+.gt-intro[data-reduced="true"] [data-intro="beam"][data-visible="true"] {
+  transform: translateX(0px);
+}
+
+/* Copy & live captions */
+.gt-intro__copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34ch;
+  min-height: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: var(--gt-space-xs);
+  flex-shrink: 0;
+}
+
+.gt-intro__greeting,
+.gt-intro__caption {
+  margin: 0;
+  font-family: var(--gt-font-sans);
+  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: var(--gt-line-height-normal);
+  color: var(--gt-text-primary);
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+
+.gt-intro__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gt-space-xs);
+  margin-top: var(--gt-space-2xs);
+}
+
+.gt-intro__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--gt-radius-pill);
+  background-color: var(--gt-border-subtle);
+  border: 1px solid var(--gt-border);
+}
+
+.gt-intro__dot--active {
+  background-color: var(--gt-green);
+  border-color: var(--gt-green);
+}
+
+/* ==========================================================================
+   SPOOKY LAYER (scoped to html.gt-spooky .gt-intro ..., tokens only, below content)
+   ========================================================================== */
+
+html.gt-spooky .gt-intro__fog {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to top,
+    var(--gt-fog-peak) 0%,
+    var(--gt-fog) 45%,
+    transparent 100%
+  );
+}
+
+html.gt-spooky .gt-intro__ghost {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  width: 112px;
+  height: 132px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-height: 760px) {
+  html.gt-spooky .gt-intro .gt-intro__ghost {
+    display: none;
+  }
+}
+
+html.gt-spooky .gt-intro .gt-spooky-ghost {
+  display: block !important;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+  color: var(--gt-spooky-ghost);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--gt-spooky-moon-halo) 0%,
+    transparent 70%
+  );
+}
+
+html.gt-spooky .gt-intro .gt-spooky-ghost svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--gt-spooky-night-tint) 0%,
+    transparent 62%,
+    var(--gt-spooky-vignette) 100%
+  );
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__moon {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__web {
+  position: absolute;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__web--left {
+  left: 0;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__web--right {
+  right: 0;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__bat {
+  position: absolute;
+  pointer-events: none;
+  filter: brightness(1.5) drop-shadow(0 0 4px var(--gt-spooky-moon-halo));
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__bat--1 {
+  top: 18px;
+  left: 12px;
+  width: 88px;
+  height: 44px;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__bat--2 {
+  top: 22%;
+  right: 14%;
+  width: 64px;
+  height: 32px;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__bat--3 {
+  top: 9%;
+  left: 48%;
+  width: 46px;
+  height: 23px;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 116px;
+  pointer-events: none;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__eyes {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 6px var(--gt-spooky-eyes-glow));
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__eyes--left {
+  bottom: 24px;
+  left: 16px;
+  width: 42px;
+  height: 18px;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__eyes--right {
+  bottom: 28px;
+  right: 18px;
+  width: 38px;
+  height: 16px;
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__fog-back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--gt-spooky-fog-back) 0%,
+    var(--gt-fog) 52%,
+    transparent 100%
+  );
+}
+
+html.gt-spooky .gt-intro .gt-spooky-scene__fog-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--gt-spooky-fog-front) 0%,
+    transparent 100%
+  );
+}
+
+html.gt-spooky .gt-intro [data-intro="eye"] {
+  filter: drop-shadow(0 0 12px var(--gt-green-glow-strong));
+}

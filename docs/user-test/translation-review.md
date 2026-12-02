@@ -938,3 +938,15 @@ Hindi and Gujarati are plain and joke-free on purpose. Please check they read na
 | `spooky.capture.photo (spoken)` | A bat flew off with my lens cap. The photo did not reach me. Press Take photo to try again, or try a sample. | फोटो मुझ तक नहीं पहुंचा। पुनः प्रयास करने के लिए फोटो लें दबाएं, या कोई नमूना आज़माएं। | ફોટો મારા સુધી પહોંચ્યો નથી. ફરી પ્રયાસ કરવા માટે ફોટો લો દબાવો, અથવા નમૂનો અજમાવો. | | | | Lane S2 (Requirement 56); spooky photo error; English-only joke in en; Hindi & Gujarati plain and joke-free |
 | `spooky.capture.busy (spoken)` | My bolts came loose in the storm. The diagram did not load. Wait a moment, then press Take photo again. | चित्र लोड नहीं हुआ। एक पल प्रतीक्षा करें, फिर से फोटो लें दबाएं। | આકૃતિ લોડ થઈ નહીં. થોડીવાર રાહ જુઓ, પછી ફરીથી ફોટો લો દબાવો. | | | | Lane S2 (Requirement 56); spooky slow or busy error; English-only joke in en; Hindi & Gujarati plain and joke-free |
 | `spooky.ask.noSpeech (spoken)` | Cobwebs got tangled in my ears. I did not hear a question. Press Ask to try again. | मुझे कोई प्रश्न सुनाई नहीं दिया। पुनः प्रयास करने के लिए पूछें दबाएं। | મને કોઈ પ્રશ્ન સંભળાયો નથી. ફરી પ્રયાસ કરવા માટે પૂછો દબાવો. | | | | Lane S2 (Requirement 56); spooky no speech heard error; English-only joke in en; Hindi & Gujarati plain and joke-free |
+
+---
+
+## 34. Wake Intro (`T99`, Requirement 57)
+
+| Key | English | Hindi | Gujarati | Hindi OK? | Gujarati OK? | Better wording | Notes |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `host.intro.greeting (spoken)` | Hi, I'm Ghost Host. I turn diagrams into touch and sound. | नमस्ते, मैं घोस्ट होस्ट हूँ। मैं चित्रों को स्पर्श और ध्वनि में बदलता हूँ। | નમસ્તે, હું ગોસ્ટ હોસ્ટ છું. હું આકૃતિઓને સ્પર્શ અને અવાજમાં બદલું છું. | | | | Lane T99a (Requirement 57); Wake intro beat 1 spoken greeting; machine-translated Hindi & Gujarati, native review pending |
+| `intro.skip` | Skip intro | परिचय छोड़ें | પરિચય છોડો | | | | Lane T99a (Requirement 57); Skip button label (short for TalkBack); machine-translated Hindi & Gujarati, native review pending |
+| `intro.label` | Ghost Touch intro | घोस्ट टच परिचय | ગોસ્ટ ટચ પરિચય | | | | Lane T99a (Requirement 57); accessible label for intro section; machine-translated Hindi & Gujarati, native review pending |
+| `settings.replayIntro` | Replay intro | परिचय फिर से चलाएं | પરિચય ફરીથી ચલાવો | | | | Lane T99a (Requirement 57); Settings button to replay intro; machine-translated Hindi & Gujarati, native review pending |
+| `settings.replayIntro.hint` | Hear and feel the short introduction again. | संक्षिप्त परिचय फिर से सुनें और महसूस करें। | ટૂંકો પરિચય ફરીથી સાંભળો અને અનુભવો. | | | | Lane T99a (Requirement 57); hint under Replay intro button; machine-translated Hindi & Gujarati, native review pending |

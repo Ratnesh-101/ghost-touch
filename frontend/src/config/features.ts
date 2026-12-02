@@ -66,6 +66,11 @@ export function isSpookyEnvOn(): boolean {
   return import.meta.env.VITE_FEATURE_SPOOKY !== '0';
 }
 
+/** Wake intro (Requirement 57): ON by default, off only when VITE_FEATURE_INTRO is exactly "0". */
+export function isIntroEnvOn(): boolean {
+  return import.meta.env.VITE_FEATURE_INTRO !== '0';
+}
+
 /** Active = build flag on AND the setting not switched off (`false` or "false"; anything else is on). */
 export function isSpookyActive(settingValue: unknown = getStoredSpookySetting()): boolean {
   return isSpookyEnvOn() && settingValue !== false && settingValue !== 'false';

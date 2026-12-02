@@ -10,6 +10,7 @@ export default defineConfig({
     environment: 'node',
     env: {
       VITE_API_URL: '',
+      VITE_FEATURE_INTRO: '0',
     },
     // Let tests read src/styles/global.css (touch-target rules) instead of an empty stub.
     css: { include: [/global\.css/] },

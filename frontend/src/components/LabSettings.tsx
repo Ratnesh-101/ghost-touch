@@ -34,6 +34,7 @@ import {
   getStoredGuideSetting,
   getStoredSpookySetting,
   isGuideEnvOn,
+  isIntroEnvOn,
   isShareEnvOn,
   isSpookyEnvOn,
   setStoredGuideSetting,
@@ -76,6 +77,7 @@ export interface LabSettingsProps {
   drivers?: Drivers;
   className?: string;
   triggerRef?: RefObject<HTMLElement | null>;
+  onReplayIntro?: () => void;
 }
 
 const defaultDrivers: Drivers = {
@@ -92,6 +94,7 @@ export function LabSettings({
   drivers = defaultDrivers,
   className = '',
   triggerRef,
+  onReplayIntro,
 }: LabSettingsProps): JSX.Element | null {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -559,6 +562,45 @@ export function LabSettings({
               >
                 {t('settings.spooky.hint')}
               </p>
+            </section>
+          )}
+
+          {isIntroEnvOn() && onReplayIntro && (
+            <section
+              className="gt-lab-settings__section"
+              aria-labelledby="lab-settings-section-replay-intro"
+            >
+              <h3 id="lab-settings-section-replay-intro" className="gt-lab-settings__section-title">
+                {t('settings.replayIntro')}
+              </h3>
+              <p
+                id="lab-settings-hint-replay-intro"
+                className="gt-lab-settings__hint"
+                style={{
+                  margin: '0 0 var(--gt-space-sm, 8px) 0',
+                  fontSize: '0.9rem',
+                  color: 'var(--gt-bone, #ded6c4)',
+                }}
+              >
+                {t('settings.replayIntro.hint')}
+              </p>
+              <AccessibleButton
+                type="button"
+                className="gt-control gt-btn gt-btn--secondary gt-lab-settings__replay-intro"
+                aria-describedby="lab-settings-hint-replay-intro"
+                onClick={() => {
+                  handleClose(true);
+                  onReplayIntro();
+                }}
+                style={{
+                  minWidth: '48px',
+                  minHeight: '48px',
+                  padding: '12px 20px',
+                  width: '100%',
+                }}
+              >
+                {t('settings.replayIntro')}
+              </AccessibleButton>
             </section>
           )}
 

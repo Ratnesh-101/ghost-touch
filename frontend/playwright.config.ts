@@ -20,6 +20,15 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:4173',
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://localhost:4173',
+          localStorage: [{ name: 'gt_intro_seen', value: 'true' }],
+        },
+      ],
+    },
     serviceWorkers: 'block',
     userAgent: ANDROID_UA,
     isMobile: true,

@@ -152,27 +152,46 @@
   --gt-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --gt-transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* --- Spooky lab tokens (Requirement 56, task 97) ---
+  /* --- Spooky lab tokens (Requirement 56, task 97, T100) ---
    * All rules under html.gt-spooky read these; no colour literal appears in spooky.css.
-   * Fog: translucent bone composited over --gt-bg gives text-on-fogged-bg contrast >= 7:1.
-   * Peak fog: 0.08 opacity bone (#ded6c4 at 8%) over #0b0e0c → ~#0e110f (barely lighter).
-   *   Text #eafff5 on #0e110f: luminance(#eafff5)=0.859, luminance(#0e110f)≈0.0016 → ratio≈18:1 (> 7:1 ✓).
+   * Fog & moon: translucent bone/mist composited over --gt-bg keeps text contrast >= 7:1.
    */
-  --gt-fog: rgba(222, 214, 196, 0.05);
-  --gt-fog-peak: rgba(222, 214, 196, 0.08);
-  --gt-spooky-fog-opacity: 0.08;
-  --gt-spooky-lamp: rgba(57, 255, 136, 0.06);
+  --gt-fog: rgba(222, 214, 196, 0.09);
+  --gt-fog-peak: rgba(222, 214, 196, 0.15);
+  --gt-spooky-fog-opacity: 0.15;
+  --gt-spooky-fog-back: rgba(180, 210, 195, 0.11);
+  --gt-spooky-fog-front: rgba(222, 214, 196, 0.14);
+  --gt-spooky-vignette: rgba(4, 5, 8, 0.62);
+  --gt-spooky-night-tint: rgba(54, 24, 84, 0.24);
+  --gt-spooky-lamp: rgba(57, 255, 136, 0.1);
   --gt-spooky-arc: var(--gt-copper);
   --gt-spooky-arc-glow: var(--gt-copper-glow);
-  --gt-spooky-web: var(--gt-stitch-dim);
+  --gt-spooky-web: rgba(222, 214, 196, 0.36);
   --gt-spooky-ghost: var(--gt-green);
   --gt-spooky-moon: var(--gt-stitch-dim);
+  --gt-spooky-moon-disc: rgba(232, 226, 210, 0.24);
+  --gt-spooky-moon-crater: rgba(140, 133, 119, 0.22);
+  --gt-spooky-moon-halo: rgba(222, 214, 196, 0.14);
+  --gt-spooky-bat: rgba(10, 12, 16, 0.88);
+  --gt-spooky-bat-edge: rgba(222, 214, 196, 0.18);
+  --gt-spooky-eyes: var(--gt-green);
+  --gt-spooky-eyes-glow: var(--gt-green-glow-strong);
+  --gt-spooky-silhouette: rgba(7, 9, 11, 0.92);
+  --gt-spooky-silhouette-edge: rgba(57, 255, 136, 0.16);
+  --gt-spooky-tower-window: rgba(57, 255, 136, 0.45);
 
   /* Spooky animation durations (all >= 334 ms, loops >= 2000 ms) */
   --gt-spooky-drift-ms: 24000ms;
+  --gt-spooky-fog-front-ms: 16000ms;
+  --gt-spooky-fog-back-ms: 28000ms;
   --gt-spooky-breathe-ms: 6000ms;
   --gt-spooky-arc-ms: 2400ms;
   --gt-spooky-badge-ms: 600ms;
   --gt-spooky-eye-ms: 500ms;
+  --gt-spooky-eyes-open-ms: 1200ms;
   --gt-spooky-ghost-float-ms: 9000ms;
+  --gt-spooky-bat-1-ms: 14000ms;
+  --gt-spooky-bat-2-ms: 19000ms;
+  --gt-spooky-bat-3-ms: 11000ms;
+  --gt-spooky-moon-glow-ms: 10000ms;
 }

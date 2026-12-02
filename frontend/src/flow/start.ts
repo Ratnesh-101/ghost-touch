@@ -55,9 +55,13 @@ export function capturePrompt(vibrationSupported: boolean): string {
 export function speakIntro(
   drivers: Drivers,
   lang: string = LANG_BCP47[getLang()],
-  options?: { offerLang?: boolean },
+  options?: { offerLang?: boolean; onEnd?: () => void },
 ): void {
-  drivers.speech.speak(t('host.start.greeting'), lang);
+  if (options?.onEnd) {
+    drivers.speech.speak(t('host.start.greeting'), lang, { onEnd: options.onEnd });
+  } else {
+    drivers.speech.speak(t('host.start.greeting'), lang);
+  }
   if (options?.offerLang) {
     speakLangOffer(drivers, lang);
   }
@@ -69,9 +73,15 @@ export function speakIntro(
  * gesture and gives one clean utterance per transition. Never blocks progress,
  * even when vibration is unsupported (Requirement 1.3).
  */
-export function handleStartTap(drivers: Drivers, lang: string = LANG_BCP47[getLang()]): void {
+export function handleStartTap(
+  drivers: Drivers,
+  lang: string = LANG_BCP47[getLang()],
+  options?: { speakNext?: boolean },
+): void {
   drivers.audio.unlock();
   drivers.audio.playEarcon?.('start');
   drivers.haptics.vibrate(CONFIRM_VIBRATION_MS);
-  drivers.speech.speak(capturePrompt(drivers.haptics.supported), lang);
+  if (options?.speakNext !== false) {
+    drivers.speech.speak(capturePrompt(drivers.haptics.supported), lang);
+  }
 }

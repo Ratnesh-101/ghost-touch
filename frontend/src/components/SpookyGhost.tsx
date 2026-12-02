@@ -37,31 +37,43 @@ export function SpookyGhost({ className = '' }: SpookyGhostProps): JSX.Element |
         aria-hidden="true"
         focusable="false"
       >
-        {/* Faint moon disc behind the ghost sheet */}
+        {/* Soft moon halo behind the ghost sheet */}
         <circle
           className="gt-spooky-ghost__moon"
           cx="50"
-          cy="50"
-          r="42"
+          cy="52"
+          r="44"
           fill="currentColor"
-          fillOpacity="0.08"
+          fillOpacity="0.14"
         />
 
-        {/* Ghost sheet shape: rounded head and wavy hem */}
+        {/* Ghost sheet shape: billowing arms and ragged tattered hem */}
         <path
           className="gt-spooky-ghost__sheet"
-          d="M 28 80 C 28 42 38 24 50 24 C 62 24 72 42 72 80 C 66 76 62 82 57 78 C 52 74 48 82 43 78 C 38 74 34 81 28 80 Z"
+          d="M 50 18 C 34 18 25 32 24 52 C 20 55 15 61 16 67 C 17 71 22 69 25 66 L 24 94 L 33 85 L 41 96 L 50 86 L 59 96 L 67 85 L 76 94 L 75 66 C 78 69 83 71 84 67 C 85 61 80 55 76 52 C 75 32 66 18 50 18 Z"
           fill="currentColor"
-          fillOpacity="0.2"
+          fillOpacity="0.38"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="2.8"
           strokeLinejoin="round"
           strokeLinecap="round"
         />
 
-        {/* Two eyes */}
-        <circle cx="43" cy="44" r="3.5" fill="currentColor" />
-        <circle cx="57" cy="44" r="3.5" fill="currentColor" />
+        {/* Characterful face: slanted brows/eyes, spooky mouth, tiny forehead stitch */}
+        <ellipse cx="42" cy="44" rx="4.2" ry="5.5" fill="currentColor" fillOpacity="0.95" />
+        <ellipse cx="58" cy="44" rx="4.2" ry="5.5" fill="currentColor" fillOpacity="0.95" />
+        <path
+          d="M 43 58 Q 50 66 57 58 Q 50 61 43 58 Z"
+          fill="currentColor"
+          fillOpacity="0.88"
+        />
+        <path
+          d="M 56 28 L 64 33 M 58 32 L 62 29"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeOpacity="0.85"
+        />
       </svg>
     </span>
   );
