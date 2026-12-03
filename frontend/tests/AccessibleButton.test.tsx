@@ -235,7 +235,8 @@ describe('AccessibleButton: Disabled State', () => {
     expect(disabledRuleMatch).not.toBeNull();
     const rules = disabledRuleMatch?.[1] ?? '';
     expect(rules).toMatch(/cursor:\s*not-allowed/);
-    expect(rules).toMatch(/opacity:\s*0\.55/);
+    expect(rules).toMatch(/opacity:\s*1/);
+    expect(rules).toMatch(/color:\s*var\(--gt-text-muted\)/);
   });
 });
 

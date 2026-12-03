@@ -65,13 +65,7 @@ html.gt-spooky .gt-capture .gt-spooky-ghost {
     var(--gt-spooky-moon-halo) 0%,
     transparent 70%
   );
-  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
-}
-
-html.gt-spooky .gt-capture .gt-spooky-ghost svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+  animation: gt-spooky-creature-lurch var(--gt-spooky-lurch-ms) ease-in-out infinite alternate;
 }
 
 /* Lab-lamp glow: soft green radial behind the logo area */
@@ -125,13 +119,19 @@ html.gt-spooky .gt-start-surface .gt-spooky-ghost {
     var(--gt-spooky-moon-halo) 0%,
     transparent 70%
   );
-  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
+  animation: gt-spooky-creature-lurch var(--gt-spooky-lurch-ms) ease-in-out infinite alternate;
 }
 
 html.gt-spooky .gt-start-surface .gt-spooky-ghost svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+html.gt-spooky .gt-start-surface .gt-spooky-ghost__eyes,
+html.gt-spooky .gt-capture .gt-spooky-ghost__eyes {
+  filter: drop-shadow(0 0 6px var(--gt-spooky-eyes-glow));
+  animation: gt-spooky-eye-smoulder var(--gt-spooky-smoulder-ms) ease-in-out infinite alternate;
 }
 
 @media (max-height: 760px) {
@@ -346,13 +346,78 @@ html.gt-spooky .gt-capture .gt-spooky-ghost {
     var(--gt-spooky-moon-halo) 0%,
     transparent 70%
   );
-  animation: gt-spooky-ghost-float var(--gt-spooky-ghost-float-ms) ease-in-out infinite;
+  animation: gt-spooky-creature-lurch var(--gt-spooky-lurch-ms) ease-in-out infinite alternate;
 }
 
 html.gt-spooky .gt-capture .gt-spooky-ghost svg {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* ==========================================================================
+   EXPLORE FRAME — decorative behind-canvas perimeter (T105)
+   ========================================================================== */
+
+html.gt-spooky .gt-spooky-frame {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+html.gt-spooky .gt-spooky-frame__fog,
+html.gt-spooky .gt-spooky-frame__moon,
+html.gt-spooky .gt-spooky-frame__web,
+html.gt-spooky .gt-spooky-frame__eyes {
+  position: absolute;
+  pointer-events: none;
+}
+
+html.gt-spooky .gt-spooky-frame__fog {
+  left: 0;
+  right: 0;
+  animation: gt-spooky-frame-fog var(--gt-spooky-fog-back-ms) ease-in-out infinite alternate;
+}
+
+html.gt-spooky .gt-spooky-frame__fog--top {
+  top: 0;
+  height: 72px;
+  background: linear-gradient(to bottom, var(--gt-spooky-fog-front), transparent);
+}
+
+html.gt-spooky .gt-spooky-frame__fog--bottom {
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to top, var(--gt-fog-peak), var(--gt-fog) 50%, transparent);
+  opacity: 0.4;
+}
+
+html.gt-spooky .gt-spooky-frame__moon {
+  top: 6px;
+  right: 8px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.55;
+}
+
+html.gt-spooky .gt-spooky-frame__web {
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  transform: scaleX(-1);
+  opacity: 0.6;
+}
+
+html.gt-spooky .gt-spooky-frame__eyes {
+  bottom: 14px;
+  left: 18px;
+  width: 40px;
+  height: 12px;
+  animation: gt-spooky-frame-eyes var(--gt-spooky-smoulder-ms) ease-in-out infinite alternate;
 }
 
 /* ==========================================================================
@@ -545,13 +610,45 @@ html.gt-spooky .gt-lab-settings__sheet::after {
   }
 }
 
-/* Ghost float: gentle up-and-down oscillation, period 9 s (looping) */
-@keyframes gt-spooky-ghost-float {
-  0%, 100% {
-    transform: translateY(0);
+/* Creature lurch: slow sinister sway and dip, period 7 s (looping) */
+@keyframes gt-spooky-creature-lurch {
+  0% {
+    transform: translateY(0) rotate(-2deg);
   }
-  50% {
-    transform: translateY(-8px);
+  100% {
+    transform: translateY(4px) rotate(1.5deg);
+  }
+}
+
+/* Eye smoulder: slow glow pulse, period 4 s (looping, no blink) */
+@keyframes gt-spooky-eye-smoulder {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Explore frame fog drift: slow horizontal drift, period 28 s (looping) */
+@keyframes gt-spooky-frame-fog {
+  0% {
+    transform: translateX(-3%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(3%);
+    opacity: 1;
+  }
+}
+
+/* Explore frame watching eyes: slow smoulder, period 4 s (looping) */
+@keyframes gt-spooky-frame-eyes {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0.8;
   }
 }
 
@@ -560,12 +657,37 @@ html.gt-spooky .gt-lab-settings__sheet::after {
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  /* Ghost on Start & Capture: show at static position, no float */
+  /* Ghost on Start & Capture: show at static position, no lurch or smoulder */
   html.gt-spooky .gt-start-surface .gt-spooky-ghost,
   html.gt-spooky .gt-capture .gt-spooky-ghost {
     animation: none;
     transition: none;
-    transform: translateY(0);
+    transform: none;
+  }
+
+  html.gt-spooky .gt-start-surface .gt-spooky-ghost__eyes,
+  html.gt-spooky .gt-capture .gt-spooky-ghost__eyes {
+    animation: none;
+    transition: none;
+    opacity: 1;
+  }
+
+  /* Explore frame fog and eyes: static end state */
+  html.gt-spooky .gt-spooky-frame__fog {
+    animation: none;
+    transition: none;
+    opacity: 0.85;
+    transform: none;
+  }
+
+  html.gt-spooky .gt-spooky-frame__fog--bottom {
+    opacity: 0.4;
+  }
+
+  html.gt-spooky .gt-spooky-frame__eyes {
+    animation: none;
+    transition: none;
+    opacity: 0.6;
   }
 
   /* Fog on Start: show at mid-opacity, no drift */

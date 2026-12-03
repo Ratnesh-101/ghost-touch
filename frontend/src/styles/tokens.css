@@ -179,6 +179,11 @@
   --gt-spooky-silhouette: rgba(7, 9, 11, 0.92);
   --gt-spooky-silhouette-edge: rgba(57, 255, 136, 0.16);
   --gt-spooky-tower-window: rgba(57, 255, 136, 0.45);
+  --gt-spooky-stitch: rgba(222, 214, 196, 0.55);
+  --gt-spooky-socket: rgba(4, 5, 8, 0.85);
+  --gt-spooky-bolt: var(--gt-copper);
+  --gt-spooky-frame-glow-low: 0 0 10px rgba(57, 255, 136, 0.25);
+  --gt-spooky-frame-glow-high: 0 0 18px rgba(57, 255, 136, 0.40);
 
   /* Spooky animation durations (all >= 334 ms, loops >= 2000 ms) */
   --gt-spooky-drift-ms: 24000ms;
@@ -190,6 +195,8 @@
   --gt-spooky-eye-ms: 500ms;
   --gt-spooky-eyes-open-ms: 1200ms;
   --gt-spooky-ghost-float-ms: 9000ms;
+  --gt-spooky-lurch-ms: 7000ms;
+  --gt-spooky-smoulder-ms: 4000ms;
   --gt-spooky-bat-1-ms: 14000ms;
   --gt-spooky-bat-2-ms: 19000ms;
   --gt-spooky-bat-3-ms: 11000ms;

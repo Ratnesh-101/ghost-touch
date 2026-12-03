@@ -75,7 +75,7 @@ function fakeContext(state = 'running'): FakeContext {
 }
 
 describe('getEarconSteps (pure definitions)', () => {
-  const kinds: EarconKind[] = ['start', 'success', 'error', 'listening', 'back'];
+  const kinds: EarconKind[] = ['start', 'success', 'awaken', 'error', 'listening', 'back'];
 
   for (const kind of kinds) {
     it(`provides valid steps for earcon: ${kind}`, () => {
@@ -94,6 +94,20 @@ describe('getEarconSteps (pure definitions)', () => {
     expect(steps.length).toBe(3);
     expect(steps[1]!.hz).toBeGreaterThan(steps[0]!.hz);
     expect(steps[2]!.hz).toBeGreaterThan(steps[1]!.hz);
+  });
+
+  it('awaken earcon matches success delays and durations, has gain <= 0.08, and descends', () => {
+    const awaken = getEarconSteps('awaken');
+    const success = getEarconSteps('success');
+    expect(awaken.length).toBe(success.length);
+    for (let i = 0; i < awaken.length; i += 1) {
+      expect(awaken[i]!.delayMs).toBe(success[i]!.delayMs);
+      expect(awaken[i]!.durationMs).toBe(success[i]!.durationMs);
+      expect(awaken[i]!.gain ?? 0).toBeLessThanOrEqual(0.08);
+      if (i > 0) {
+        expect(awaken[i]!.hz).toBeLessThan(awaken[i - 1]!.hz);
+      }
+    }
   });
 
   it('error earcon has descending alert structure', () => {
