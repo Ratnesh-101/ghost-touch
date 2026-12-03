@@ -373,7 +373,7 @@ describe('LabSettings guide toggle (L5)', () => {
 });
 
 describe('LabSettings stay on line toggle (Lane bu12)', () => {
-  it('renders Stay on line section with switch button with fixed label (default off)', () => {
+  it('renders Stay on line section with switch button with fixed label (default on)', () => {
     const drivers = createMockDrivers();
     const html = renderToStaticMarkup(
       createElement(LabSettings, {
@@ -442,7 +442,7 @@ describe('LabSettings corner heartbeat toggle (Lane hb2)', () => {
     expect(html).toContain(t('lab.settings.cornerHeartbeatHint'));
     const hbSection = html.slice(html.indexOf('lab-settings-section-corner-heartbeat'));
     expect(hbSection).toContain('role="switch"');
-    expect(hbSection).toContain('aria-checked="false"');
+    expect(hbSection).toContain('aria-checked="true"');
     // Fixed label, state in aria-checked only
     expect(hbSection).toContain(`>${t('lab.settings.cornerHeartbeat')}<`);
     // Min 48x48 px target size

@@ -497,11 +497,11 @@ describe('Lane ux10: Presets, Disclosure, and Storage Tests', () => {
     expect(getStoredStickyLineSetting()).toBe(true);
     _resetStickyLineSettingForTesting();
 
-    // 4. Corner heartbeat (default: false)
+    // 4. Corner heartbeat (default: true)
     _resetCornerHeartbeatSettingForTesting();
     for (const junk of ['garbage', 'TRUE', '1', 'yes', 'on', '']) {
       safeSet(STORAGE_KEY_CORNER_HEARTBEAT, junk);
-      expect(getStoredCornerHeartbeatSetting()).toBe(false);
+      expect(getStoredCornerHeartbeatSetting()).toBe(true);
     }
     safeSet(STORAGE_KEY_CORNER_HEARTBEAT, 'true');
     expect(getStoredCornerHeartbeatSetting()).toBe(true);

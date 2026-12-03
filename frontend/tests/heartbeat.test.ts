@@ -94,8 +94,8 @@ describe('Corner Heartbeat Settings and i18n (Requirement 34, lane hb2)', () => 
     _resetCornerHeartbeatSettingForTesting();
   });
 
-  it('switch defaults to off when nothing is stored', () => {
-    expect(getStoredCornerHeartbeatSetting()).toBe(false);
+  it('switch defaults to on when nothing is stored', () => {
+    expect(getStoredCornerHeartbeatSetting()).toBe(true);
   });
 
   it('setting setter and reset work properly', () => {
@@ -105,7 +105,7 @@ describe('Corner Heartbeat Settings and i18n (Requirement 34, lane hb2)', () => 
     expect(getStoredCornerHeartbeatSetting()).toBe(false);
     setStoredCornerHeartbeatSetting(true);
     _resetCornerHeartbeatSettingForTesting();
-    expect(getStoredCornerHeartbeatSetting()).toBe(false);
+    expect(getStoredCornerHeartbeatSetting()).toBe(true);
   });
 
   it('keys are present and non-empty in en, hi and gu tables with strict parity', () => {
@@ -158,7 +158,7 @@ describe('Corner Heartbeat Settings and i18n (Requirement 34, lane hb2)', () => 
     expect(html).toContain('lab-settings-section-corner-heartbeat');
     const hbSection = html.slice(html.indexOf('lab-settings-section-corner-heartbeat'));
     expect(hbSection).toContain('role="switch"');
-    expect(hbSection).toContain('aria-checked="false"');
+    expect(hbSection).toContain('aria-checked="true"');
     // One fixed label, state in aria-checked only
     expect(hbSection).toContain(`>${t('lab.settings.cornerHeartbeat')}<`);
     // Min 48x48 CSS px
@@ -228,6 +228,7 @@ describe('Corner Heartbeat Wiring and Pipeline (Requirement 34, lane hb2)', () =
       }
 
       // Run B: switch OFF (getStoredCornerHeartbeatSetting() is false -> heartbeatCfg is null)
+      setStoredCornerHeartbeatSetting(false);
       expect(getStoredCornerHeartbeatSetting()).toBe(false);
       const harnessB = createTestHarness();
       let engineStateB: EngineState = initialState();
