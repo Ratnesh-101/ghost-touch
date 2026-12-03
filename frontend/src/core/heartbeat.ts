@@ -1,5 +1,5 @@
 /**
- * Corner heartbeat (Requirement 34, task 59). Optional, OFF by default, phone-untested.
+ * Corner heartbeat (Requirement 34, task 59). Optional, ON by default since 2026-12-02 (owner's decision), phone-untested.
  *
  * Pure core (tech.md rule 1): no DOM, React, browser API, audio, speech or timer. It wraps the
  * output of the haptic engine for one step and, while the finger rests on the same vertex, adds

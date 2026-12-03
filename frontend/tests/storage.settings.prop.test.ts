@@ -61,7 +61,7 @@ const used: Getter[] = [
   { name: 'finding sound', key: STORAGE_KEY_FINDING_SOUND, def: true, get: getStoredFindingSoundSetting, set: setStoredFindingSoundSetting },
   { name: 'graph scan', key: STORAGE_KEY_GRAPH_SCAN, def: true, get: getStoredGraphScanSetting, set: setStoredGraphScanSetting },
   { name: 'sticky line', key: STORAGE_KEY_STICKY_LINE, def: false, get: getStoredStickyLineSetting, set: setStoredStickyLineSetting },
-  { name: 'corner heartbeat', key: STORAGE_KEY_CORNER_HEARTBEAT, def: false, get: getStoredCornerHeartbeatSetting, set: setStoredCornerHeartbeatSetting },
+  { name: 'corner heartbeat', key: STORAGE_KEY_CORNER_HEARTBEAT, def: true, get: getStoredCornerHeartbeatSetting, set: setStoredCornerHeartbeatSetting },
   { name: 'guide', key: STORAGE_KEY_GUIDE, def: false, get: getStoredGuideSetting, set: setStoredGuideSetting },
   { name: 'teacher', key: STORAGE_KEY_TEACHER, def: false, get: getStoredTeacherSetting, set: setStoredTeacherSetting },
 ];

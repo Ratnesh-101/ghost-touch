@@ -5156,3 +5156,11 @@ Format for each entry:
 **Verified (emulation only):** `tsc` clean; vitest 277 files, 3574 passed, 1 todo; Playwright 270 passed, 2 skipped (2 workers). Intro added 3.8 KB gzip of JS. Not tried on a phone or with TalkBack. Review: `docs/reviews/T99-review.md`.
 **Files:** `frontend/src/{App.tsx,screens/Start.tsx,screens/Capture.tsx,flow/{intro,introMotion,introTypes,start}.ts,drivers/{intro,motion}.ts,components/{LabSettings,SpookyGhost,SpookyScene}.tsx,components/start/WakeIntro.tsx,styles/{intro,spooky,tokens}.css,config/features.ts,i18n/index.ts}`, tests, e2e, translation review sheets, `.env.example`.
 - Final run after the fix rounds: vitest 277 files, 3574 passed, 1 todo; Playwright 270 passed, 2 skipped; JS gzip +5.1 KB total. Opus agent Playwright review run; its findings fixed by agy.
+
+## 2026-12-03: Spoken intro, heartbeat on by default
+**Tools:** Claude Code (direct fix, at the owner's request); an Opus agent checked it with Playwright. Not Kiro's work.
+**Reported by the owner on the phone:** the intro showed text with no voice; a corner buzzed once and stopped.
+**Changed:** the intro speaks every beat and waits for each line to end (with a time cap), so it is longer than the earlier 8 s target; the speech driver keeps a reference to the utterance (Chrome on Android can otherwise drop `end`); corner heartbeat on by default, including the Standard preset.
+**Exception to the ownership rule:** edited `core/presets.ts`, a comment in `core/heartbeat.ts`, and two of Kiro's property tests. `.kiro/specs/` still says off by default.
+**Open:** the owner also reports late or "centre" speech on the bar chart. Not reproduced in emulation; not changed.
+**Verified (emulation only):** `tsc` clean; vitest 277 files, 3575 passed, 1 todo; Playwright 270 passed, 2 skipped. Backend untouched and not run on this machine (no Python 3.11).

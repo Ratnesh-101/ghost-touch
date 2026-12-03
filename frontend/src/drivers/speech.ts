@@ -229,6 +229,8 @@ export class WebSpeechDriver implements SpeechDriver {
   private isSpeakingNotice = false;
   /** Bumped on every cancel; an utterance's `onEnd` only fires if its epoch is still current. */
   private speakEpoch = 0;
+  /** Keeps the utterance alive: Chrome on Android can garbage-collect it and drop its `end`. */
+  liveUtterance?: unknown;
   private readonly win?: {
     addEventListener(type: string, listener: (ev: unknown) => void): void;
     removeEventListener(type: string, listener: (ev: unknown) => void): void;
@@ -362,6 +364,7 @@ export class WebSpeechDriver implements SpeechDriver {
         if (epoch === this.speakEpoch) onEnd();
       };
     }
+    this.liveUtterance = utterance;
     synth.speak(utterance as never);
   }
 

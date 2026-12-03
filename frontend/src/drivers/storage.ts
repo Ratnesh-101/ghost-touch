@@ -133,7 +133,7 @@ export function _resetStickyLineSettingForTesting(): void {
 let inMemoryCornerHeartbeatSetting: boolean | null = null;
 
 export function getStoredCornerHeartbeatSetting(): boolean {
-  return getStoredBoolean(inMemoryCornerHeartbeatSetting, STORAGE_KEY_CORNER_HEARTBEAT, false);
+  return getStoredBoolean(inMemoryCornerHeartbeatSetting, STORAGE_KEY_CORNER_HEARTBEAT, true);
 }
 
 export function setStoredCornerHeartbeatSetting(enabled: boolean): void {

@@ -3,8 +3,8 @@
  *
  * Three named sets of the six Explore settings. No storage, React, i18n or imports: reading the
  * stored values and writing them back is the Settings lane's job. `standard` equals the defaults
- * the app ships today. Only `explorer` turns on the two PROPOSED features (stay on line, corner
- * heartbeat, see `tech.md`).
+ * the app ships today, including the corner heartbeat (on by default by the owner's decision,
+ * 2026-12-02). `simple` leaves it off; only `explorer` turns on stay on line.
  */
 
 export type PresetId = 'simple' | 'standard' | 'explorer';
@@ -42,7 +42,7 @@ export const PRESETS: Record<PresetId, ExploreSettings> = {
     findingSound: true,
     graphScan: true,
     stickyLine: false,
-    cornerHeartbeat: false,
+    cornerHeartbeat: true,
   },
   explorer: {
     speechDetail: 'full',

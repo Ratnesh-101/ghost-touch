@@ -124,3 +124,11 @@ The newest feature shows the order the specs give us. Requirement 53 (a friendly
 - **Open:** nothing is committed. 92.7 to 92.9 stay open, the phone and TalkBack rows are unrun, and the Hindi and Gujarati strings are machine-translated.
 
 Full trace with file paths: `docs/kiro-evidence/t92-spec-first.md`.
+
+## Late changes that are not Kiro's work (2026-12-02 and 03)
+
+- **Wake intro and the spookier layer:** planned and reviewed with Claude Code, built by Antigravity. Requirement 57 is in `docs/briefs/T99-wake-intro.md`, written by Claude Code; it is not in `.kiro/specs/`.
+- **Spoken intro lines:** Claude Code fixed this directly after the owner found the intro silent on their phone.
+- **Corner heartbeat on by default:** the owner's decision. This is an exception to the rule that other agents do not edit Kiro's core files or property tests: Claude Code changed the default in `core/presets.ts` (and a comment in `core/heartbeat.ts`) and updated the expected values in `tests/presets.prop.test.ts` and `tests/storage.settings.prop.test.ts`, plus three other test files. One property was reworded: flipping a single setting may now land on another preset instead of "custom".
+- **Spec not updated:** `.kiro/specs/` still says the heartbeat is off by default (Requirements 34 and 44).
+

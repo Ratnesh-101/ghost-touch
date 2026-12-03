@@ -88,6 +88,7 @@ Tools: Kiro (specs, hooks, steering, agents, core logic and its property tests) 
 - Native-speaker review of the Hindi and Gujarati strings.
 - Test the full app with TalkBack.
 - Large-print and high-contrast options for low-vision students.
-- Optional features that exist but are off by default, pending phone testing: near-line click cue, sticky line, corner heartbeat.
+- Optional features that exist but are off by default, pending phone testing: near-line click cue, sticky line.
+- On by default but not yet confirmed on a phone: corner heartbeat, the spoken wake intro and the Halloween layer. The intro and the late changes were not built by Kiro (see docs/KIRO_WRITEUP.md, last section).
 - Out of scope for now: iOS (no web vibration in Safari), handwritten diagrams, braille output.
 

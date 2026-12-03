@@ -18,7 +18,12 @@ import type {
   MotionHandle,
 } from './introTypes';
 
+/** Length when nothing is spoken; with speech each beat also waits for its line to finish. */
 export const INTRO_TOTAL_MS = 8000;
+/** Beat 1 when the greeting was already heard on Start: wake the creature and move on. */
+export const WAKE_HEARD_MS = 1200;
+/** Longest wait for a line whose `end` is never reported (some Android voices drop it). */
+export const speechCapMs = (text: string): number => Math.min(10000, 2500 + text.length * 100);
 const NERVE_DRAW_MS = 900;
 
 interface BeatSpec {
@@ -230,10 +235,6 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
     if (ended) return;
     deps.onBeat(index);
 
-    if (beat.speakKey !== null && !(beat.id === 'wake' && deps.greetingHeard)) {
-      deps.drivers.speech.speak(translateKey(beat.speakKey, deps.lang), LANG_BCP47[deps.lang]);
-    }
-
     for (const anim of beat.animations) {
       const el = deps.resolveTarget(anim.target);
       if (el !== null) {
@@ -253,6 +254,58 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
         }, h.atMs);
       }
     }
+
+    paceBeat(beat, index);
+  };
+
+  /** What this beat says: the greeting (unless just heard), else the caption on screen. */
+  const spokenText = (beat: IntroBeat): string | null => {
+    if (beat.speakKey !== null) {
+      return deps.greetingHeard ? null : translateKey(beat.speakKey, deps.lang);
+    }
+    if (beat.captionTitleKey === null || beat.captionLineKey === null) return null;
+    const title = translateKey(beat.captionTitleKey, deps.lang);
+    return `${title}: ${translateKey(beat.captionLineKey, deps.lang)}`;
+  };
+
+  const finish = (): void => {
+    if (ended) return;
+    ended = true;
+    clearAll();
+    deps.onDone();
+  };
+
+  /** Move on once the beat's minimum time has passed AND its line has been heard. */
+  const paceBeat = (beat: IntroBeat, index: number): void => {
+    const text = spokenText(beat);
+    const minMs =
+      beat.id === 'wake' && deps.greetingHeard ? WAKE_HEARD_MS : beat.endMs - beat.startMs;
+    const speaking = text !== null && deps.drivers.speech.canSpeak === true;
+    let minDone = false;
+    let lineDone = !speaking;
+    let moved = false;
+
+    const advance = (force: boolean): void => {
+      if (ended || moved || (!force && !(minDone && lineDone))) return;
+      moved = true;
+      const next = deps.plan.beats[index + 1];
+      if (next === undefined) finish();
+      else runBeat(next, index + 1);
+    };
+
+    addTimer(() => {
+      minDone = true;
+      advance(false);
+    }, minMs);
+
+    if (text === null) return;
+    if (speaking) addTimer(() => advance(true), Math.max(minMs, speechCapMs(text)));
+    deps.drivers.speech.speak(text, LANG_BCP47[deps.lang], {
+      onEnd: () => {
+        lineDone = true;
+        advance(false);
+      },
+    });
   };
 
   return {
@@ -261,20 +314,9 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
       started = true;
       markIntroStart();
 
-      deps.plan.beats.forEach((beat, index) => {
-        if (beat.startMs <= 0) {
-          runBeat(beat, index);
-        } else {
-          addTimer(() => runBeat(beat, index), beat.startMs);
-        }
-      });
-
-      addTimer(() => {
-        if (ended) return;
-        ended = true;
-        clearAll();
-        deps.onDone();
-      }, deps.plan.totalMs);
+      const first = deps.plan.beats[0];
+      if (first === undefined) finish();
+      else runBeat(first, 0);
     },
 
     skip(): void {

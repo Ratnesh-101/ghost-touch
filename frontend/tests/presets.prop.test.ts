@@ -37,7 +37,7 @@ const KEYS: (keyof ExploreSettings)[] = [
 
 const TABLE: Record<PresetId, ExploreSettings> = {
   simple: { speechDetail: 'short', directions: true, findingSound: false, graphScan: false, stickyLine: false, cornerHeartbeat: false },
-  standard: { speechDetail: 'full', directions: true, findingSound: true, graphScan: true, stickyLine: false, cornerHeartbeat: false },
+  standard: { speechDetail: 'full', directions: true, findingSound: true, graphScan: true, stickyLine: false, cornerHeartbeat: true },
   explorer: { speechDetail: 'full', directions: true, findingSound: true, graphScan: true, stickyLine: true, cornerHeartbeat: true },
 };
 
@@ -111,24 +111,24 @@ describe('P144 standard is the shipped default', () => {
   });
 });
 
-describe('P145 only Explorer has a PROPOSED feature on', () => {
-  it('stickyLine and cornerHeartbeat are on exactly for explorer', () => {
+describe('P145 stay on line is Explorer only; the heartbeat is off only in Simple', () => {
+  it('stickyLine is on exactly for explorer, cornerHeartbeat for all but simple', () => {
     fc.assert(
       fc.property(idArb, (id) => {
         const s = applyPreset(id);
         expect(s.stickyLine).toBe(id === 'explorer');
-        expect(s.cornerHeartbeat).toBe(id === 'explorer');
+        expect(s.cornerHeartbeat).toBe(id !== 'simple');
       }),
       { numRuns: runs(200) },
     );
   });
 
-  it('a junk id gives both off (and equals standard)', () => {
+  it('a junk id equals standard', () => {
     fc.assert(
       fc.property(fc.jsonValue(), (junk) => {
         const s = applyPreset(junk as unknown as PresetId);
         expect(s.stickyLine).toBe(false);
-        expect(s.cornerHeartbeat).toBe(false);
+        expect(s.cornerHeartbeat).toBe(true);
         expect(s).toEqual(TABLE.standard);
       }),
       { numRuns: runs(200) },
@@ -172,10 +172,12 @@ describe('P146 presetOf is total and exact', () => {
     expect(presetOf(trap)).toBe('custom');
   });
 
-  it('flipping or mistyping any one field gives custom', () => {
+  it('flipping or mistyping any one field gives custom, unless it lands exactly on another preset', () => {
     fc.assert(
       fc.property(idArb, keyArb, fc.constantFrom<'flip' | 'mistype'>('flip', 'mistype'), (id, key, mode) => {
-        expect(presetOf(flipped(TABLE[id], key, mode))).toBe('custom');
+        const changed = flipped(TABLE[id], key, mode);
+        const other = IDS.find((o) => JSON.stringify(TABLE[o]) === JSON.stringify(changed));
+        expect(presetOf(changed)).toBe(other ?? 'custom');
       }),
       { numRuns: runs(300) },
     );

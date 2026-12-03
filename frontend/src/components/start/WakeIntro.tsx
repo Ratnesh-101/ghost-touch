@@ -300,8 +300,9 @@ export function WakeIntro({ drivers, greetingHeard, onDone }: WakeIntroProps): J
             data-testid={INTRO_TEST_IDS.caption}
             data-intro="caption"
             className="gt-intro__caption"
-            aria-live="polite"
-            aria-atomic="true"
+            // Spoken by the app when it can speak, so not live then (never both, Requirement 53.21).
+            aria-live={drivers.speech.canSpeak ? undefined : 'polite'}
+            aria-atomic={drivers.speech.canSpeak ? undefined : true}
           >
             {captionText}
           </p>

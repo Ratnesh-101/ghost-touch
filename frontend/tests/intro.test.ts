@@ -28,7 +28,7 @@ import {
   prefersReducedMotion,
   webMotionDriver,
 } from '../src/drivers/motion';
-import { createIntroController, INTRO_TOTAL_MS, introPlan } from '../src/flow/intro';
+import { createIntroController, INTRO_TOTAL_MS, introPlan, WAKE_HEARD_MS } from '../src/flow/intro';
 import type { IntroAnim, IntroElementId, MotionDriver } from '../src/flow/introTypes';
 import {
   capturePrompt,
@@ -269,12 +269,13 @@ describe('Wake intro properties (Requirement 57)', () => {
             });
 
             controller.start();
-            vi.advanceTimersByTime(INTRO_TOTAL_MS + 100);
+            // This fake voice never reports `end`, so each line runs to its fallback cap.
+            vi.advanceTimersByTime(60_000);
 
             expect(fakeMotion.calls).toHaveLength(0);
             expect(doneCount).toBe(1);
             expect(beatsSeen).toEqual([0, 1, 2, 3]);
-            expect(rig.utterances).toHaveLength(greetingHeard ? 0 : 1);
+            expect(rig.utterances).toHaveLength(greetingHeard ? 3 : 4);
           } finally {
             vi.useRealTimers();
           }
@@ -466,12 +467,12 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
     expect(markSpy).toHaveBeenCalledWith('gt-intro-start');
     expect(rig.utterances).toHaveLength(0);
 
-    vi.advanceTimersByTime(3200);
-    // Beat 2 nerve line buzzes start at 3200ms
+    vi.advanceTimersByTime(WAKE_HEARD_MS);
+    // Beat 2 starts early: nerve line buzz and its spoken line
     expect(rig.vibrations[0]).toBe(DEFAULT_HAPTICS.lineMs);
+    expect(rig.utterances).toHaveLength(1);
 
     vi.advanceTimersByTime(900);
-    // Corner pattern fires at 3200 + 900 = 4100ms
     expect(rig.vibrations[rig.vibrations.length - 1]).toEqual(DEFAULT_HAPTICS.cornerPattern);
     const countAtCorner = rig.vibrations.length;
 
@@ -479,9 +480,45 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
     // Quiet window: no buzzes for 450ms after corner
     expect(rig.vibrations.length).toBe(countAtCorner);
 
-    vi.advanceTimersByTime(3500);
+    vi.advanceTimersByTime(60_000);
     expect(done).toBe(1);
-    expect(rig.utterances).toHaveLength(0);
+    expect(rig.utterances).toHaveLength(3);
+  });
+
+  it('speaks all four lines, and never starts the next before the last one ended', () => {
+    vi.useFakeTimers();
+    const rig = makeFakeDrivers(true);
+    const plan = introPlan({ spooky: false, reducedMotion: true, lang: 'en' });
+    let done = 0;
+    const controller = createIntroController({
+      drivers: rig.drivers,
+      motion: makeFakeMotion().motion,
+      plan,
+      lang: 'en',
+      greetingHeard: false,
+      resolveTarget: fakeResolveTarget,
+      onBeat: () => {},
+      onDone: () => {
+        done += 1;
+      },
+    });
+
+    controller.start();
+    for (let i = 0; i < 4; i += 1) {
+      expect(rig.utterances).toHaveLength(i + 1);
+      // Minimum time passes, but the line is still being spoken: no advance.
+      vi.advanceTimersByTime(3300);
+      expect(rig.utterances).toHaveLength(i + 1);
+      expect(done).toBe(0);
+      rig.utterances[i]?.onEnd?.();
+    }
+    expect(done).toBe(1);
+    expect(rig.utterances.map((u) => u.text.split(':')[0])).toEqual([
+      expect.stringContaining('Ghost Host'),
+      'Nerves',
+      'Eyes',
+      'Voice',
+    ]);
   });
 
   it('controller.dispose() clears timers, stops speech/haptics, and does NOT call onDone', () => {
