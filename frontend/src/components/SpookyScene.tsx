@@ -101,6 +101,7 @@ export function SpookyScene({ className = '' }: SpookySceneProps): JSX.Element |
       {/* Three bats of different sizes */}
       <svg
         className="gt-spooky-scene__bat gt-spooky-scene__bat--1"
+        data-ambient="ambBat1"
         viewBox="0 0 64 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -118,6 +119,7 @@ export function SpookyScene({ className = '' }: SpookySceneProps): JSX.Element |
 
       <svg
         className="gt-spooky-scene__bat gt-spooky-scene__bat--2"
+        data-ambient="ambBat2"
         viewBox="0 0 64 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -135,6 +137,7 @@ export function SpookyScene({ className = '' }: SpookySceneProps): JSX.Element |
 
       <svg
         className="gt-spooky-scene__bat gt-spooky-scene__bat--3"
+        data-ambient="ambBat3"
         viewBox="0 0 64 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

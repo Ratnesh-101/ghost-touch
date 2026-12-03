@@ -107,9 +107,15 @@
   flex-shrink: 0;
 }
 
-.gt-intro__svg [data-intro] {
+.gt-intro__svg [data-intro],
+.gt-intro__svg [data-ambient] {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.gt-intro__ghost-float {
+  width: 100%;
+  height: 100%;
 }
 
 .gt-intro__head {
