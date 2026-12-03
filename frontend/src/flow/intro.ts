@@ -6,8 +6,9 @@ import { DEFAULT_HAPTICS } from '../core/hapticEngine';
 import type { Drivers } from '../drivers';
 import { markIntroStart } from '../drivers/motion';
 import { getLang, LANG_BCP47, t, tables, type Lang } from '../i18n';
-import { INTRO_MOTION } from './introMotion';
+import { INTRO_AMBIENT, INTRO_MOTION } from './introMotion';
 import type {
+  IntroAmbientLoop,
   IntroBeat,
   IntroBeatId,
   IntroElementId,
@@ -131,7 +132,14 @@ function buildNervesHaptics(): Array<{ atMs: number; pattern: number | number[] 
 }
 
 function isSpookyElement(id: IntroElementId): boolean {
-  return id === 'fog' || id === 'ghost';
+  return (
+    id === 'fog' ||
+    id === 'ghost' ||
+    id === 'ambGhost' ||
+    id === 'ambBat1' ||
+    id === 'ambBat2' ||
+    id === 'ambBat3'
+  );
 }
 
 /** Build the declarative 4-beat Wake intro plan for the given options. */
@@ -163,8 +171,19 @@ export function introPlan(opts: IntroPlanOptions): IntroPlan {
     };
   });
 
+  const ambient: IntroAmbientLoop[] = opts.reducedMotion
+    ? []
+    : INTRO_AMBIENT.filter((loop) => opts.spooky || !isSpookyElement(loop.target)).map((loop) => ({
+        ...loop,
+        segments: loop.segments.map((anim) => ({
+          ...anim,
+          keyframes: anim.keyframes.map((kf) => ({ ...kf })),
+        })),
+      }));
+
   return {
     beats,
+    ambient,
     totalMs: INTRO_TOTAL_MS,
   };
 }
@@ -215,6 +234,8 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
   let ended = false;
   const timers: TTimer[] = [];
   const animHandles: MotionHandle[] = [];
+  const ambientHandles = new Map<number, MotionHandle>();
+  const ambientTimers = new Map<number, TTimer>();
 
   const clearAll = (): void => {
     while (timers.length > 0) {
@@ -227,6 +248,27 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
       const handle = animHandles.pop();
       handle?.cancel();
     }
+    for (const id of ambientTimers.values()) {
+      cancelTimer(id);
+    }
+    ambientTimers.clear();
+    for (const handle of ambientHandles.values()) {
+      handle.cancel();
+    }
+    ambientHandles.clear();
+  };
+
+  const playAmbient = (i: number, el: Element, loop: IntroAmbientLoop, seg: number): void => {
+    if (ended || loop.segments.length === 0) return;
+    const anim = loop.segments[seg % loop.segments.length];
+    if (anim === undefined) return;
+    const prev = ambientHandles.get(i);
+    ambientHandles.set(i, deps.motion.animate(el, anim)); // start new first: prev holds the same end value (fill forwards), so no gap
+    prev?.cancel(); // keeps cancelled() === calls (I1) and frees the Animation
+    ambientTimers.set(
+      i,
+      schedule(() => playAmbient(i, el, loop, (seg + 1) % loop.segments.length), anim.durationMs),
+    );
   };
 
   const addTimer = (fn: () => void, ms: number): void => {
@@ -319,7 +361,17 @@ export function createIntroController<TTimer = ReturnType<typeof setTimeout>>(
 
       const first = deps.plan.beats[0];
       if (first === undefined) finish();
-      else runBeat(first, 0);
+      else {
+        runBeat(first, 0);
+        for (let i = 0; i < deps.plan.ambient.length; i += 1) {
+          const loop = deps.plan.ambient[i];
+          if (loop === undefined) continue;
+          const el = deps.resolveTarget(loop.target);
+          if (el !== null) {
+            playAmbient(i, el, loop, loop.startSegment);
+          }
+        }
+      }
     },
 
     skip(): void {

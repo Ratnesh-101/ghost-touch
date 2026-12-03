@@ -27,7 +27,19 @@ export type IntroElementId =
   | 'fog'
   | 'ghost'
   /** The caption paragraph, so a beat change can cross-fade (added in fix round r3). */
-  | 'caption';
+  | 'caption'
+  | 'ambHead'
+  | 'ambIrisA'
+  | 'ambIrisB'
+  | 'ambDiagram'
+  | 'ambHaloA'
+  | 'ambHaloB'
+  | 'ambHaloC'
+  | 'ambWaves'
+  | 'ambGhost'
+  | 'ambBat1'
+  | 'ambBat2'
+  | 'ambBat3';
 
 export interface IntroAnim {
   target: IntroElementId;
@@ -64,8 +76,16 @@ export interface IntroPlanOptions {
   lang: Lang;
 }
 
+/** One endless idle loop: segments play in order, wrap, and the last ends where the first starts. */
+export interface IntroAmbientLoop {
+  target: IntroElementId;
+  startSegment: number;
+  segments: IntroAnim[];
+}
+
 export interface IntroPlan {
   beats: IntroBeat[];
+  ambient: IntroAmbientLoop[];
   totalMs: number;
 }
 

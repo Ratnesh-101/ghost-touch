@@ -5179,3 +5179,9 @@ Format for each entry:
 **Tools:** an Opus agent designed, Antigravity built, Claude Code reviewed. Not Kiro's work.
 **Changed:** in the wake beat the left eye opens and shuts, then the right eye opens, then the left creeps open again. agy moved the start times to an even 340 ms step because the brief's grid broke its own spacing rule. Brief: `docs/briefs/T103-one-eye-at-a-time.md`.
 **Verified (emulation only):** `tsc` clean; agy's run of the unit tests 277 files, 3577 passed, 1 todo; Playwright 270 passed, 2 skipped; eye states sampled in the browser in the intended order.
+
+## 2026-12-03 — Antigravity — Continuous intro motion (T104)
+- Added continuous transform-only Web Animation loops (`INTRO_AMBIENT`) chained by `createIntroController` (`playAmbient`) so the creature head, irises, diagram, corner halos, sound waves, and (when spooky is on) fog, ghost, and bats move continuously from `start()` until `onDone`, `skip()`, or `dispose()`, with zero animation under `reducedMotion`.
+- What broke / notes: `fog` has no `[data-ambient]` wrapper per Section 4 (it uses `[data-intro="fog"]` since its entrance is opacity-only and ambient is `translateX`), so the DOM test resolves `amb*` targets via `[data-ambient]` and `fog` via `[data-intro="fog"]`; bats are visible in `intro.css` when `html.gt-spooky` is active (`display: block !important` on `.gt-spooky-scene`).
+- Verification: `tsc -p frontend --noEmit` clean; `npm --prefix frontend run build` OK (220ms, 24 precache entries); `npm --prefix frontend test` 277 files, 3581 passed | 1 todo (3582). Report: `docs/handoffs/T104-report.md`.
+- Files touched: `frontend/src/flow/introTypes.ts`, `frontend/src/flow/introMotion.ts`, `frontend/src/flow/intro.ts`, `frontend/src/components/start/WakeIntro.tsx`, `frontend/src/components/SpookyScene.tsx`, `frontend/src/styles/intro.css`, `frontend/tests/intro.test.ts`, `docs/handoffs/T104-report.md`, `docs/BUILD_LOG.md`.

@@ -13,10 +13,12 @@
  *    in any 1000 ms window (WCAG 2.3.1).
  *  - Wake eyes: A opens, A shuts to a slit (opacity held at 1), B opens, A reopens. All wake starts sit on a 340 ms step (0, 340, 680, ...) and end by 3200.
  */
-import type { IntroMotionTable } from './introTypes';
+import type { IntroAmbientLoop, IntroAnim, IntroElementId, IntroMotionTable } from './introTypes';
 
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
+const SINE_OUT = 'cubic-bezier(0.61, 1, 0.88, 1)';
+const SINE_IN = 'cubic-bezier(0.12, 0, 0.39, 0)';
 
 export const INTRO_MOTION: IntroMotionTable = {
   wake: [
@@ -291,3 +293,129 @@ export const INTRO_MOTION: IntroMotionTable = {
     },
   ],
 };
+
+function seg(
+  target: IntroElementId,
+  from: string,
+  to: string,
+  durationMs: number,
+  easing: string,
+): IntroAnim {
+  return {
+    target,
+    keyframes: [{ transform: from }, { transform: to }],
+    durationMs,
+    delayMs: 0,
+    iterations: 1,
+    easing,
+    luminance: 'none',
+  };
+}
+
+function sineLoop(
+  target: IntroElementId,
+  rest: string,
+  peak: string,
+  trough: string,
+  quarterMs: number,
+  startSegment: number,
+): IntroAmbientLoop {
+  return {
+    target,
+    startSegment,
+    segments: [
+      seg(target, rest, peak, quarterMs, SINE_OUT),
+      seg(target, peak, rest, quarterMs, SINE_IN),
+      seg(target, rest, trough, quarterMs, SINE_OUT),
+      seg(target, trough, rest, quarterMs, SINE_IN),
+    ],
+  };
+}
+
+function glanceLoop(target: IntroElementId, ampPx: number): IntroAmbientLoop {
+  const zero = 'translateX(0px)';
+  const left = `translateX(-${ampPx}px)`;
+  const right = `translateX(${ampPx}px)`;
+  return {
+    target,
+    startSegment: 0,
+    segments: [
+      seg(target, zero, left, 360, EASE_OUT),
+      seg(target, left, left, 1000, EASE_OUT),
+      seg(target, left, right, 520, EASE_IN_OUT),
+      seg(target, right, right, 1000, EASE_IN_OUT),
+      seg(target, right, zero, 360, EASE_OUT),
+      seg(target, zero, zero, 1100, EASE_OUT),
+    ],
+  };
+}
+
+function heartbeatLoop(target: IntroElementId, startSegment: number): IntroAmbientLoop {
+  return {
+    target,
+    startSegment,
+    segments: [
+      seg(target, 'scale(1)', 'scale(1.45)', 300, EASE_OUT),
+      seg(target, 'scale(1.45)', 'scale(1)', 600, SINE_IN),
+      seg(target, 'scale(1)', 'scale(1)', 300, EASE_IN_OUT),
+    ],
+  };
+}
+
+export const INTRO_AMBIENT: IntroAmbientLoop[] = [
+  sineLoop(
+    'ambHead',
+    'translateY(0px) rotate(0deg)',
+    'translateY(-6px) rotate(-1.2deg)',
+    'translateY(4px) rotate(1deg)',
+    1200,
+    0,
+  ),
+  sineLoop('ambDiagram', 'translateY(0px)', 'translateY(-4px)', 'translateY(4px)', 1100, 2),
+  sineLoop('fog', 'translateX(0px)', 'translateX(-24px)', 'translateX(24px)', 1200, 1),
+  sineLoop(
+    'ambGhost',
+    'translateY(0px) rotate(0deg)',
+    'translateY(-10px) rotate(-2deg)',
+    'translateY(6px) rotate(2deg)',
+    1000,
+    0,
+  ),
+  sineLoop(
+    'ambBat1',
+    'translate(0px, 0px) rotate(0deg)',
+    'translate(28px, -10px) rotate(-6deg)',
+    'translate(-22px, 8px) rotate(5deg)',
+    1200,
+    0,
+  ),
+  sineLoop(
+    'ambBat2',
+    'translate(0px, 0px) rotate(0deg)',
+    'translate(-24px, -8px) rotate(5deg)',
+    'translate(20px, 10px) rotate(-4deg)',
+    1000,
+    1,
+  ),
+  sineLoop(
+    'ambBat3',
+    'translate(0px, 0px) rotate(0deg)',
+    'translate(18px, -12px) rotate(4deg)',
+    'translate(-18px, 6px) rotate(-4deg)',
+    900,
+    2,
+  ),
+  glanceLoop('ambIrisA', 3.5),
+  glanceLoop('ambIrisB', 2.5),
+  heartbeatLoop('ambHaloA', 0),
+  heartbeatLoop('ambHaloB', 1),
+  heartbeatLoop('ambHaloC', 2),
+  {
+    target: 'ambWaves',
+    startSegment: 0,
+    segments: [
+      seg('ambWaves', 'translateX(0px) scale(1)', 'translateX(-3px) scale(1.08)', 700, EASE_IN_OUT),
+      seg('ambWaves', 'translateX(-3px) scale(1.08)', 'translateX(0px) scale(1)', 700, EASE_IN_OUT),
+    ],
+  },
+];

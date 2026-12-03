@@ -949,3 +949,252 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
     }
   });
 });
+
+describe('T104 continuous ambient intro motion', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    _resetSpookySettingForTesting();
+  });
+
+  it('I5 (ambient bounds): valid segments, seamless joins, spooky filtering, reducedMotion empty, separate from beats', () => {
+    fc.assert(
+      fc.property(fc.boolean(), fc.constantFrom<Lang>('en', 'hi', 'gu'), (spooky, lang) => {
+        const plan = introPlan({ spooky, reducedMotion: false, lang });
+        expect(plan.ambient.length).toBeGreaterThan(0);
+
+        const targets = plan.ambient.map((l) => l.target);
+        expect(targets).toContain('ambHead');
+        expect(targets).toContain('ambIrisA');
+        expect(targets).toContain('ambIrisB');
+
+        if (!spooky) {
+          expect(targets).not.toContain('fog');
+          expect(targets).not.toContain('ambGhost');
+          expect(targets.some((id) => id.startsWith('ambBat'))).toBe(false);
+        } else {
+          expect(targets).toContain('fog');
+          expect(targets).toContain('ambGhost');
+          expect(targets).toContain('ambBat1');
+          expect(targets).toContain('ambBat2');
+          expect(targets).toContain('ambBat3');
+        }
+
+        const ambientTargets = new Set<IntroElementId>(targets);
+        for (const loop of plan.ambient) {
+          expect(loop.segments.length).toBeGreaterThan(0);
+          expect(loop.startSegment).toBeGreaterThanOrEqual(0);
+          expect(loop.startSegment).toBeLessThan(loop.segments.length);
+
+          for (let i = 0; i < loop.segments.length; i += 1) {
+            const seg = loop.segments[i]!;
+            expect(seg.durationMs).toBeGreaterThan(0);
+            expect(seg.durationMs).toBeLessThanOrEqual(1200);
+            expect(seg.iterations).toBe(1);
+            expect(seg.delayMs).toBe(0);
+            expect(seg.luminance).toBe('none');
+            expect(seg.keyframes.length).toBeGreaterThanOrEqual(2);
+            for (const kf of seg.keyframes) {
+              expect(Object.keys(kf)).toEqual(['transform']);
+            }
+
+            const prev = loop.segments[(i - 1 + loop.segments.length) % loop.segments.length]!;
+            expect(seg.keyframes[0]).toEqual(prev.keyframes[prev.keyframes.length - 1]);
+          }
+        }
+
+        for (const beat of plan.beats) {
+          for (const anim of beat.animations) {
+            if (ambientTargets.has(anim.target)) {
+              expect(anim.target).toBe('fog');
+              expect(anim.luminance).toBe('rise');
+            }
+          }
+        }
+
+        const reduced = introPlan({ spooky, reducedMotion: true, lang });
+        expect(reduced.ambient).toHaveLength(0);
+      }),
+      { numRuns: 200 },
+    );
+  });
+
+  function makeTrackingMotion(ambientTargets: Set<IntroElementId>) {
+    const calls: Array<{ target: IntroElementId; anim: IntroAnim }> = [];
+    const activeAmbientByTarget = new Map<IntroElementId, number>();
+    let totalActive = 0;
+
+    const motion: MotionDriver = {
+      animate(_el, anim) {
+        calls.push({ target: anim.target, anim });
+        totalActive += 1;
+        const isAmbient = ambientTargets.has(anim.target) && anim.luminance === 'none';
+        if (isAmbient) {
+          activeAmbientByTarget.set(anim.target, (activeAmbientByTarget.get(anim.target) ?? 0) + 1);
+        }
+        let cancelled = false;
+        return {
+          cancel() {
+            if (cancelled) return;
+            cancelled = true;
+            totalActive -= 1;
+            if (isAmbient) {
+              activeAmbientByTarget.set(
+                anim.target,
+                (activeAmbientByTarget.get(anim.target) ?? 0) - 1,
+              );
+            }
+          },
+        };
+      },
+    };
+
+    const activeAmbientCount = (): number => {
+      let sum = 0;
+      for (const n of activeAmbientByTarget.values()) sum += n;
+      return sum;
+    };
+
+    return {
+      motion,
+      calls,
+      activeAmbientByTarget,
+      activeAmbientCount,
+      totalActive: () => totalActive,
+    };
+  }
+
+  it('I6 (continuous and clean): 1 active handle per ambient loop until onDone, then 0 handles and 0 timers', () => {
+    for (const spooky of [true, false]) {
+      vi.useFakeTimers();
+      try {
+        const rig = makeFakeDrivers(true);
+        const plan = introPlan({ spooky, reducedMotion: false, lang: 'en' });
+        const ambientTargets = new Set(plan.ambient.map((l) => l.target));
+        const tracker = makeTrackingMotion(ambientTargets);
+        let done = false;
+
+        const controller = createIntroController({
+          drivers: rig.drivers,
+          motion: tracker.motion,
+          plan,
+          lang: 'en',
+          greetingHeard: false,
+          resolveTarget: fakeResolveTarget,
+          onBeat: () => {},
+          onDone: () => {
+            done = true;
+          },
+        });
+
+        controller.start();
+        for (let step = 0; step < 400 && !done; step += 1) {
+          for (const target of ambientTargets) {
+            expect(tracker.activeAmbientByTarget.get(target)).toBe(1);
+          }
+          expect(tracker.activeAmbientCount()).toBe(plan.ambient.length);
+          vi.advanceTimersByTime(250);
+        }
+
+        expect(done).toBe(true);
+        expect(tracker.totalActive()).toBe(0);
+        expect(vi.getTimerCount()).toBe(0);
+
+        const callsAtDone = tracker.calls.length;
+        vi.advanceTimersByTime(30_000);
+        expect(tracker.calls.length).toBe(callsAtDone);
+      } finally {
+        vi.useRealTimers();
+      }
+    }
+  });
+
+  it('I6 (skip & dispose): 0 active handles, 0 timers, and no calls afterwards for random times in [0, 20000]', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 20_000 }),
+        fc.boolean(),
+        fc.constantFrom<'skip' | 'dispose'>('skip', 'dispose'),
+        (stopAtMs, spooky, action) => {
+          vi.useFakeTimers();
+          try {
+            const rig = makeFakeDrivers(true);
+            const plan = introPlan({ spooky, reducedMotion: false, lang: 'en' });
+            const ambientTargets = new Set(plan.ambient.map((l) => l.target));
+            const tracker = makeTrackingMotion(ambientTargets);
+
+            const controller = createIntroController({
+              drivers: rig.drivers,
+              motion: tracker.motion,
+              plan,
+              lang: 'en',
+              greetingHeard: false,
+              resolveTarget: fakeResolveTarget,
+              onBeat: () => {},
+              onDone: () => {},
+            });
+
+            controller.start();
+            vi.advanceTimersByTime(stopAtMs);
+            if (action === 'skip') controller.skip();
+            else controller.dispose();
+
+            expect(tracker.totalActive()).toBe(0);
+            expect(vi.getTimerCount()).toBe(0);
+
+            const callsAfterStop = tracker.calls.length;
+            vi.advanceTimersByTime(30_000);
+            expect(tracker.calls.length).toBe(callsAfterStop);
+          } finally {
+            vi.useRealTimers();
+          }
+        },
+      ),
+      { numRuns: 50 },
+    );
+  });
+
+  it('DOM: every ambient target resolves and no [data-ambient] element also has data-intro', async () => {
+    for (const spooky of [true, false]) {
+      _resetSpookySettingForTesting();
+      setStoredSpookySetting(spooky);
+      const container = document.createElement('div');
+      document.body.appendChild(container);
+      const root: Root = createRoot(container);
+      const rig = makeFakeDrivers(true);
+
+      try {
+        await act(async () => {
+          root.render(
+            createElement(WakeIntro, {
+              drivers: rig.drivers,
+              greetingHeard: false,
+              onDone: vi.fn(),
+            }),
+          );
+        });
+
+        const stage = container.querySelector('[data-testid="wake-intro-stage"]');
+        expect(stage).not.toBeNull();
+        const plan = introPlan({ spooky, reducedMotion: false, lang: 'en' });
+
+        for (const loop of plan.ambient) {
+          const el = loop.target.startsWith('amb')
+            ? stage?.querySelector(`[data-ambient="${loop.target}"]`)
+            : stage?.querySelector(`[data-intro="${loop.target}"]`);
+          expect(el, `spooky=${spooky} target=${loop.target}`).not.toBeNull();
+        }
+
+        const ambientEls = container.querySelectorAll('[data-ambient]');
+        expect(ambientEls.length).toBeGreaterThan(0);
+        for (const el of ambientEls) {
+          expect(el.hasAttribute('data-intro')).toBe(false);
+        }
+      } finally {
+        act(() => root.unmount());
+        container.remove();
+        _resetSpookySettingForTesting();
+      }
+    }
+  });
+});
