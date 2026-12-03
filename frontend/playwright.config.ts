@@ -25,7 +25,7 @@ export default defineConfig({
       origins: [
         {
           origin: 'http://localhost:4173',
-          localStorage: [{ name: 'gt_intro_seen', value: 'true' }],
+          localStorage: [{ name: 'gt_intro_autoplay', value: 'off' }],
         },
       ],
     },

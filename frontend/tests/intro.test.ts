@@ -825,4 +825,59 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
       container.remove();
     }
   });
+
+  it('Start plays intro on first tap of launch, then calls onBegin directly on a second Start render', async () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const rig = makeFakeDrivers(true);
+    const onBegin = vi.fn();
+    const onIntroDone = vi.fn();
+    let root1: Root | null = createRoot(container);
+    let root2: Root | null = null;
+
+    try {
+      await act(async () => {
+        root1?.render(createElement(Start, { drivers: rig.drivers, onBegin, onIntroDone }));
+      });
+      const firstStartBtn = container.querySelector<HTMLButtonElement>('.gt-start-surface');
+      expect(firstStartBtn).not.toBeNull();
+
+      await act(async () => {
+        firstStartBtn?.click();
+      });
+      const skipBtn = container.querySelector<HTMLButtonElement>('[data-testid="wake-intro-skip"]');
+      expect(skipBtn).not.toBeNull();
+      expect(onBegin).not.toHaveBeenCalled();
+
+      await act(async () => {
+        skipBtn?.click();
+      });
+      expect(onIntroDone).toHaveBeenCalledTimes(1);
+
+      act(() => {
+        root1?.unmount();
+        root1 = null;
+      });
+
+      root2 = createRoot(container);
+      await act(async () => {
+        root2?.render(createElement(Start, { drivers: rig.drivers, onBegin, onIntroDone }));
+      });
+      const secondStartBtn = container.querySelector<HTMLButtonElement>('.gt-start-surface');
+      expect(secondStartBtn).not.toBeNull();
+
+      await act(async () => {
+        secondStartBtn?.click();
+      });
+      expect(onBegin).toHaveBeenCalledTimes(1);
+      expect(onIntroDone).toHaveBeenCalledTimes(1);
+      expect(container.querySelector('[data-testid="wake-intro"]')).toBeNull();
+    } finally {
+      act(() => {
+        root1?.unmount();
+        root2?.unmount();
+      });
+      container.remove();
+    }
+  });
 });

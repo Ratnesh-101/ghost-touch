@@ -5164,3 +5164,8 @@ Format for each entry:
 **Exception to the ownership rule:** edited `core/presets.ts`, a comment in `core/heartbeat.ts`, and two of Kiro's property tests. `.kiro/specs/` still says off by default.
 **Open:** the owner also reports late or "centre" speech on the bar chart. Not reproduced in emulation; not changed.
 **Verified (emulation only):** `tsc` clean; vitest 277 files, 3575 passed, 1 todo; Playwright 270 passed, 2 skipped. Backend untouched and not run on this machine (no Python 3.11).
+
+## 2026-12-03: Intro on every app launch (T101)
+**Tools:** an Opus agent planned, Antigravity (agy) built, Claude Code reviewed. Not Kiro's work.
+**Changed:** the wake intro now plays on the first Start tap of every app launch, not only on the first visit. It cannot play before a tap: Android Chrome blocks speech and vibration until then. Brief: `docs/briefs/T101-intro-every-launch.md`.
+**Verified (emulation only):** see the commit; not tried on a phone or with TalkBack.
