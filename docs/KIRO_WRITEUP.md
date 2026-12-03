@@ -2,9 +2,20 @@
 
 This is an honest account of Kiro's part in Ghost Touch. The longer earlier draft is kept as an appendix: `docs/kiro-evidence/KIRO_WRITEUP_LONG.md`.
 
-**The unusual story:** Kiro wrote the specification, every module in `frontend/src/core` and every property test; other agents may not edit those files (`AGENTS.md` rule 1). Kiro did not build most of the screens. Kiro was the *specifier and judge* of other agents. It wrote the requirements, design properties and test-first oracles; faster builders (Antigravity, "agy", supervised by Claude Code) had to turn those tests green.
+## The strongest example: a property found a real data-loss bug (P83)
 
-On 2026-11-17 (at main b1210a4): frontend tests 2,700 passed (plus 1 expected fail and 1 todo) in 213 files; backend tests 908 passed; Playwright 22 passed; requirements 36; properties numbered to P136 (P109 to P113 specified, not yet tested); tasks 66; commits 898, of which 88 carry the kiro: prefix. Two known gaps are pinned in the suite as an expected failure and a todo. P109 to P113 are specified and not yet tested (task 56).
+An audit said a failed save could lose a saved diagram "because the delete succeeds, then the put fails". Kiro could not reproduce that. Spec first: Requirement 22.14 and property P83 (task 40, commit `d6cd264`). P83 runs 300 save sequences against the real memory store plus a fallback store, with one injected failure at any call. It found a different, real loss. Counterexample: cap 2, stored d0 to d3, update d0, the third call fails; `put d0` ok, `delete d1` ok, `delete d2` fails, the rollback removes only the new entry, and d1 is gone while the save reports failure. Kiro fixed `MemoryDiagramStore.putWithEviction` (commit `4362bb1`). Two P83 cases stayed red until an Antigravity lane fixed the multi-victim rollback in `flow/saved.ts` (commit `f4b6fbe`). Agents may not edit Kiro's property tests (`AGENTS.md` rule 1), so the fix had to meet the property; the property could not be weakened to fit the fix. Evidence: `docs/BUILD_LOG.md` 2026-11-10 and 2026-11-11, `frontend/tests/saved.writeOrder.prop.test.ts`.
+
+Second example, spec first but not caught by a property: the canvas that grew on a Galaxy S24+ (Requirement 25, P86). The owner's phone video found it. Kiro wrote the requirement and properties before the fix, and P86 now guards it (section 1B).
+
+## Who built what, plainly
+- **Kiro:** the spec (56 requirements, properties to P208, tasks to 97), steering, 6 of the 9 hooks (`regenerate-scene-types`, `review-builder-handoff`, `run-tests-on-core-save`, `prop-tests-on-save`, `review-on-stop`, `verify-tests-on-save`; Antigravity wrote 3: `css-guard-on-save`, `a11y-on-save`, `pre-commit-build-log`), most of `frontend/src/core` and most property tests, plus some fixes and wiring (P83, the canvas, Ghost Host). 134 of 1,100 commits carry the `kiro:` prefix. Its credits ran out on 2026-11-02; it returned on 7 Nov for the spec-driven rebuild.
+- **Antigravity:** most screens, the browser drivers, the Lab redesign, the backend vision pipeline, Raw Mode and Ask, the saved-diagram core (P14/P15) and Spec Ghost.
+- **Claude Code:** briefs, reviews, verification and some direct fixes. It also wrote backend properties P40-P42 and P45-P46 and Requirement 57 (a brief, not in `.kiro/`).
+
+**The unusual story:** Kiro wrote the specification and most modules in `frontend/src/core` and most property tests (exceptions are listed in the table below and in "Late changes"); other agents may not edit Kiro's files without the owner's say-so (`AGENTS.md` rule 1). Kiro did not build most of the screens. Kiro was the *specifier and judge* of other agents. It wrote the requirements, design properties and test-first oracles; faster builders (Antigravity, "agy", supervised by Claude Code) had to turn those tests green.
+
+On 2026-12-03 (at main e4244e6): frontend tests 3,602 passed (plus 1 todo) in 281 files; backend tests 931 passed; Playwright 270 passed, 2 skipped; requirements 56; properties numbered to P208; tasks numbered to 97; commits 1,100, of which 134 carry the kiro: prefix. Older figures further down are dated snapshots.
 
 | Area | Kiro | Antigravity (agy) | Claude Code |
 |---|---|---|---|
@@ -12,7 +23,7 @@ On 2026-11-17 (at main b1210a4): frontend tests 2,700 passed (plus 1 expected fa
 | Pure core | haptic engine, geometry, hit test, pitch, validator, Ghostwriter and delete edits | saved-diagram core and tests (P14/P15), Teacher Correct, Spec Ghost module (P47-P50) | backend properties P40-P42, P45-P46 |
 | App and backend | round-2 backend fixes, Explore canvas fix | Lab redesign, screens, drivers, vision providers, Raw Mode, Ask, Ghostwriter UI | supervision, gating, reviews |
 
-Basis: `docs/BUILD_LOG.md` (each entry names its tool), `docs/reviews/`, `git log`. Git authorship does not separate the tools: of 898 commits (2026-11-17), 88 carry the `kiro:` prefix. The Lab redesign, most screens and the backend vision pipeline were **not** built by Kiro; BUILD_LOG says agents took over when Kiro's credits ran out (2026-11-04).
+Basis: `docs/BUILD_LOG.md` (each entry names its tool), `docs/reviews/`, `git log`. Git authorship does not separate the tools: of 1,100 commits (2026-12-03), 134 carry the `kiro:` prefix. The Lab redesign, most screens and the backend vision pipeline were **not** built by Kiro; BUILD_LOG says agents took over when Kiro's credits ran out (2026-11-02, BUILD_LOG).
 
 ## 1. Vibe coding
 
@@ -22,14 +33,14 @@ The best bug stories started as loose reports and became a requirement and a pro
 
 **A. A failed save could lose an older saved diagram (P83).** Requirement 22.14, task 40.2, commit `4362bb1`, `frontend/tests/saved.writeOrder.prop.test.ts` (300 runs). An audit claimed "the delete succeeds, then the put fails". Kiro could not reproduce that: both paths put before they delete. The property, with one injected failure at any call, found a different real loss. BUILD_LOG counterexample: cap 2, store `d0`-`d3`, update `d0`, third call fails; `put d0` ok, `delete d1` ok, `delete d2` fails, rollback removes only the new entry, and `d1` is gone while the save reports failure. Kiro fixed `MemoryDiagramStore.putWithEviction` (delete the victim first, never evict the entry being saved). The multi-victim fallback in `flow/saved.ts` went to an agy lane; two P83 tests stayed red until it merged.
 
-**B. The canvas that grew on a Galaxy S24+ (Requirement 25).** The owner filmed the installed app: after the first double-tap-and-hold the canvas grew for about 7 s and pushed Ask, Correct and Back off screen. Spec first: Requirement 25, P86 (canvas size derived from the container is stable under any interaction sequence, 300 runs), P87 (layout rules declared in both stylesheets), task 42. Commits `3fd52b5` (code and tests) and `85012be` (BUILD_LOG). Root cause was found by reading the code, not reproducing it: the canvas bitmap fed back into layout (the canvas was measured and observed itself, and the bitmap reset on every pointer down), and the status lines had only `min-height` (`docs/kiro-evidence/canvas-resize-bug.md`). P86 was mutation-checked: a deliberately wrong comparison failed 2 of 5 tests.
+**B. The canvas that grew on a Galaxy S24+ (Requirement 25).** The bug was found by the owner's phone video, not by a property; P86 was written first, as the spec for the fix, and now guards against a regression. The owner filmed the installed app: after the first double-tap-and-hold the canvas grew for about 7 s and pushed Ask, Correct and Back off screen. Spec first: Requirement 25, P86 (canvas size derived from the container is stable under any interaction sequence, 300 runs), P87 (layout rules declared in both stylesheets), task 42. Commits `3fd52b5` (code and tests) and `85012be` (BUILD_LOG). Root cause was found by reading the code, not reproducing it: the canvas bitmap fed back into layout (the canvas was measured and observed itself, and the bitmap reset on every pointer down), and the status lines had only `min-height` (`docs/kiro-evidence/canvas-resize-bug.md`). P86 was mutation-checked: a deliberately wrong comparison failed 2 of 5 tests.
 What the tests show: jsdom does no layout, so unit tests model the rule, not the browser. An agy lane added a Playwright test (`frontend/e2e/explore.canvas-stable.spec.ts`, S24 and S24+ emulation); 10 tests passed in a Claude Code run on 2026-11-11. Plainly: it separated the pre-fix build from the post-fix build only in the viewport-resize scenario. The plain hold-and-drag tests pass on both builds, because desktop Chromium did not reproduce the growth. The owner confirmed on the phone that it is fixed. [OWNER: attach the video or a note to `docs/kiro-evidence/`; the repo does not record it.]
 
 **C. Four defects in Kiro's own draft (P14, P15).** Kiro specified P14/P15 and drafted the saved-diagram core before credits ran out. Antigravity finished it, and its tests found four defects (BUILD_LOG 2026-11-04; `docs/reviews/agy-savedcore.md`): `applyAdd` evicted an entry when merely updating an existing id at the cap; `deserialise` rejected JSON strings; `IDBDiagramStore` leaked its database connection on transaction errors; a `NaN` `createdAt` was accepted. Those tests are agy's, not Kiro's.
 
 ## 2. Specs
 
-Counted in `.kiro/specs/ghost-touch/` today: 36 numbered requirements (EARS acceptance criteria), properties numbered to P136 in `design.md` (P109 to P113 specified, not yet tested; task 56), and 66 numbered tasks. Several parent tasks stay open on purpose (deploy, phone tests, submission) because they need the owner or a device.
+Counted in `.kiro/specs/ghost-touch/` on 2026-11-17: 36 numbered requirements (EARS acceptance criteria), properties to P136, and 66 numbered tasks. On 2026-12-03: 56 requirements, properties to P208, tasks to 97. Several parent tasks stay open on purpose (deploy, phone tests, submission) because they need the owner or a device.
 
 Later requirements (19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36) say they were written before the code. Requirement 18 (Spec Ghost) says in its first lines that it was written *after* the code.
 
@@ -46,7 +57,7 @@ Later requirements (19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 
 - **Task 65:** Mount the real `Explore` with fake drivers and prove each guard
 - **Task 66:** Restore Requirement 25 in Explore and settle the actions-layout threshold
 
-Weak point: the P1 "flake" was a bug in the test generator, not the product (`docs/kiro-evidence/pbt-p1-flake.md`), so it is not the lead. Tests: 2,700 frontend passed (plus 1 expected fail and 1 todo) in 213 files, 908 backend.
+Weak point: the P1 "flake" was a bug in the test generator, not the product (`docs/kiro-evidence/pbt-p1-flake.md`), so it is not the lead. Tests (2026-11-17 snapshot): 2,700 frontend passed in 213 files, 908 backend; current figures are at the top.
 
 **Tasks 79 to 81 (2026-11-18 to 2026-11-20).** Spec first in each case; the screen code is not Kiro's.
 
@@ -132,3 +143,4 @@ Full trace with file paths: `docs/kiro-evidence/t92-spec-first.md`.
 - **Corner heartbeat on by default:** the owner's decision. This is an exception to the rule that other agents do not edit Kiro's core files or property tests: Claude Code changed the default in `core/presets.ts` (and a comment in `core/heartbeat.ts`) and updated the expected values in `tests/presets.prop.test.ts` and `tests/storage.settings.prop.test.ts`, plus three other test files. One property was reworded: flipping a single setting may now land on another preset instead of "custom".
 - **Spec not updated:** `.kiro/specs/` still says the heartbeat is off by default (Requirements 34 and 44).
 
+- **Judge-round changes (2026-12-03):** planned by Opus agents, built by Antigravity. A decorative frame now sits behind the Explore screen and a different earcon plays when a diagram opens with spooky on. Both depart from Kiro's spec (Requirement 56.2, no spooky layer on Explore, and 56.8, no new or changed sound), which was not updated; this was the owner's decision.

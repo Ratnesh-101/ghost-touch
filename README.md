@@ -125,11 +125,11 @@ ghost-touch/
 
 ## Built with Kiro, Antigravity and Claude Code
 
-Ghost Touch was built collaboratively using three agent tools. Git log history shows 1,021 commits (of which 126 carry the kiro: prefix) authored under the repository owner's identity, so commit authorship does not reflect individual tool contributions. See [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md), [docs/kiro-evidence/round2.md](docs/kiro-evidence/round2.md), and [docs/BUILD_LOG.md](docs/BUILD_LOG.md) for complete verifiable evidence.
+Ghost Touch was built collaboratively using three agent tools. Git log history shows 1,100 commits (of which 134 carry the kiro: prefix) authored under the repository owner's identity, so commit authorship does not reflect individual tool contributions. See [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md), [docs/kiro-evidence/round2.md](docs/kiro-evidence/round2.md), and [docs/BUILD_LOG.md](docs/BUILD_LOG.md) for complete verifiable evidence.
 
 | Tool | Role & Contributions | Evidence / Key Files |
 |---|---|---|
-| **Kiro** (IDE & CLI) | Authored the specification, steering rules, pure core mathematics, and property test suites that governed other agents; see [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `.kiro/specs/`<br>`.kiro/steering/`<br>`.kiro/hooks/`<br>`frontend/src/core/`<br>`docs/kiro-evidence/` |
+| **Kiro** (IDE & CLI) | Wrote the spec (requirements, design properties, tasks), steering, 6 of the 9 hooks (`regenerate-scene-types`, `review-builder-handoff`, `run-tests-on-core-save`, `prop-tests-on-save`, `review-on-stop`, `verify-tests-on-save`; Antigravity wrote `css-guard-on-save`, `a11y-on-save`, `pre-commit-build-log`), most of the pure core and most property tests, and a few fixes (saved-diagram write order P83, Explore canvas size Requirement 25, Ghost Host). It did not build most screens or the backend; its credits ran out on 2026-11-02 and it returned on 2026-11-07 for the spec-driven rebuild. See [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `.kiro/specs/`<br>`.kiro/steering/`<br>`.kiro/hooks/`<br>`frontend/src/core/`<br>`docs/kiro-evidence/` |
 | **Antigravity** (agy) | Built the Frankenstein Laboratory redesign, screens, browser drivers, and backend vision pipeline; see [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `docs/BUILD_LOG.md`<br>`frontend/src/`<br>`backend/app/`<br>`docs/reports/` |
 | **Claude Code** (Anthropic) | Supervised development lanes, authored briefs, reviewed diffs, and gated integration; ran a four-agent feature tournament with Opus-model agents (their pitches, rebuttals and verdicts are in `docs/reports/idea-tournament/`; they are model agents, not users), and a Playwright review of its own tests; see [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `docs/briefs/`<br>`docs/reviews/`<br>`scripts/agy-run.sh` |
 
@@ -169,7 +169,7 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 
 ## Tests
 
-Current test suite status: On 2026-11-25 (at main d95f05c): frontend tests 3,318 passed (plus 1 todo) in 261 files; backend tests 931 passed; the Playwright suite passes in CI across two Galaxy phone viewports and includes emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 52; properties numbered to P186; tasks 89; commits 1041, of which 129 carry the kiro: prefix.
+Current test suite status: On 2026-12-03 (at main e4244e6): frontend tests 3,602 passed (plus 1 todo) in 281 files; backend tests 931 passed; Playwright 270 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,100, of which 134 carry the kiro: prefix.
 
 ```bash
 # Frontend: Vitest and fast-check property tests
