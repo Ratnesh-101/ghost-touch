@@ -326,4 +326,54 @@ describe('Requirement 49: "Show me" highlight (Lane hi3)', () => {
       expect(calls.length).toBe(0);
     });
   });
+
+  it('draws vertex A label at the same (x, y) in base pass and highlight pass', async () => {
+    const fillTextPositions: Array<{ text: string; x: number; y: number }> = [];
+    const mockCtx = {
+      clearRect: vi.fn(),
+      drawImage: vi.fn(),
+      fillRect: vi.fn(),
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      stroke: vi.fn(),
+      arc: vi.fn(),
+      fill: vi.fn(),
+      strokeRect: vi.fn(),
+      setLineDash: vi.fn(),
+      setTransform: vi.fn(),
+      save: vi.fn(),
+      restore: vi.fn(),
+      fillText: vi.fn((text: string, x: number, y: number) => {
+        fillTextPositions.push({ text, x, y });
+      }),
+      strokeStyle: '#000000',
+      fillStyle: '#000000',
+      lineWidth: 1,
+      shadowColor: '#000000',
+      shadowBlur: 0,
+      font: '10px sans-serif',
+    } as unknown as CanvasRenderingContext2D;
+
+    HTMLCanvasElement.prototype.getContext = (() =>
+      mockCtx) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) =>
+      setTimeout(() => cb(performance.now()), 0),
+    );
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id));
+
+    await withExplore({ scene: triangle }, (rig) => {
+      rig.down(100, 100);
+      expect(highlightAttr(rig)).toBe('vertex:A');
+      rig.advance(20);
+    });
+
+    const aLabels = fillTextPositions.filter((c) => c.text === 'A');
+    expect(aLabels.length).toBeGreaterThanOrEqual(2);
+    const first = aLabels[0]!;
+    for (const call of aLabels) {
+      expect(call.x).toBe(first.x);
+      expect(call.y).toBe(first.y);
+    }
+  });
 });

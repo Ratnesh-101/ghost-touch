@@ -32,10 +32,15 @@
   font-family: var(--gt-font-sans);
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: none;
   box-sizing: border-box;
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.gt-intro::-webkit-scrollbar {
+  display: none;
 }
 
 .gt-intro__header {
@@ -553,4 +558,21 @@ html.gt-spooky .gt-intro .gt-spooky-scene__fog-front {
 html.gt-spooky .gt-intro [data-intro="eyeA"],
 html.gt-spooky .gt-intro [data-intro="eyeB"] {
   filter: drop-shadow(0 0 12px var(--gt-green-glow-strong));
+}
+
+@media (max-height: 700px) {
+  html.gt-spooky .gt-intro .gt-spooky-scene__silhouette {
+    display: none;
+  }
+
+  html.gt-spooky .gt-intro .gt-spooky-scene__bat--2,
+  html.gt-spooky .gt-intro .gt-spooky-scene__bat--3 {
+    display: none;
+  }
+
+  .gt-intro__caption {
+    background: rgba(5, 8, 7, 0.72);
+    border-radius: 12px;
+    padding: 8px 12px;
+  }
 }

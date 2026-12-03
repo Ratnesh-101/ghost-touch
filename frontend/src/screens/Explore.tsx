@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { AccessibleButton } from '../components/AccessibleButton';
 import { Spark } from '../components/lab/Spark';
 import { SettingsLauncher } from '../components/SettingsLauncher';
+import { SpookyExploreFrame } from '../components/SpookyExploreFrame';
 import { StatusText } from '../components/StatusText';
 import { VerifiedBanner } from '../components/VerifiedBanner';
 import {
@@ -392,7 +393,7 @@ export function renderHighlightElement(
       ctx.shadowColor = '#000000';
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 16px system-ui, sans-serif';
-      ctx.fillText(p.label, sp.x + 14, sp.y - 12);
+      ctx.fillText(p.label, sp.x + 10, sp.y - 10);
     }
 
     ctx.shadowBlur = 0;
@@ -545,6 +546,7 @@ export function Explore({
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const textInputRef = useRef<HTMLInputElement>(null);
   const focusInputAfterAskRef = useRef(false);
+  const [isListening, setIsListening] = useState(false);
 
   const engineState = useRef<EngineState>(initialState());
   const heartbeatState = useRef<HeartbeatState>(initialHeartbeatState());
@@ -1243,6 +1245,7 @@ export function Explore({
         // audio cues are best-effort
       }
       setStatusMessage(t('ask.listening'));
+      setIsListening(true);
 
       askManager.current.setActiveSpeech(drivers.speech);
 
@@ -1269,6 +1272,7 @@ export function Explore({
         openTextFallback();
         return;
       } finally {
+        setIsListening(false);
         askActive.current = false;
         askManager.current.setActiveSpeech(null);
       }
@@ -2931,6 +2935,7 @@ export function Explore({
 
   return (
     <main className={`gt-explore gt-lab-explore${isGuiding ? ' gt-explore--guiding' : ''}`}>
+      <SpookyExploreFrame />
       <header className="gt-explore__header gt-lab-header">
         <div className="gt-toolbar">
           <SettingsLauncher
@@ -2992,6 +2997,20 @@ export function Explore({
           <span className="gt-lab-rivet gt-lab-rivet--bl" aria-hidden="true" />
           <span className="gt-lab-rivet gt-lab-rivet--br" aria-hidden="true" />
           <span className="gt-lab-suture-border" aria-hidden="true" />
+          <svg
+            className="gt-lab-stitches"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M 2 6 L 5 3 M 4 8 L 7 5 M 6 10 L 9 7" stroke="var(--gt-copper)" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d="M 98 6 L 95 3 M 96 8 L 93 5 M 94 10 L 91 7" stroke="var(--gt-copper)" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d="M 2 94 L 5 97 M 4 92 L 7 95 M 6 90 L 9 93" stroke="var(--gt-copper)" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d="M 98 94 L 95 97 M 96 92 L 93 95 M 94 90 L 91 93" stroke="var(--gt-copper)" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
           {isAlive && (
             <div className="gt-explore__spark-wrapper" aria-hidden="true">
               <Spark
@@ -3135,7 +3154,8 @@ export function Explore({
           </AccessibleButton>
           <AccessibleButton
             ref={askButtonRef}
-            className="gt-control gt-explore__ask"
+            className={`gt-control gt-explore__ask${isListening ? ' gt-explore__ask--listening' : ''}`}
+            aria-pressed={isListening}
             onClick={() => void handleVoiceAsk()}
             disabled={isBusy}
           >

@@ -231,4 +231,33 @@ describe('a11y contrast (Requirement 12.2)', () => {
       expect(ratio).toBeGreaterThanOrEqual(7.0);
     });
   });
+
+  describe('disabled control contrast (Requirement 10.1 / 12.2, T106 bug 5)', () => {
+    const globalPath = new URL('../src/styles/global.css', import.meta.url);
+    const globalCss = fs.readFileSync(globalPath, 'utf-8') as string;
+    const strippedGlobal = globalCss.replace(/\/\*[\s\S]*?\*\//g, '');
+    const disabledMatch = strippedGlobal.match(/\.gt-control:disabled\s*\{([^}]*)\}/);
+
+    it('.gt-control:disabled has no opacity below 1 and meets >= 7:1 contrast against --gt-surface', () => {
+      expect(disabledMatch).not.toBeNull();
+      const body = disabledMatch?.[1] ?? '';
+
+      const opacityMatch = body.match(/opacity\s*:\s*([0-9.]+)/);
+      if (opacityMatch?.[1]) {
+        expect(Number(opacityMatch[1])).toBeGreaterThanOrEqual(1);
+      }
+
+      const colorMatch = body.match(/color\s*:\s*var\(\s*(--[a-zA-Z0-9-]+)\s*\)/);
+      expect(colorMatch).not.toBeNull();
+      const colorToken = colorMatch?.[1] ?? '';
+      const textHex = tokens[colorToken];
+      const surfaceHex = tokens['--gt-surface'];
+      expect(textHex, `Token ${colorToken} exists`).toBeDefined();
+      expect(surfaceHex, 'Token --gt-surface exists').toBeDefined();
+
+      if (textHex && surfaceHex) {
+        expect(contrastRatio(textHex, surfaceHex)).toBeGreaterThanOrEqual(7.0);
+      }
+    });
+  });
 });

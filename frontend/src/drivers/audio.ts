@@ -9,7 +9,7 @@
  * that never overlap the theremin tone unexpectedly.
  */
 
-export type EarconKind = 'start' | 'success' | 'error' | 'listening' | 'back';
+export type EarconKind = 'start' | 'success' | 'awaken' | 'error' | 'listening' | 'back';
 
 export interface EarconToneStep {
   readonly hz: number;
@@ -33,6 +33,13 @@ export function getEarconSteps(kind: EarconKind): readonly EarconToneStep[] {
         { hz: 523, durationMs: 80, delayMs: 0, gain: 0.07 },
         { hz: 659, durationMs: 80, delayMs: 90, gain: 0.07 },
         { hz: 784, durationMs: 140, delayMs: 180, gain: 0.08 },
+      ];
+    case 'awaken':
+      // Eerie descending augmented triad: G4 -> Eb4 -> B3 (same timing as success)
+      return [
+        { hz: 392, durationMs: 80, delayMs: 0, gain: 0.07 },
+        { hz: 311, durationMs: 80, delayMs: 90, gain: 0.07 },
+        { hz: 247, durationMs: 140, delayMs: 180, gain: 0.08 },
       ];
     case 'error':
       // Descending low alert: 320 Hz -> 220 Hz
@@ -69,6 +76,8 @@ export interface AudioDriver {
   buzz?(durationMs: number): void;
   /** Short (<= 30 ms) near-line click cue blip. Optional method. Never disturbs theremin or guide tone. */
   playClick?(hz: number, pan?: number, gain?: number): void;
+  /** Decorative one-shot (creak, swell). Never plays while a tone or earcon is active. */
+  playSting?(kind: 'creak' | 'swell'): void;
   /** 'unavailable' (no Web Audio), 'locked' (not unlocked yet), or the context state. */
   readonly state: string;
 }
@@ -144,6 +153,10 @@ const BUZZ_HZ = 90;
 const BUZZ_GAIN = 0.12;
 const BUZZ_FADE_TIME_CONSTANT = 0.008;
 const BUZZ_STOP_PADDING_S = 0.05;
+/** Decorative spooky sting constants (T105). */
+export const STING_CREAK_MS = 650;
+export const STING_SWELL_MS = 3200;
+export const STING_MAX_GAIN = 0.05;
 
 function defaultFactory(): AudioContextLike | undefined {
   if (typeof window === 'undefined') return undefined;
@@ -165,6 +178,7 @@ export class WebAudioDriver implements AudioDriver {
   private activeGuideHz: number | null = null;
   private activeGuidePan = 0;
   private earconRestoreAt: number | null = null;
+  private earconEndAt: number | null = null;
   private listenersAttached = false;
 
   constructor(
@@ -508,6 +522,10 @@ export class WebAudioDriver implements AudioDriver {
       osc.stop(endAt + BEEP_STOP_PADDING_S);
     }
 
+    if (maxEnd > now) {
+      this.earconEndAt = Math.max(this.earconEndAt ?? 0, maxEnd + 0.05);
+    }
+
     // Restore theremin tone after earcon completes if tone is still active
     const hasTheremin = this.activeToneHz !== null && this.gain !== undefined && this.osc !== undefined;
     const hasGuide = this.activeGuideHz !== null && this.guideGain !== undefined && this.guideOsc !== undefined;
@@ -529,6 +547,101 @@ export class WebAudioDriver implements AudioDriver {
     } else {
       this.earconRestoreAt = null;
     }
+  }
+
+  playSting(kind: 'creak' | 'swell'): void {
+    const ctx = this.ctx;
+    if (ctx === undefined) return;
+    const now = ctx.currentTime;
+    if (this.activeToneHz !== null || this.activeGuideHz !== null) return;
+    if (this.earconRestoreAt !== null && now < this.earconRestoreAt) return;
+    if (this.earconEndAt !== null && now < this.earconEndAt) return;
+    if (ctx.state === 'suspended') {
+      this.resumeIfSuspended(ctx);
+    }
+
+    if (kind === 'creak') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.value = 110;
+      gain.gain.value = 0;
+      gain.gain.setTargetAtTime(STING_MAX_GAIN, now, 0.01);
+      gain.gain.setTargetAtTime(0, now + 0.6, 0.03);
+
+      const schedule: ReadonlyArray<readonly [number, number]> = [
+        [0, 110],
+        [0.06, 150],
+        [0.11, 95],
+        [0.17, 160],
+        [0.24, 90],
+        [0.31, 140],
+        [0.38, 80],
+        [0.46, 120],
+        [0.54, 70],
+      ];
+      for (const [dt, freq] of schedule) {
+        osc.frequency.setTargetAtTime(freq, now + dt, 0.015);
+      }
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.onended = () => {
+        try {
+          osc.disconnect?.();
+        } catch {
+          // Ignore
+        }
+        try {
+          gain.disconnect?.();
+        } catch {
+          // Ignore
+        }
+      };
+      osc.start(now);
+      osc.stop(now + STING_CREAK_MS / 1000);
+      return;
+    }
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+    osc1.frequency.value = 55;
+    osc2.frequency.value = 58.3;
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(STING_MAX_GAIN, now, 0.6);
+    gain.gain.setTargetAtTime(0, now + 2.4, 0.4);
+
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(ctx.destination);
+
+    let remaining = 2;
+    const onOscEnded = (osc: OscillatorLike) => {
+      try {
+        osc.disconnect?.();
+      } catch {
+        // Ignore
+      }
+      remaining -= 1;
+      if (remaining <= 0) {
+        try {
+          gain.disconnect?.();
+        } catch {
+          // Ignore
+        }
+      }
+    };
+    osc1.onended = () => onOscEnded(osc1);
+    osc2.onended = () => onOscEnded(osc2);
+
+    const stopAt = now + STING_SWELL_MS / 1000;
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(stopAt);
+    osc2.stop(stopAt);
   }
 
   private resumeIfSuspended(ctx: AudioContextLike): void {

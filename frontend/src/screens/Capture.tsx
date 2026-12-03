@@ -30,6 +30,7 @@ declare module 'react' {
 }
 import { loadSample, type SampleId, type SceneMode } from '../api/scene';
 import { warmBackend, warmBackendOncePerSession } from '../api/health';
+import { isSpookyActive } from '../config/features';
 import { hostFlows } from '../flow/host';
 import { AccessibleButton } from '../components/AccessibleButton';
 import { LabLoading } from '../components/loading/LabLoading';
@@ -220,7 +221,7 @@ export function Capture({
     busyRef.current = false;
     setBusy(false);
     if (outcome.kind === 'scene') {
-      drivers.audio.playEarcon?.('success');
+      drivers.audio.playEarcon?.(isSpookyActive() ? 'awaken' : 'success');
       const blobForPhoto = downscaledBlob ?? file;
       let photoUrl: string | undefined;
       try {
@@ -262,7 +263,7 @@ export function Capture({
     let scene: DiagramScene;
     try {
       scene = await loadSample(id);
-      drivers.audio.playEarcon?.('success');
+      drivers.audio.playEarcon?.(isSpookyActive() ? 'awaken' : 'success');
     } catch {
       busyRef.current = false;
       setBusy(false);

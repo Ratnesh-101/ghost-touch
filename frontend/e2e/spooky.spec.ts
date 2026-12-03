@@ -19,7 +19,7 @@ import {
  * - No animation/transition changes luminance faster than 3 per second (minimum 334 ms duration; looping >= 2000 ms).
  * - All controls are at least 48 px and unobstructed by decorative elements.
  * - ariaSnapshot of Start and Capture is identical with spooky on and off.
- * - Explore screen has no fog or spooky decorative element (Spark stays the only effect there).
+ * - Explore screen has only the decorative SpookyExploreFrame behind the canvas (aria-hidden, pointer-events: none, z-index: -1), leaving the canvas and controls unchanged.
  * - No AudioContext is created before the first click.
  * - When VITE_FEATURE_SPOOKY is "0", asserts gt-spooky is absent and no spooky elements exist, skipping effect tests.
  */
@@ -374,7 +374,7 @@ test.describe('Spooky lab effects (Requirement 56, Lane S4 e2e)', () => {
     expect(captureAriaOn).toBe(captureAriaOff);
   });
 
-  test('the Explore screen has no fog or spooky decorative element', async ({
+  test('the Explore frame is decorative, behind the canvas and leaves Explore styles unchanged', async ({
     page,
   }) => {
     test.skip(isSpookyDisabledByEnv, 'VITE_FEATURE_SPOOKY is "0"');
@@ -387,11 +387,16 @@ test.describe('Spooky lab effects (Requirement 56, Lane S4 e2e)', () => {
     await page.getByRole('button', { name: /triangle/i }).first().click();
     await expect(page.locator('canvas.gt-explore__canvas')).toBeVisible();
 
-    // 1. No spooky, fog, web, lamp, or arc elements inside Explore
-    const spookyElementsInExplore = page.locator(
-      '.gt-explore [class*="spooky"], .gt-explore [class*="fog"], .gt-explore [data-spooky], .gt-explore .gt-spooky-fog, .gt-explore .gt-spooky-web, .gt-explore .gt-spooky-lamp, .gt-explore .gt-spooky-arc'
-    );
-    await expect(spookyElementsInExplore).toHaveCount(0);
+    // 1. Frame exists, is aria-hidden, pointer-events: none, z-index: -1
+    const frame = page.locator('[data-testid="spooky-explore-frame"]');
+    await expect(frame).toHaveCount(1);
+    await expect(frame).toHaveAttribute('aria-hidden', 'true');
+    const frameStyles = await frame.evaluate((el) => {
+      const s = window.getComputedStyle(el);
+      return { pointerEvents: s.pointerEvents, zIndex: s.zIndex };
+    });
+    expect(frameStyles.pointerEvents).toBe('none');
+    expect(frameStyles.zIndex).toBe('-1');
 
     // 2. Canvas pseudo-elements have no decorative content
     const canvasPseudo = await page.evaluate(() => {
@@ -406,6 +411,41 @@ test.describe('Spooky lab effects (Requirement 56, Lane S4 e2e)', () => {
     // 3. HUD and status card inside Explore have no spooky elements
     const hudSpooky = page.locator('.gt-hud [class*="spooky"], .gt-explore__status-card [class*="spooky"]');
     await expect(hudSpooky).toHaveCount(0);
+
+    // 4. Tapping canvas centre still hits the canvas
+    const canvasBoxOn = await page.locator('canvas.gt-explore__canvas').boundingBox();
+    expect(canvasBoxOn).not.toBeNull();
+    const cx = canvasBoxOn!.x + canvasBoxOn!.width / 2;
+    const cy = canvasBoxOn!.y + canvasBoxOn!.height / 2;
+    const hitIsCanvas = await page.evaluate(
+      ({ x, y }) => document.elementFromPoint(x, y)?.classList.contains('gt-explore__canvas') ?? false,
+      { x: cx, y: cy },
+    );
+    expect(hitIsCanvas).toBe(true);
+
+    const canvasStylesOn = await page.locator('canvas.gt-explore__canvas').evaluate((el) => {
+      const s = window.getComputedStyle(el);
+      return { width: s.width, height: s.height, filter: s.filter, opacity: s.opacity };
+    });
+
+    // 5. Toggle spooky off and compare canvas bounding box & computed styles
+    await page.addInitScript(() => {
+      window.localStorage.setItem('gt_spooky_enabled', 'false');
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveClass(/(^|\s)gt-spooky(\s|$)/);
+    await page.locator('.gt-start-surface').click();
+    await page.getByRole('button', { name: /triangle/i }).first().click();
+    await expect(page.locator('canvas.gt-explore__canvas')).toBeVisible();
+    await expect(page.locator('[data-testid="spooky-explore-frame"]')).toHaveCount(0);
+
+    const canvasBoxOff = await page.locator('canvas.gt-explore__canvas').boundingBox();
+    const canvasStylesOff = await page.locator('canvas.gt-explore__canvas').evaluate((el) => {
+      const s = window.getComputedStyle(el);
+      return { width: s.width, height: s.height, filter: s.filter, opacity: s.opacity };
+    });
+    expect(canvasBoxOn).toEqual(canvasBoxOff);
+    expect(canvasStylesOn).toEqual(canvasStylesOff);
   });
 
   test('no AudioContext is created before the first click', async ({

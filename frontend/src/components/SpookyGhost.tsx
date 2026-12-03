@@ -1,10 +1,10 @@
 /**
- * SpookyGhost — small decorative inline SVG ghost for Halloween layer (Requirement 56).
+ * SpookyGhost — decorative Frankenstein creature head for Halloween layer (Requirement 56, T105).
  *
  * Decorative only:
  *  - aria-hidden="true", focusable="false"
  *  - No text tags, no title, no desc, no focusable elements
- *  - Stroke and fill via currentColor only (zero hex or rgb colour literals)
+ *  - Stroke and fill via currentColor and CSS tokens only (zero hex or rgb colour literals)
  *  - Rendered with data-testid="spooky-ghost" and className="gt-spooky-ghost"
  *  - Hidden by default via inline style display: none, overridden by html.gt-spooky rule
  */
@@ -31,48 +31,82 @@ export function SpookyGhost({ className = '' }: SpookyGhostProps): JSX.Element |
     >
       <svg
         className="gt-spooky-ghost__svg"
-        viewBox="0 0 100 120"
+        viewBox="0 0 240 200"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         focusable="false"
       >
-        {/* Soft moon halo behind the ghost sheet */}
-        <circle
-          className="gt-spooky-ghost__moon"
-          cx="50"
-          cy="52"
-          r="44"
-          fill="currentColor"
-          fillOpacity="0.14"
+        {/* Neck bolts */}
+        <rect
+          x="64"
+          y="70"
+          width="12"
+          height="10"
+          fill="var(--gt-spooky-bolt)"
+          className="gt-spooky-ghost__bolt"
+        />
+        <rect
+          x="164"
+          y="68"
+          width="12"
+          height="10"
+          fill="var(--gt-spooky-bolt)"
+          className="gt-spooky-ghost__bolt"
         />
 
-        {/* Ghost sheet shape: billowing arms and ragged tattered hem */}
+        {/* Crooked flat-topped head */}
         <path
-          className="gt-spooky-ghost__sheet"
-          d="M 50 18 C 34 18 25 32 24 52 C 20 55 15 61 16 67 C 17 71 22 69 25 66 L 24 94 L 33 85 L 41 96 L 50 86 L 59 96 L 67 85 L 76 94 L 75 66 C 78 69 83 71 84 67 C 85 61 80 55 76 52 C 75 32 66 18 50 18 Z"
-          fill="currentColor"
-          fillOpacity="0.38"
+          className="gt-spooky-ghost__head"
+          d="M78 22 L162 14 L166 74 Q164 96 144 100 L98 100 Q78 96 76 76 Z"
+          fill="var(--gt-spooky-silhouette)"
           stroke="currentColor"
-          strokeWidth="2.8"
+          strokeWidth="2.5"
           strokeLinejoin="round"
+        />
+
+        {/* Jagged hair fringe */}
+        <path
+          d="M78 22 L90 34 L98 20 L110 32 L120 16 L132 30 L142 15 L152 28 L162 14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+
+        {/* Forehead scar with 5 perpendicular cross stitches */}
+        <path
+          className="gt-spooky-ghost__scar"
+          d="M96 40 L148 34 M104 35 L105 43 M114 34 L115 42 M124 33 L125 41 M134 32 L135 40 M142 31 L143 39"
+          stroke="var(--gt-spooky-stitch)"
+          strokeWidth="1.8"
           strokeLinecap="round"
         />
 
-        {/* Characterful face: slanted brows/eyes, spooky mouth, tiny forehead stitch */}
-        <ellipse cx="42" cy="44" rx="4.2" ry="5.5" fill="currentColor" fillOpacity="0.95" />
-        <ellipse cx="58" cy="44" rx="4.2" ry="5.5" fill="currentColor" fillOpacity="0.95" />
+        {/* Eye sockets */}
         <path
-          d="M 43 58 Q 50 66 57 58 Q 50 61 43 58 Z"
-          fill="currentColor"
-          fillOpacity="0.88"
+          d="M86 68 Q100 58 114 68 Q100 77 86 68 Z"
+          fill="var(--gt-spooky-socket)"
         />
         <path
-          d="M 56 28 L 64 33 M 58 32 L 62 29"
+          d="M131 66 Q141 60 151 66 Q141 71 131 66 Z"
+          fill="var(--gt-spooky-socket)"
+        />
+
+        {/* Mismatched slit eyes */}
+        <g className="gt-spooky-ghost__eyes">
+          <circle cx="100" cy="68" r="6.2" fill="var(--gt-spooky-eyes)" />
+          <ellipse cx="100" cy="68" rx="1.5" ry="5.4" fill="var(--gt-spooky-silhouette)" />
+          <circle cx="141" cy="66" r="4.2" fill="var(--gt-spooky-eyes)" />
+          <ellipse cx="141" cy="66" rx="1.1" ry="3.7" fill="var(--gt-spooky-silhouette)" />
+        </g>
+
+        {/* Stitched grimace mouth */}
+        <path
+          d="M104 86 Q120 82 138 87 M110 81 L110 89 M117 80 L117 88 M125 81 L125 89 M132 82 L132 90"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinecap="round"
-          strokeOpacity="0.85"
         />
       </svg>
     </span>
