@@ -112,43 +112,78 @@
   transform-origin: center;
 }
 
-.gt-intro__chassis {
-  fill: var(--gt-surface-card);
+.gt-intro__head {
+  fill: url(#gt-intro-face-grad);
   stroke: var(--gt-green-dim);
   stroke-width: 2;
+  stroke-linejoin: round;
 }
 
-.gt-intro__screen-bezel {
-  fill: var(--gt-bg);
-  stroke: var(--gt-border);
+.gt-intro__fringe {
+  fill: var(--gt-lab-charcoal);
+  stroke: var(--gt-green-dim);
+  stroke-width: 1.25;
+  stroke-linejoin: miter;
+}
+
+.gt-intro__brow {
+  fill: var(--gt-lab-charcoal);
+  stroke: var(--gt-green-dim);
+  stroke-width: 1;
+}
+
+.gt-intro__scar {
+  fill: none;
+  stroke: var(--gt-copper-dim);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gt-intro__crease {
+  fill: none;
+  stroke: var(--gt-lab-charcoal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.gt-intro__mouth {
+  stroke: var(--gt-lab-charcoal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.gt-intro__mouth-stitch {
+  stroke: var(--gt-stitch-dim);
   stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.gt-intro__eye-socket {
+  fill: var(--gt-lab-charcoal);
+  stroke: var(--gt-green-dim);
+  stroke-width: 1;
+}
+
+.gt-intro__eye-iris {
+  fill: var(--gt-green);
+}
+
+.gt-intro__eye-slit {
+  fill: var(--gt-lab-charcoal);
+}
+
+/* Eyes glow softly even with spooky off; the spooky rule below makes them stronger */
+.gt-intro__svg [data-intro="eyeA"],
+.gt-intro__svg [data-intro="eyeB"] {
+  filter: drop-shadow(0 0 6px var(--gt-green-glow-strong));
 }
 
 .gt-intro__bolt {
   fill: var(--gt-copper);
   stroke: var(--gt-copper-dim);
   stroke-width: 1.25;
-}
-
-.gt-intro__eye-ring {
-  fill: var(--gt-green-subtle);
-  stroke: var(--gt-green);
-  stroke-width: 1.5;
-}
-
-.gt-intro__eye-pupil {
-  fill: var(--gt-green);
-}
-
-.gt-intro__eye-glint {
-  fill: var(--gt-text-white);
-}
-
-.gt-intro__eye-brow {
-  stroke: var(--gt-green);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  fill: none;
 }
 
 .gt-intro__stitch {
@@ -214,7 +249,8 @@
 }
 
 /* Initial hidden states for normal motion (revealed and held by Web Animations fill: 'forwards') */
-.gt-intro[data-reduced="false"] [data-intro="eye"],
+.gt-intro[data-reduced="false"] [data-intro="eyeA"],
+.gt-intro[data-reduced="false"] [data-intro="eyeB"],
 .gt-intro[data-reduced="false"] [data-intro="stitch1"],
 .gt-intro[data-reduced="false"] [data-intro="stitch2"],
 .gt-intro[data-reduced="false"] [data-intro="stitch3"],
@@ -508,6 +544,7 @@ html.gt-spooky .gt-intro .gt-spooky-scene__fog-front {
   );
 }
 
-html.gt-spooky .gt-intro [data-intro="eye"] {
+html.gt-spooky .gt-intro [data-intro="eyeA"],
+html.gt-spooky .gt-intro [data-intro="eyeB"] {
   filter: drop-shadow(0 0 12px var(--gt-green-glow-strong));
 }

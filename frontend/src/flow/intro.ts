@@ -45,7 +45,7 @@ const BEAT_SPECS: readonly BeatSpec[] = [
     captionTitleKey: null,
     captionLineKey: null,
     speakKey: 'host.intro.greeting',
-    elements: ['eye', 'stitch1', 'stitch2', 'stitch3', 'fog', 'ghost'],
+    elements: ['eyeA', 'eyeB', 'stitch1', 'stitch2', 'stitch3', 'fog', 'ghost'],
   },
   {
     id: 'nerves',
@@ -55,7 +55,8 @@ const BEAT_SPECS: readonly BeatSpec[] = [
     captionLineKey: 'lab.organ.nerves.line',
     speakKey: null,
     elements: [
-      'eye',
+      'eyeA',
+      'eyeB',
       'stitch1',
       'stitch2',
       'stitch3',
@@ -75,7 +76,8 @@ const BEAT_SPECS: readonly BeatSpec[] = [
     captionLineKey: 'lab.organ.eyes.line',
     speakKey: null,
     elements: [
-      'eye',
+      'eyeA',
+      'eyeB',
       'stitch1',
       'stitch2',
       'stitch3',
@@ -98,7 +100,8 @@ const BEAT_SPECS: readonly BeatSpec[] = [
     captionLineKey: 'lab.organ.voice.line',
     speakKey: null,
     elements: [
-      'eye',
+      'eyeA',
+      'eyeB',
       'stitch1',
       'stitch2',
       'stitch3',

@@ -11,6 +11,7 @@
  *    fade-out then fade-in on the same element.
  *  - Glow starts are spaced >= 350 ms apart (>= 340 ms) with at most 3 rises
  *    in any 1000 ms window (WCAG 2.3.1).
+ *  - Wake eyes: A opens, A shuts to a slit (opacity held at 1), B opens, A reopens. All wake starts sit on a 340 ms step (0, 340, 680, ...) and end by 3200.
  */
 import type { IntroMotionTable } from './introTypes';
 
@@ -20,49 +21,14 @@ const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
 export const INTRO_MOTION: IntroMotionTable = {
   wake: [
     {
-      target: 'eye',
+      // Eye A wakes first, slowly, from a slit
+      target: 'eyeA',
       keyframes: [
-        { opacity: 0, transform: 'scale(0.96) translateY(6px)' },
-        { opacity: 1, transform: 'scale(1) translateY(0px)' },
+        { opacity: 0, transform: 'scaleY(0.08)' },
+        { opacity: 1, transform: 'scaleY(1)' },
       ],
-      durationMs: 500,
+      durationMs: 900,
       delayMs: 0,
-      iterations: 1,
-      easing: EASE_OUT,
-      luminance: 'rise',
-    },
-    {
-      target: 'stitch1',
-      keyframes: [
-        { opacity: 0, transform: 'scale(0.96)' },
-        { opacity: 1, transform: 'scale(1)' },
-      ],
-      durationMs: 400,
-      delayMs: 400,
-      iterations: 1,
-      easing: EASE_OUT,
-      luminance: 'rise',
-    },
-    {
-      target: 'stitch2',
-      keyframes: [
-        { opacity: 0, transform: 'scale(0.96)' },
-        { opacity: 1, transform: 'scale(1)' },
-      ],
-      durationMs: 400,
-      delayMs: 800,
-      iterations: 1,
-      easing: EASE_OUT,
-      luminance: 'rise',
-    },
-    {
-      target: 'stitch3',
-      keyframes: [
-        { opacity: 0, transform: 'scale(0.96)' },
-        { opacity: 1, transform: 'scale(1)' },
-      ],
-      durationMs: 400,
-      delayMs: 1200,
       iterations: 1,
       easing: EASE_OUT,
       luminance: 'rise',
@@ -70,8 +36,71 @@ export const INTRO_MOTION: IntroMotionTable = {
     {
       target: 'fog',
       keyframes: [{ opacity: 0 }, { opacity: 1 }],
-      durationMs: 700,
-      delayMs: 1600,
+      durationMs: 1000,
+      delayMs: 340,
+      iterations: 1,
+      easing: EASE_OUT,
+      luminance: 'rise',
+    },
+    {
+      target: 'stitch1',
+      keyframes: [
+        { opacity: 0, transform: 'scaleY(1.6)' },
+        { opacity: 1, transform: 'scaleY(1)' },
+      ],
+      durationMs: 400,
+      delayMs: 680,
+      iterations: 1,
+      easing: EASE_OUT,
+      luminance: 'rise',
+    },
+    {
+      // Eye A shuts to a slit. Opacity stays 1 (never fades). Tagged 'rise' on
+      // purpose so the P18 counter (I3) counts it as a luminance change.
+      target: 'eyeA',
+      keyframes: [
+        { opacity: 1, transform: 'scaleY(1)' },
+        { opacity: 1, transform: 'scaleY(0.08)' },
+      ],
+      durationMs: 500,
+      delayMs: 1020,
+      iterations: 1,
+      easing: EASE_IN_OUT,
+      luminance: 'rise',
+    },
+    {
+      target: 'stitch2',
+      keyframes: [
+        { opacity: 0, transform: 'scaleY(1.6)' },
+        { opacity: 1, transform: 'scaleY(1)' },
+      ],
+      durationMs: 400,
+      delayMs: 1360,
+      iterations: 1,
+      easing: EASE_OUT,
+      luminance: 'rise',
+    },
+    {
+      // Then the other eye opens
+      target: 'eyeB',
+      keyframes: [
+        { opacity: 0, transform: 'scaleY(0.08)' },
+        { opacity: 1, transform: 'scaleY(1)' },
+      ],
+      durationMs: 800,
+      delayMs: 1700,
+      iterations: 1,
+      easing: EASE_OUT,
+      luminance: 'rise',
+    },
+    {
+      target: 'stitch3',
+      keyframes: [
+        { opacity: 0, transform: 'scaleY(1.6)' },
+        { opacity: 1, transform: 'scaleY(1)' },
+      ],
+      durationMs: 400,
+      delayMs: 2040,
       iterations: 1,
       easing: EASE_OUT,
       luminance: 'rise',
@@ -82,8 +111,21 @@ export const INTRO_MOTION: IntroMotionTable = {
         { opacity: 0, transform: 'translateY(8px) scale(0.96)' },
         { opacity: 0.48, transform: 'translateY(0px) scale(1)' },
       ],
-      durationMs: 700,
-      delayMs: 2000,
+      durationMs: 820,
+      delayMs: 2380,
+      iterations: 1,
+      easing: EASE_OUT,
+      luminance: 'rise',
+    },
+    {
+      // Eye A creeps back open, so the creature ends with both eyes on you
+      target: 'eyeA',
+      keyframes: [
+        { opacity: 1, transform: 'scaleY(0.08)' },
+        { opacity: 1, transform: 'scaleY(1)' },
+      ],
+      durationMs: 480,
+      delayMs: 2720,
       iterations: 1,
       easing: EASE_OUT,
       luminance: 'rise',
