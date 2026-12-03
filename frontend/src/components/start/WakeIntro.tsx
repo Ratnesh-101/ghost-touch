@@ -174,53 +174,68 @@ export function WakeIntro({ drivers, greetingHeard, onDone }: WakeIntroProps): J
               <stop offset="50%" stopColor="var(--gt-cyan)" stopOpacity="0.28" />
               <stop offset="100%" stopColor="var(--gt-cyan)" stopOpacity="0" />
             </linearGradient>
-            <radialGradient id="gt-intro-hero-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--gt-green-glow)" stopOpacity="0.85" />
-              <stop offset="55%" stopColor="var(--gt-green-subtle)" stopOpacity="0.45" />
+            <linearGradient id="gt-intro-face-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--gt-lab-charcoal)" />
+              <stop offset="62%" stopColor="var(--gt-surface-raised)" />
+              <stop offset="100%" stopColor="var(--gt-green-dim)" />
+            </linearGradient>
+            <radialGradient id="gt-intro-chin-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="var(--gt-green-glow-strong)" />
               <stop offset="100%" stopColor="var(--gt-green)" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Soft static halo behind the creature */}
-          <circle
-            cx="120"
-            cy="49"
-            r="54"
-            fill="url(#gt-intro-hero-halo)"
-            className="gt-intro__hero-halo"
-          />
+          {/* Glow from below the chin (lights the face from underneath) */}
+          <ellipse cx="121" cy="104" rx="52" ry="14" fill="url(#gt-intro-chin-glow)" className="gt-intro__chin-glow" />
 
-          {/* Creature chassis (top of stage) */}
-          <rect x="74" y="42" width="7" height="14" rx="2" className="gt-intro__bolt" />
-          <rect x="159" y="42" width="7" height="14" rx="2" className="gt-intro__bolt" />
-          <rect x="82" y="12" width="76" height="74" rx="16" className="gt-intro__chassis" />
-          <rect x="90" y="20" width="60" height="58" rx="10" className="gt-intro__screen-bezel" />
+          {/* Long copper neck bolts */}
+          <rect x="58" y="76" width="22" height="9" rx="1.5" className="gt-intro__bolt" />
+          <rect x="54" y="74" width="6" height="13" rx="1" className="gt-intro__bolt" />
+          <rect x="162" y="73" width="22" height="9" rx="1.5" className="gt-intro__bolt" />
+          <rect x="182" y="71" width="6" height="13" rx="1" className="gt-intro__bolt" />
 
-          {/* Beat 1: Creature eye opening */}
-          <g data-intro="eye" data-visible={isVisible('eye')}>
-            <circle cx="120" cy="48" r="17" className="gt-intro__eye-ring" />
-            <path d="M 107 37 Q 120 31 133 37" className="gt-intro__eye-brow" />
-            <circle cx="120" cy="49" r="7.5" className="gt-intro__eye-pupil" />
-            <circle cx="117.5" cy="46.5" r="2.2" className="gt-intro__eye-glint" />
+          {/* Crooked flat-topped head */}
+          <path d="M78 22 L162 14 L166 74 Q164 96 144 100 L98 100 Q78 96 76 76 Z" className="gt-intro__head" />
+          {/* Jagged fringe */}
+          <path d="M76 34 L78 18 L163 10 L168 30 L160 36 L153 27 L146 38 L137 28 L129 39 L120 29 L111 40 L102 30 L94 39 L86 29 Z" className="gt-intro__fringe" />
+          {/* Forehead scar (stitches below are separate data-intro groups) */}
+          <path d="M118 45 L130 42 L142 46 L156 42" className="gt-intro__scar" />
+          {/* Heavy sloped brow, angled down toward the nose */}
+          <path d="M80 48 L117 57 L116 62 L80 54 Z" className="gt-intro__brow" />
+          <path d="M125 57 L164 46 L164 52 L126 62 Z" className="gt-intro__brow" />
+          {/* Hollow cheeks */}
+          <path d="M86 78 Q92 88 90 94" className="gt-intro__crease" />
+          <path d="M156 76 Q150 86 152 93" className="gt-intro__crease" />
+          {/* Stitched flat mouth */}
+          <path d="M100 89 L143 87" className="gt-intro__mouth" />
+          <path d="M106 85 L106 93 M114 85 L114 92 M122 84 L122 92 M130 84 L130 91 M138 83 L138 91" className="gt-intro__mouth-stitch" />
+
+          {/* Beat 1: eyes wake one at a time (A, then B), both open at the end */}
+          <g data-intro="eyeA" data-visible={isVisible('eyeA')}>
+            <path d="M86 68 Q100 58 114 68 Q100 77 86 68 Z" className="gt-intro__eye-socket" />
+            <circle cx="100" cy="68" r="6.2" className="gt-intro__eye-iris" />
+            <ellipse cx="100" cy="68" rx="1.5" ry="5.4" className="gt-intro__eye-slit" />
+          </g>
+          <g data-intro="eyeB" data-visible={isVisible('eyeB')}>
+            <path d="M131 66 Q141 60 151 66 Q141 71 131 66 Z" className="gt-intro__eye-socket" />
+            <circle cx="141" cy="66" r="4.2" className="gt-intro__eye-iris" />
+            <ellipse cx="141" cy="66" rx="1.1" ry="3.7" className="gt-intro__eye-slit" />
           </g>
 
-          {/* Beat 1: Three stitches glowing in sequence */}
+          {/* Beat 1: three scar stitches pull in */}
           <g data-intro="stitch1" data-visible={isVisible('stitch1')}>
-            <line x1="84" y1="24" x2="94" y2="14" className="gt-intro__stitch" />
-            <line x1="85" y1="15" x2="93" y2="23" className="gt-intro__stitch" />
+            <line x1="126" y1="38" x2="128" y2="48" className="gt-intro__stitch" />
           </g>
           <g data-intro="stitch2" data-visible={isVisible('stitch2')}>
-            <line x1="146" y1="14" x2="156" y2="24" className="gt-intro__stitch" />
-            <line x1="147" y1="23" x2="155" y2="15" className="gt-intro__stitch" />
+            <line x1="137" y1="39" x2="137" y2="50" className="gt-intro__stitch" />
           </g>
           <g data-intro="stitch3" data-visible={isVisible('stitch3')}>
-            <line x1="146" y1="84" x2="156" y2="74" className="gt-intro__stitch" />
-            <line x1="147" y1="75" x2="155" y2="83" className="gt-intro__stitch" />
+            <line x1="149" y1="38" x2="147" y2="49" className="gt-intro__stitch" />
           </g>
 
           {/* Beats 2-4: Triangle diagram stage + tether from creature to corner B */}
           <g data-intro="triangle" data-visible={isVisible('triangle')}>
-            <path d="M 120 86 C 120 102, 124 106, 124 122" className="gt-intro__tether" />
+            <path d="M 121 100 C 121 108, 124 112, 124 122" className="gt-intro__tether" />
             <polygon points="64,212 124,122 176,212" className="gt-intro__triangle-shape" />
           </g>
 

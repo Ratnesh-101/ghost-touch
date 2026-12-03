@@ -434,7 +434,7 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
     // Beats 2-4 preserve creature eye & stitches and include caption (fix round r3)
     for (const beat of plan.beats.slice(1)) {
       expect(beat.elements).toEqual(
-        expect.arrayContaining(['eye', 'stitch1', 'stitch2', 'stitch3', 'caption']),
+        expect.arrayContaining(['eyeA', 'eyeB', 'stitch1', 'stitch2', 'stitch3', 'caption']),
       );
       const captionAnim = beat.animations.find((a) => a.target === 'caption');
       expect(captionAnim).toBeDefined();
@@ -591,7 +591,7 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
     }
 
     const anim: IntroAnim = {
-      target: 'eye',
+      target: 'eyeA',
       keyframes: [{ opacity: 0 }, { opacity: 1 }],
       durationMs: 500,
       delayMs: 100,
@@ -878,6 +878,74 @@ describe('Wake intro plan, controller, drivers, and wiring (Requirement 57)', ()
         root2?.unmount();
       });
       container.remove();
+    }
+  });
+
+  it('T103 wake eyes: one at a time, both open at the end', () => {
+    for (const spooky of [true, false]) {
+      const plan = introPlan({ spooky, reducedMotion: false, lang: 'en' });
+      const wake = plan.beats[0];
+      expect(wake?.id).toBe('wake');
+      const anims = wake?.animations ?? [];
+
+      const eyeAAnims = anims.filter((a) => a.target === 'eyeA');
+      const eyeBAnims = anims.filter((a) => a.target === 'eyeB');
+      expect(eyeAAnims).toHaveLength(3);
+      expect(eyeBAnims).toHaveLength(1);
+
+      const [eyeAOpen, eyeAClose, eyeAReopen] = eyeAAnims;
+      const [eyeBOpen] = eyeBAnims;
+      expect(eyeAOpen).toBeDefined();
+      expect(eyeAClose).toBeDefined();
+      expect(eyeAReopen).toBeDefined();
+      expect(eyeBOpen).toBeDefined();
+
+      if (eyeAOpen && eyeAClose && eyeAReopen && eyeBOpen) {
+        expect(eyeAOpen.delayMs + eyeAOpen.durationMs).toBeLessThanOrEqual(eyeAClose.delayMs);
+        expect(eyeAClose.delayMs + eyeAClose.durationMs).toBeLessThanOrEqual(eyeBOpen.delayMs);
+        expect(eyeAReopen.delayMs).toBeGreaterThan(eyeBOpen.delayMs);
+
+        expect(eyeAOpen.keyframes[eyeAOpen.keyframes.length - 1]).toEqual({
+          opacity: 1,
+          transform: 'scaleY(1)',
+        });
+        expect(eyeAClose.keyframes[eyeAClose.keyframes.length - 1]).toEqual({
+          opacity: 1,
+          transform: 'scaleY(0.08)',
+        });
+        expect(eyeAReopen.keyframes[eyeAReopen.keyframes.length - 1]).toEqual({
+          opacity: 1,
+          transform: 'scaleY(1)',
+        });
+        expect(eyeBOpen.keyframes[eyeBOpen.keyframes.length - 1]).toEqual({
+          opacity: 1,
+          transform: 'scaleY(1)',
+        });
+
+        for (const kf of [...eyeAClose.keyframes, ...eyeAReopen.keyframes]) {
+          expect(kf.opacity).toBe(1);
+        }
+      }
+
+      for (const anim of anims) {
+        expect(anim.durationMs).toBeGreaterThanOrEqual(334);
+        expect(anim.delayMs + anim.durationMs).toBeLessThanOrEqual(3200);
+      }
+
+      const starts = anims.map((a) => a.delayMs).sort((a, b) => a - b);
+      for (let i = 1; i < starts.length; i += 1) {
+        expect((starts[i] ?? 0) - (starts[i - 1] ?? 0)).toBeGreaterThanOrEqual(340);
+      }
+      for (const t0 of starts) {
+        const inWindow = starts.filter((tMs) => tMs >= t0 && tMs < t0 + 1000);
+        expect(inWindow.length).toBeLessThanOrEqual(3);
+      }
+    }
+
+    const reducedPlan = introPlan({ spooky: true, reducedMotion: true, lang: 'en' });
+    for (const beat of reducedPlan.beats) {
+      expect(beat.elements).toContain('eyeA');
+      expect(beat.elements).toContain('eyeB');
     }
   });
 });

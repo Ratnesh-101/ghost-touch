@@ -5169,3 +5169,13 @@ Format for each entry:
 **Tools:** an Opus agent planned, Antigravity (agy) built, Claude Code reviewed. Not Kiro's work.
 **Changed:** the wake intro now plays on the first Start tap of every app launch, not only on the first visit. It cannot play before a tap: Android Chrome blocks speech and vibration until then. Brief: `docs/briefs/T101-intro-every-launch.md`.
 **Verified (emulation only):** see the commit; not tried on a phone or with TalkBack.
+
+## 2026-12-03: Scarier Ghost Host in the intro (T102)
+**Tools:** a panel of Opus agents (art, motion, accessibility) and an Opus lead designed; Antigravity built; Claude Code reviewed. Not Kiro's work.
+**Changed:** the creature in the wake intro is now a stitched Frankenstein head with slit-pupil eyes and chin lighting, with a slower eye-opening entrance. A sewn-shut eye was rejected: no eye or blindness horror in an app for blind students. No new sound or vibration. Brief: `docs/briefs/T102-scary-host.md`.
+**Verified (emulation only):** `tsc` clean; agy's run of the unit tests 277 files, 3576 passed, 1 todo; Playwright 270 passed, 2 skipped.
+
+## 2026-12-03: Eyes wake one at a time (T103)
+**Tools:** an Opus agent designed, Antigravity built, Claude Code reviewed. Not Kiro's work.
+**Changed:** in the wake beat the left eye opens and shuts, then the right eye opens, then the left creeps open again. agy moved the start times to an even 340 ms step because the brief's grid broke its own spacing rule. Brief: `docs/briefs/T103-one-eye-at-a-time.md`.
+**Verified (emulation only):** `tsc` clean; agy's run of the unit tests 277 files, 3577 passed, 1 todo; Playwright 270 passed, 2 skipped; eye states sampled in the browser in the intended order.

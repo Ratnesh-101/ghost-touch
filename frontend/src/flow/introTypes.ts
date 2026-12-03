@@ -9,7 +9,8 @@ export type IntroBeatId = 'wake' | 'nerves' | 'eyes' | 'voice';
 
 /** SVG / DOM parts the visuals lane renders with `data-intro="<id>"`. */
 export type IntroElementId =
-  | 'eye'
+  | 'eyeA'
+  | 'eyeB'
   | 'stitch1'
   | 'stitch2'
   | 'stitch3'
