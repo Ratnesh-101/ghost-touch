@@ -65,7 +65,9 @@ test.describe('Wake intro (Requirement 57)', () => {
     await expectIntroVibrations(page);
   });
 
-  test('reload after the intro does not replay on Start tap', async ({ page }) => {
+  test('reload after the intro replays on Start tap, and Skip lands on Capture with Capture line spoken once', async ({
+    page,
+  }) => {
     await installPhoneSpies(page);
     await gotoStart(page);
 
@@ -74,14 +76,10 @@ test.describe('Wake intro (Requirement 57)', () => {
     await expectLandedOnCapture(page, 2000);
 
     await page.reload();
-    const startButton = page.locator('.gt-start-surface');
-    await expect(startButton).toBeVisible();
-
-    await clearSpies(page);
-    await startButton.click();
+    await tapStartToBeginIntro(page);
+    await page.getByTestId(INTRO_TEST_IDS.skip).click();
 
     await expectLandedOnCapture(page, 2000);
-    await expect(page.getByTestId(INTRO_TEST_IDS.root)).toHaveCount(0);
     await expectCaptureSpokenOnce(page);
   });
 

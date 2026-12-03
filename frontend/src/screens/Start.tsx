@@ -22,7 +22,12 @@ import { OrganTiles, type OrganItem } from '../components/start/OrganTiles';
 import { WakeIntro } from '../components/start/WakeIntro';
 import { isIntroEnvOn } from '../config/features';
 import type { Drivers } from '../drivers';
-import { hasSeenIntro, markIntroSeen } from '../drivers/intro';
+import {
+  introPlayedThisLaunch,
+  isIntroAutoplayOff,
+  markIntroPlayedThisLaunch,
+  markIntroSeen,
+} from '../drivers/intro';
 import { handleStartTap, speakIntro, speakLangOffer } from '../flow/start';
 import { t } from '../i18n';
 
@@ -70,9 +75,10 @@ export function Start({
   const begin = (): void => {
     if (started.current) return;
     started.current = true;
-    if (isIntroEnvOn() && !hasSeenIntro()) {
+    if (isIntroEnvOn() && !introPlayedThisLaunch() && !isIntroAutoplayOff()) {
       handleStartTap(drivers, undefined, { speakNext: false });
       markIntroSeen();
+      markIntroPlayedThisLaunch();
       setPhase('intro');
     } else {
       handleStartTap(drivers);
