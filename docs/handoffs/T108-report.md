@@ -1,7 +1,7 @@
 # T108 Report: update three stale test expectations
 
 - **Date:** 2026-12-03
-- **HEAD SHA:** `3068537` (`git log --oneline -5`)
+- **HEAD SHA:** `5e6aa0f` (`git log --oneline -5`)
 - **Tool:** Antigravity (planned by Claude Code, T108)
 - **Brief:** `docs/briefs/T108-stale-assertions.md`
 
