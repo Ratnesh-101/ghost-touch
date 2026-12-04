@@ -490,6 +490,7 @@ const en: Record<string, string> = {
   'overview.geometry.sides_other': '{count} sides',
   'overview.geometry.summary': '{corners}, {sides}',
   'overview.geometry.cornerItem': '{label} {pos}',
+  'overview.geometry.lengths': 'Sides: {items}',
   'overview.function.curves_one': '{count} curve',
   'overview.function.curves_other': '{count} curves',
   'overview.axes.both': 'x-axis at {xPos}, y-axis at {yPos}',
@@ -555,6 +556,7 @@ const en: Record<string, string> = {
   'compass.xAxis': 'x-axis, left to right',
   'compass.yAxis': 'y-axis, top to bottom',
   'compass.side': 'Side {name}',
+  'compass.sideLength': '{side}, {length}',
 
   // Where am I (Lane A5)
   'explore.whereAmI': 'Where am I',
@@ -1179,6 +1181,7 @@ const hi: Record<string, string> = {
   'overview.geometry.sides_other': '{count} भुजाएं',
   'overview.geometry.summary': '{corners}, {sides}',
   'overview.geometry.cornerItem': '{label} {pos}',
+  'overview.geometry.lengths': 'भुजाएं: {items}',
   'overview.function.curves_one': '{count} वक्र',
   'overview.function.curves_other': '{count} वक्र',
   'overview.axes.both': 'x-अक्ष {xPos}, y-अक्ष {yPos}',
@@ -1244,6 +1247,7 @@ const hi: Record<string, string> = {
   'compass.xAxis': 'x-अक्ष, बाएँ से दाएँ',
   'compass.yAxis': 'y-अक्ष, ऊपर से नीचे',
   'compass.side': 'भुजा {name}',
+  'compass.sideLength': '{side}, {length}',
 
   // Where am I (Lane A5)
   'explore.whereAmI': 'कहाँ हूँ मैं',
@@ -1856,6 +1860,7 @@ const gu: Record<string, string> = {
   'overview.geometry.sides_other': '{count} બાજુઓ',
   'overview.geometry.summary': '{corners}, {sides}',
   'overview.geometry.cornerItem': '{label} {pos}',
+  'overview.geometry.lengths': 'બાજુઓ: {items}',
   'overview.function.curves_one': '{count} વક્ર',
   'overview.function.curves_other': '{count} વક્રો',
   'overview.axes.both': 'x-અક્ષ {xPos}, y-અક્ષ {yPos}',
@@ -1921,6 +1926,7 @@ const gu: Record<string, string> = {
   'compass.xAxis': 'x-અક્ષ, ડાબેથી જમણે',
   'compass.yAxis': 'y-અક્ષ, ઉપરથી નીચે',
   'compass.side': 'બાજુ {name}',
+  'compass.sideLength': '{side}, {length}',
 
   // Where am I (Lane A5)
   'explore.whereAmI': 'હું ક્યાં છું',

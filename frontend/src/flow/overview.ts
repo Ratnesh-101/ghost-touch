@@ -14,8 +14,9 @@
 
 import type { DiagramScene, Point } from '../core/scene';
 import { speakableName } from '../core/speakable';
+import { parseFacts } from '../core/verify';
 import { getCoarsePosition } from './commands';
-import { joinAnnouncements } from './explore';
+import { formatPrintedLength, joinAnnouncements } from './explore';
 import { localizedSceneKind } from './navigation';
 import { t, tf } from '../i18n';
 
@@ -74,6 +75,19 @@ function buildGeometryOverview(scene: DiagramScene, title: string): string {
   const parts = [title, summary];
   if (cornersList.length > 0) {
     parts.push(cornersList);
+  }
+  const parsedFacts = parseFacts(scene.facts, scene);
+  const lengthItems: string[] = [];
+  for (const seg of segments) {
+    if (lengthItems.length >= 6) break;
+    const len = formatPrintedLength(scene, seg, parsedFacts);
+    if (len === null) continue;
+    const segName = speakableName(seg.label ?? undefined, seg.id);
+    if (!segName) continue;
+    lengthItems.push(`${segName} ${len}`);
+  }
+  if (lengthItems.length > 0) {
+    parts.push(tf('overview.geometry.lengths', { items: lengthItems.join(', ') }));
   }
   return joinAnnouncements(parts);
 }

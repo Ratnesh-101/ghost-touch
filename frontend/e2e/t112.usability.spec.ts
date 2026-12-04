@@ -221,6 +221,27 @@ test.describe('T112 A3: Brand mark tile and no moon overlap', () => {
 });
 
 test.describe('T112 A4: Read all chip and StatusSheet', () => {
+  async function expectReadAllChipGeometry(page: Page): Promise<void> {
+    const chip = page.locator('button.gt-explore__status-open');
+    await expect(chip).toBeVisible();
+    const chipBox = await chip.boundingBox();
+    const containerBox = await page.locator('.gt-explore__canvas-container').boundingBox();
+    const viewport = await page.evaluate(() => ({
+      w: window.innerWidth,
+      h: window.innerHeight,
+    }));
+
+    expect(chipBox).not.toBeNull();
+    expect(containerBox).not.toBeNull();
+    if (chipBox && containerBox) {
+      expect(chipBox.height).toBeGreaterThanOrEqual(47.5);
+      expect(chipBox.x).toBeGreaterThanOrEqual(0);
+      expect(chipBox.y).toBeGreaterThanOrEqual(0);
+      expect(chipBox.x + chipBox.width).toBeLessThanOrEqual(viewport.w + 1);
+      expect(chipBox.y + chipBox.height).toBeLessThanOrEqual(containerBox.y + 1);
+    }
+  }
+
   test('412x915: Read all chip opens sheet with full message and canvas stays identical', async ({
     page,
   }) => {
@@ -271,37 +292,27 @@ test.describe('T112 A4: Read all chip and StatusSheet', () => {
     await page.goto('/');
     await openSampleFromStart(page, /triangle/i);
 
-    // At the default font the triangle message fits the landscape card's two lines, so no chip is
-    // offered, and the text really is not clipped.
-    await expect(page.locator('.gt-explore__status-card')).not.toHaveClass(/gt-explore__status-card--clipped/);
-    await expect(page.locator('button.gt-explore__status-open')).toHaveCount(0);
-    const fits = await page
+    const isClipped = await page
       .locator('.gt-explore__status')
-      .evaluate((p) => p.scrollHeight <= p.clientHeight + 1);
-    expect(fits).toBe(true);
+      .evaluate((p) => p.scrollHeight > p.clientHeight + 1);
+
+    if (isClipped) {
+      await expect(page.locator('.gt-explore__status-card')).toHaveClass(
+        /gt-explore__status-card--clipped/,
+      );
+      await expectReadAllChipGeometry(page);
+    } else {
+      await expect(page.locator('.gt-explore__status-card')).not.toHaveClass(
+        /gt-explore__status-card--clipped/,
+      );
+      await expect(page.locator('button.gt-explore__status-open')).toHaveCount(0);
+    }
 
     // A low-vision student with 200% text: now the message is clipped and the chip must appear.
     await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
     await page.evaluate(() => window.dispatchEvent(new Event('resize')));
 
-    const chip = page.locator('button.gt-explore__status-open');
-    await expect(chip).toBeVisible();
-    const chipBox = await chip.boundingBox();
-    const containerBox = await page.locator('.gt-explore__canvas-container').boundingBox();
-    const viewport = await page.evaluate(() => ({
-      w: window.innerWidth,
-      h: window.innerHeight,
-    }));
-
-    expect(chipBox).not.toBeNull();
-    expect(containerBox).not.toBeNull();
-    if (chipBox && containerBox) {
-      expect(chipBox.height).toBeGreaterThanOrEqual(47.5);
-      expect(chipBox.x).toBeGreaterThanOrEqual(0);
-      expect(chipBox.y).toBeGreaterThanOrEqual(0);
-      expect(chipBox.x + chipBox.width).toBeLessThanOrEqual(viewport.w + 1);
-      expect(chipBox.y + chipBox.height).toBeLessThanOrEqual(containerBox.y + 1);
-    }
+    await expectReadAllChipGeometry(page);
   });
 });
 

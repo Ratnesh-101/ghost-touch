@@ -169,13 +169,13 @@ describe('1. Line name pure function (acceptance on triangle.json & scenes)', ()
 
   it('formats segment names as "Side AB. Up-left to A, down-right to B."', () => {
     const nameAB = lineName(triangle, 'AB');
-    expect(nameAB).toBe('Side AB. Up-left to A, down-right to B.');
+    expect(nameAB).toBe('Side AB, 5 centimetres. Up-left to A, down-right to B.');
 
     const nameCA = lineName(triangle, 'CA');
-    expect(nameCA).toBe('Side CA. Down to C, up to A.');
+    expect(nameCA).toBe('Side CA, 4 centimetres. Down to C, up to A.');
 
     const nameBC = lineName(triangle, 'BC');
-    expect(nameBC).toBe('Side BC. Right to B, left to C.');
+    expect(nameBC).toBe('Side BC, 3 centimetres. Right to B, left to C.');
   });
 
   it('names coordinate axes cleanly', () => {
@@ -272,7 +272,7 @@ describe('2 & 6. i18n keys present and functional in en, hi, gu', () => {
       expect(compassA).toBe('नीचे-दाएँ B की ओर.');
 
       const lineAB = lineName(triangle, 'AB');
-      expect(lineAB).toBe('भुजा AB. ऊपर-बाएँ A की ओर, नीचे-दाएँ B की ओर.');
+      expect(lineAB).toBe('भुजा AB, 5 सेंटीमीटर. ऊपर-बाएँ A की ओर, नीचे-दाएँ B की ओर.');
 
       const xAxis = lineName(triangle, 'x-axis');
       expect(xAxis).toBe('x-अक्ष, बाएँ से दाएँ');
@@ -292,7 +292,7 @@ describe('2 & 6. i18n keys present and functional in en, hi, gu', () => {
       expect(compassA).toBe('નીચે-જમણે B તરફ.');
 
       const lineAB = lineName(triangle, 'AB');
-      expect(lineAB).toBe('બાજુ AB. ઉપર-ડાબે A તરફ, નીચે-જમણે B તરફ.');
+      expect(lineAB).toBe('બાજુ AB, 5 સેન્ટિમીટર. ઉપર-ડાબે A તરફ, નીચે-જમણે B તરફ.');
 
       const xAxis = lineName(triangle, 'x-axis');
       expect(xAxis).toBe('x-અક્ષ, ડાબેથી જમણે');

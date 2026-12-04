@@ -11,7 +11,9 @@
 import { hitTest, type Radii, type Target } from '../core/hitTest';
 import { followTarget, STICKY_HOLD_MS, STICKY_RADIUS_PX } from '../core/sticky';
 import { toNorm, type ScreenPoint, type Viewport } from '../core/geometry';
-import type { DiagramScene } from '../core/scene';
+import type { DiagramScene, Segment } from '../core/scene';
+import { printedSideLength } from '../core/walk';
+import { parseFacts, type ParsedFactsResult } from '../core/verify';
 import { curveYAtX } from '../core/curve';
 import { lineEnds, nearestElement, vertexExits, type Compass8, type NearestElement } from '../core/compass';
 import { speakableName } from '../core/speakable';
@@ -898,9 +900,20 @@ export function cornerCompass(
   return text;
 }
 
+export function formatPrintedLength(
+  scene: DiagramScene,
+  seg: Segment,
+  facts: ParsedFactsResult = parseFacts(scene.facts, scene),
+): string | null {
+  const len = printedSideLength(scene, seg, facts);
+  if (!len) return null;
+  const unit = len.unit.trim();
+  return unit !== '' ? `${len.value} ${t(`walk.unit.${unit}`)}` : String(len.value);
+}
+
 /**
  * Pure line name helper:
- * - Segment: e.g. "Side AB. Up-left to A, down-right to B."
+ * - Segment: e.g. "Side AB. Up-left to A, down-right to B." (plus printed length if a fact gives one).
  * - Axes: "x-axis, left to right" or "y-axis, top to bottom".
  * - Polylines and bar edges: their label only.
  * - All words through i18n keys in en, hi, gu.
@@ -931,7 +944,11 @@ export function lineName(scene: DiagramScene, lineId: string): string {
   const seg = scene.segments?.find((s) => s.id === lineId);
   if (seg) {
     const sideName = speakableName(seg.label ?? undefined, seg.id);
-    const sidePart = sideName !== null ? tf('compass.side', { name: sideName }) : t('line.unnamed');
+    const baseSidePart = sideName !== null ? tf('compass.side', { name: sideName }) : t('line.unnamed');
+    const lengthText = formatPrintedLength(scene, seg);
+    const sidePart = lengthText !== null
+      ? tf('compass.sideLength', { side: baseSidePart, length: lengthText })
+      : baseSidePart;
     const ends = lineEnds(scene, lineId);
     if (!ends) {
       return `${sidePart}.`;

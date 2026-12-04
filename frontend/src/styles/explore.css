@@ -1261,7 +1261,8 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
   .gt-explore .gt-explore__status-open {
     position: static;
     flex: 0 0 auto;
-    align-self: center;
+    /* The 48px chip is taller than the short landscape card: grow upwards, never over the drawing. */
+    align-self: flex-end;
   }
 }
 

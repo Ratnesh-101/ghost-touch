@@ -242,11 +242,11 @@ describe('Lane ux3: speakable names and scan tone', () => {
         rig.up(100, 340);
 
         expect(rig.spoken()).toEqual([
-          'Side CA. Down to C, up to A.',
+          'Side CA, 4 centimetres. Down to C, up to A.',
           'A. Down-right to B.',
-          'Side AB. Up-left to A, down-right to B.',
+          'Side AB, 5 centimetres. Up-left to A, down-right to B.',
           'B. Left to C.',
-          'Side BC. Right to B, left to C.',
+          'Side BC, 3 centimetres. Right to B, left to C.',
           'C. Up to A.',
         ]);
       });
