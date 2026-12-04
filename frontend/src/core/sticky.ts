@@ -23,10 +23,10 @@ import type { Radii, Target } from './hitTest';
 import type { DiagramScene } from './scene';
 
 /** Proposed: how long a line must have been the target before it can stick. */
-export const STICKY_HOLD_MS = 200;
+export const STICKY_HOLD_MS = 60;
 
 /** Proposed: how far from the held line (CSS px) the finger may drift and keep it. */
-export const STICKY_RADIUS_PX = 24;
+export const STICKY_RADIUS_PX = 32;
 
 type LineTarget = Extract<Target, { kind: 'line' }>;
 

@@ -167,10 +167,10 @@ describe('P114 - acquisition is unchanged (Requirement 33.1, 33.2, 33.7)', () =>
     );
   });
 
-  it('a held line with heldMs below 200, NaN or infinite gives exactly hitTest', () => {
+  it('a held line with heldMs below 60, NaN or infinite gives exactly hitTest', () => {
     const shortMs = fc.oneof(
       fc.double({ min: -1e6, max: STICKY_HOLD_MS - 1e-9, noNaN: true }),
-      fc.constantFrom(0, 199.999, NaN, Infinity, -Infinity),
+      fc.constantFrom(0, 59.999, NaN, Infinity, -Infinity),
     );
     fc.assert(
       fc.property(caseArb, shortMs, (c, heldMs) => {
@@ -425,13 +425,13 @@ describe('P117 - it sticks exactly out to the sticky radius (Requirement 33.3)',
     },
   ];
 
-  it('deterministic bands: each element kind sticks at 20 px and releases at 30 px', () => {
+  it('deterministic bands: each element kind sticks at 30 px and releases at 34 px', () => {
     for (const { scene, held } of isolated) {
       // On the line at (200, 200): hitTest reports the line, so followTarget returns it.
-      // 20 px off (and far from the bar top at y=40): hitTest none, within s=24 -> stuck.
-      // 30 px off: hitTest none, beyond s=24 -> released.
-      expect(checkCase(held, 500, scene, view, radii, s, { x: 200, y: 220 })).toBe('stuck');
-      expect(checkCase(held, 500, scene, view, radii, s, { x: 200, y: 230 })).toBe('released');
+      // 30 px off (and far from the bar top at y=40): hitTest none, within s=32 -> stuck.
+      // 34 px off: hitTest none, beyond s=32 -> released.
+      expect(checkCase(held, 500, scene, view, radii, s, { x: 200, y: 230 })).toBe('stuck');
+      expect(checkCase(held, 500, scene, view, radii, s, { x: 200, y: 234 })).toBe('released');
     }
   });
 
@@ -441,16 +441,16 @@ describe('P117 - it sticks exactly out to the sticky radius (Requirement 33.3)',
     let stuck = 0;
     let released = 0;
     for (const { kind, scene, held } of isolated) {
-      for (let off = 15; off <= 23; off++) {
+      for (let off = 15; off <= 31; off++) {
         if (checkCase(held, 500, scene, view, radii, s, { x: 200, y: 200 + off }) === 'stuck') stuck++;
       }
-      for (let off = 25; off <= 40; off++) {
+      for (let off = 33; off <= 40; off++) {
         if (checkCase(held, 500, scene, view, radii, s, { x: 200, y: 200 + off }) === 'released') released++;
       }
       perKind.add(kind);
     }
-    expect(stuck).toBe(9 * isolated.length);
-    expect(released).toBe(16 * isolated.length);
+    expect(stuck).toBe(17 * isolated.length);
+    expect(released).toBe(8 * isolated.length);
     expect([...perKind].sort()).toEqual(['axis', 'bar-edge', 'polyline', 'segment']);
   });
 
@@ -465,7 +465,7 @@ describe('P117 - it sticks exactly out to the sticky radius (Requirement 33.3)',
     );
   });
 
-  it('example: 22 px from a segment sticks, 26 px does not (sticky radius 24)', () => {
+  it('example: 30 px from a segment sticks, 34 px does not (sticky radius 32)', () => {
     const scene: DiagramScene = {
       version: 1,
       kind: 'geometry',
@@ -479,11 +479,11 @@ describe('P117 - it sticks exactly out to the sticky radius (Requirement 33.3)',
     };
     const view = makeViewport(400, 400);
     const held: Target = { kind: 'line', id: 'AB', elementKind: 'segment' };
-    expect(followTarget(held, 200, scene, { x: 200, y: 222 }, view, DEFAULT_RADII, 24)).toEqual(held);
-    expect(followTarget(held, 200, scene, { x: 200, y: 226 }, view, DEFAULT_RADII, 24)).toEqual({ kind: 'none' });
-    expect(followTarget(held, 199, scene, { x: 200, y: 222 }, view, DEFAULT_RADII, 24)).toEqual({ kind: 'none' });
-    // Acquisition still needs 14 px: with no held line, 22 px is nothing.
-    expect(followTarget({ kind: 'none' }, 9999, scene, { x: 200, y: 222 }, view, DEFAULT_RADII, 24)).toEqual({ kind: 'none' });
+    expect(followTarget(held, 60, scene, { x: 200, y: 230 }, view, DEFAULT_RADII, 32)).toEqual(held);
+    expect(followTarget(held, 60, scene, { x: 200, y: 234 }, view, DEFAULT_RADII, 32)).toEqual({ kind: 'none' });
+    expect(followTarget(held, 59, scene, { x: 200, y: 230 }, view, DEFAULT_RADII, 32)).toEqual({ kind: 'none' });
+    // Acquisition still needs 14 px: with no held line, 30 px is nothing.
+    expect(followTarget({ kind: 'none' }, 9999, scene, { x: 200, y: 230 }, view, DEFAULT_RADII, 32)).toEqual({ kind: 'none' });
   });
 });
 
