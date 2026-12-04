@@ -67,6 +67,7 @@ const en: Record<string, string> = {
   'ask.placeholder': 'Type a question about the diagram…',
   'ask.button': 'Ask',
   'ask.send': 'Send',
+  'ask.closeBox': 'Close box',
   'ask.listening': 'Listening...',
   'ask.thinking': 'Thinking...',
   'ask.busy': 'Still answering the last question. Please wait.',
@@ -74,12 +75,22 @@ const en: Record<string, string> = {
   'ask.errorNoSpeech': "I didn't hear anything. Try again, or type your question in the box below the diagram.",
   'ask.errorDenied': "I can't use the microphone. You can allow it in the browser's site settings, or type your question in the box below the diagram.",
   'ask.errorTimeout': 'That took too long. Try again, or type your question in the box below the diagram.',
+  'ask.errorTimeout.typed':
+    'That took too long. Your question is still in the box. Press Send to try again.',
   'ask.errorListenTimeout': "I didn't hear anything. Try again, or type your question in the box below the diagram.",
   'ask.errorBusy': 'Many students are asking at once. Wait a minute, then try again, or type your question in the box below the diagram.',
+  'ask.errorBusy.typed':
+    'Many students are asking at once. Wait a minute, then press Send again.',
   'ask.errorServer': 'The answer service had a problem. Try again later, or type your question in the box below the diagram.',
+  'ask.errorServer.typed':
+    'The answer service had a problem. Wait a little, then press Send again.',
   'ask.errorBadResponse': "I got an answer I couldn't read. Try asking again, or type your question in the box below the diagram.",
+  'ask.errorBadResponse.typed':
+    "I got an answer I couldn't read. Press Send to ask again.",
   'ask.errorOffline': "I can't reach the internet. Check your connection and try again. Samples still work.",
   'ask.errorServerUnreachable': "I couldn't reach the answer service. Try again in a few seconds, or type your question in the box below the diagram.",
+  'ask.errorServerUnreachable.typed':
+    "I couldn't reach the answer service. Wait a few seconds, then press Send again.",
   'ask.errorFailed': 'I missed that. Try again, or type your question in the box below the diagram.',
   'ask.errorUnsupported': "This browser can't listen for questions. Type your question in the box below the diagram, then press Send.",
   'ask.errorEmpty': 'The box is empty. Type a question in the box below the diagram, then press Send.',
@@ -120,6 +131,9 @@ const en: Record<string, string> = {
   'explore.gestureHintTalkBack':
     'Double-tap and hold, then drag to feel the diagram.',
   'explore.backHint': 'Swipe down with two fingers, or press Back, to leave.',
+  'explore.readAll': 'Read all',
+  'explore.readAllTitle': 'Full message',
+  'explore.readAllClose': 'Close',
   'explore.centre': 'Centre.',
   'a11y.tree': 'Diagram features',
   'a11y.corner': 'Corner {name}, {pos}, joined to {names}',
@@ -574,7 +588,8 @@ const en: Record<string, string> = {
 
   // Explore Help button (Requirement 50, Lane hi4)
   'explore.help': 'Help',
-  'help.touch': 'Drag one finger to feel the diagram.',
+  'help.touch':
+    'Drag one finger to feel the diagram. With TalkBack, double-tap and hold, then drag. A steady buzz is a line, two quick taps are a corner, and a higher tone means higher up.',
   'help.back': 'Swipe down with two fingers, or press Back, to leave.',
   'help.ask': 'Press and hold with two fingers, or use the Ask button, to ask a question.',
   'help.guide': 'Say take me to, then a corner name, or say find the peak, to be guided.',
@@ -678,7 +693,8 @@ const en: Record<string, string> = {
   'host.teach.next': 'Choose Add point or Add edge, or press Load to open a diagram.',
   'host.build.next': 'Choose x and y on the sliders, then press Pin.',
   'host.saved.next': 'Choose a saved diagram to open, or press Back to return.',
-  'host.saved.emptyNext': 'Press Back, then take a photo or try a sample. It is saved here.',
+  'host.saved.emptyNext':
+    'Press Back, then take a photo or choose an image. It is saved here. Samples are always on the first screen.',
   'host.settings.next': 'Choose your language and speech speed, or press Close when done.',
   'host.raw.next': 'Drag one finger to feel the rough outlines, or press Back to try another image.',
 
@@ -736,6 +752,7 @@ const hi: Record<string, string> = {
   'ask.placeholder': 'चित्र के बारे में प्रश्न पूछें…',
   'ask.button': 'पूछें',
   'ask.send': 'भेजें',
+  'ask.closeBox': 'बॉक्स बंद करें',
   'ask.listening': 'सुन रहा हूँ...',
   'ask.thinking': 'सोच रहा हूँ...',
   'ask.busy': 'पिछले प्रश्न का उत्तर अभी दिया जा रहा है। कृपया प्रतीक्षा करें।',
@@ -743,12 +760,22 @@ const hi: Record<string, string> = {
   'ask.errorNoSpeech': 'मुझे कुछ सुनाई नहीं दिया। पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
   'ask.errorDenied': 'मैं माइक्रोफ़ोन का उपयोग नहीं कर सकता। आप इसे ब्राउज़र की साइट सेटिंग्स में अनुमति दे सकते हैं, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
   'ask.errorTimeout': 'बहुत समय लग गया। पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
+  'ask.errorTimeout.typed':
+    'बहुत समय लग गया। आपका प्रश्न अभी भी बॉक्स में है। पुनः प्रयास करने के लिए भेजें दबाएँ।',
   'ask.errorListenTimeout': 'मुझे कुछ सुनाई नहीं दिया। पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
   'ask.errorBusy': 'अभी बहुत से विद्यार्थी पूछ रहे हैं। एक मिनट रुकें, फिर पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
+  'ask.errorBusy.typed':
+    'अभी बहुत से विद्यार्थी पूछ रहे हैं। एक मिनट रुकें, फिर से भेजें दबाएँ।',
   'ask.errorServer': 'उत्तर देने वाली सेवा में समस्या आई। बाद में पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
+  'ask.errorServer.typed':
+    'उत्तर देने वाली सेवा में समस्या आई। थोड़ा रुकें, फिर से भेजें दबाएँ।',
   'ask.errorBadResponse': 'मुझे उत्तर मिला, पर मैं उसे पढ़ नहीं सका। फिर से पूछकर देखें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
+  'ask.errorBadResponse.typed':
+    'मुझे उत्तर मिला, पर मैं उसे पढ़ नहीं सका। फिर से पूछने के लिए भेजें दबाएँ।',
   'ask.errorOffline': 'इंटरनेट से संपर्क नहीं हो पा रहा है। अपना कनेक्शन जांचें और पुनः प्रयास करें। नमूने अभी भी काम करते हैं।',
   'ask.errorServerUnreachable': 'मैं उत्तर देने वाली सेवा तक नहीं पहुँच सका। कुछ सेकंड में पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
+  'ask.errorServerUnreachable.typed':
+    'मैं उत्तर देने वाली सेवा तक नहीं पहुँच सका। कुछ सेकंड रुकें, फिर से भेजें दबाएँ।',
   'ask.errorFailed': 'मुझसे वह छूट गया। पुनः प्रयास करें, या चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें।',
   'ask.errorUnsupported': 'यह ब्राउज़र प्रश्न नहीं सुन सकता। चित्र के नीचे दिए गए बॉक्स में अपना प्रश्न टाइप करें, फिर भेजें दबाएँ।',
   'ask.errorEmpty': 'बॉक्स खाली है। चित्र के नीचे दिए गए बॉक्स में प्रश्न टाइप करें, फिर भेजें दबाएँ।',
@@ -789,6 +816,9 @@ const hi: Record<string, string> = {
   'explore.gestureHintTalkBack':
     'डबल-टैप करके दबाए रखें, फिर चित्र महसूस करने के लिए खींचें।',
   'explore.backHint': 'बाहर निकलने के लिए दो उंगलियों से नीचे स्वाइप करें, या वापस दबाएं।',
+  'explore.readAll': 'पूरा पढ़ें',
+  'explore.readAllTitle': 'पूरा संदेश',
+  'explore.readAllClose': 'बंद करें',
   'explore.centre': 'केंद्र।',
   'a11y.tree': 'आरेख के भाग',
   'a11y.corner': 'कोना {name}, {pos}, {names} से जुड़ा',
@@ -1245,7 +1275,8 @@ const hi: Record<string, string> = {
 
   // Explore Help button (Requirement 50, Lane hi4)
   'explore.help': 'मदद',
-  'help.touch': 'चित्र महसूस करने के लिए एक उंगली खींचें।',
+  'help.touch':
+    'चित्र महसूस करने के लिए एक उंगली खींचें। स्क्रीन रीडर के साथ, डबल-टैप करके दबाए रखें, फिर खींचें। लगातार कंपन एक रेखा है, दो छोटे झटके एक कोना हैं, और ऊँची आवाज़ का मतलब ऊपर है।',
   'help.back': 'बाहर निकलने के लिए दो उंगलियों से नीचे स्वाइप करें, या वापस दबाएं।',
   'help.ask': 'प्रश्न पूछने के लिए दो उंगलियों से दबाकर रखें, या पूछें बटन का उपयोग करें।',
   'help.guide': 'मार्गदर्शन पाने के लिए बोलें कोने का नाम और फिर पर ले चलो, या बोलें शिखर ढूंढो।',
@@ -1350,7 +1381,8 @@ const hi: Record<string, string> = {
   'host.teach.next': 'बिंदु जोड़ें या किनारा जोड़ें चुनें, या आरेख खोलने के लिए लोड दबाएं।',
   'host.build.next': 'स्लाइडर पर x और y चुनें, फिर पिन दबाएं।',
   'host.saved.next': 'खोलने के लिए कोई सहेजा गया आरेख चुनें, या वापस जाने के लिए बैक दबाएं।',
-  'host.saved.emptyNext': 'बैक दबाएं, फिर फोटो लें या नमूना आज़माएं। वह यहां सहेजा जाएगा।',
+  'host.saved.emptyNext':
+    'बैक दबाएं, फिर फोटो लें या छवि चुनें। वह यहां सहेजा जाएगा। नमूने हमेशा पहली स्क्रीन पर होते हैं।',
   'host.settings.next': 'अपनी भाषा और बोलने की गति चुनें, या पूरा होने पर बंद करें दबाएं।',
   'host.raw.next': 'कच्ची रूपरेखा महसूस करने के लिए एक उंगली खींचें, या दूसरी छवि आज़माने के लिए बैक दबाएं।',
 
@@ -1394,6 +1426,7 @@ const gu: Record<string, string> = {
   'ask.placeholder': 'આકૃતિ વિશે પ્રશ્ન પૂછો…',
   'ask.button': 'પૂછો',
   'ask.send': 'મોકલો',
+  'ask.closeBox': 'બોક્સ બંધ કરો',
   'ask.listening': 'સાંભળી રહ્યા છીએ...',
   'ask.thinking': 'વિચારી રહ્યા છીએ...',
   'ask.busy': 'હજુ પાછલા પ્રશ્નનો ઉત્તર આપી રહ્યા છીએ. કૃપા કરીને રાહ જુઓ.',
@@ -1401,12 +1434,22 @@ const gu: Record<string, string> = {
   'ask.errorNoSpeech': 'મને કંઈ સંભળાયું નથી. ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
   'ask.errorDenied': 'હું માઇક્રોફોનનો ઉપયોગ કરી શકતો નથી. તમે તેને બ્રાઉઝરના સાઇટ સેટિંગ્સમાં મંજૂરી આપી શકો છો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
   'ask.errorTimeout': 'ઘણો સમય લાગી ગયો. ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
+  'ask.errorTimeout.typed':
+    'ઘણો સમય લાગી ગયો. તમારો પ્રશ્ન હજી પણ બોક્સમાં છે. ફરી પ્રયાસ કરવા માટે મોકલો દબાવો.',
   'ask.errorListenTimeout': 'મને કંઈ સંભળાયું નથી. ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
   'ask.errorBusy': 'હમણાં ઘણા વિદ્યાર્થીઓ પૂછી રહ્યા છે. એક મિનિટ રાહ જુઓ, પછી ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
+  'ask.errorBusy.typed':
+    'હમણાં ઘણા વિદ્યાર્થીઓ પૂછી રહ્યા છે. એક મિનિટ રાહ જુઓ, પછી ફરીથી મોકલો દબાવો.',
   'ask.errorServer': 'જવાબ આપતી સેવામાં સમસ્યા આવી. પછીથી ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
+  'ask.errorServer.typed':
+    'જવાબ આપતી સેવામાં સમસ્યા આવી. થોડીવાર રાહ જુઓ, પછી ફરીથી મોકલો દબાવો.',
   'ask.errorBadResponse': 'મને જવાબ મળ્યો, પણ હું તે વાંચી શક્યો નહીં. ફરી પૂછો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
+  'ask.errorBadResponse.typed':
+    'મને જવાબ મળ્યો, પણ હું તે વાંચી શક્યો નહીં. ફરી પૂછવા માટે મોકલો દબાવો.',
   'ask.errorOffline': 'ઇન્ટરનેટ સાથે જોડાણ થઈ શકતું નથી. તમારું જોડાણ તપાસો અને ફરી પ્રયાસ કરો. નમૂનાઓ હજુ પણ કામ કરે છે.',
   'ask.errorServerUnreachable': 'હું જવાબ આપતી સેવા સુધી પહોંચી શક્યો નહીં. થોડી સેકંડમાં ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
+  'ask.errorServerUnreachable.typed':
+    'હું જવાબ આપતી સેવા સુધી પહોંચી શક્યો નહીં. થોડી સેકંડ રાહ જુઓ, પછી ફરીથી મોકલો દબાવો.',
   'ask.errorFailed': 'હું તે સાંભળી શક્યો નહીં. ફરી પ્રયાસ કરો, અથવા આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો.',
   'ask.errorUnsupported': 'આ બ્રાઉઝર પ્રશ્ન સાંભળી શકતું નથી. આકૃતિ નીચેના બોક્સમાં તમારો પ્રશ્ન લખો, પછી મોકલો દબાવો.',
   'ask.errorEmpty': 'બોક્સ ખાલી છે. આકૃતિ નીચેના બોક્સમાં પ્રશ્ન લખો, પછી મોકલો દબાવો.',
@@ -1447,6 +1490,9 @@ const gu: Record<string, string> = {
   'explore.gestureHintTalkBack':
     'ડબલ-ટેપ કરીને દબાવી રાખો, પછી આકૃતિ અનુભવવા માટે ખેંચો.',
   'explore.backHint': 'બહાર નીકળવા માટે બે આંગળીઓથી નીચે સ્વાઇપ કરો, અથવા પાછા દબાવો.',
+  'explore.readAll': 'બધું વાંચો',
+  'explore.readAllTitle': 'પૂરો સંદેશ',
+  'explore.readAllClose': 'બંધ કરો',
   'explore.centre': 'કેન્દ્ર.',
   'a11y.tree': 'આકૃતિના ભાગો',
   'a11y.corner': 'ખૂણો {name}, {pos}, {names} સાથે જોડાયેલ',
@@ -1904,7 +1950,8 @@ const gu: Record<string, string> = {
 
   // Explore Help button (Requirement 50, Lane hi4)
   'explore.help': 'મદદ',
-  'help.touch': 'આકૃતિ અનુભવવા માટે એક આંગળી ખેંચો.',
+  'help.touch':
+    'આકૃતિ અનુભવવા માટે એક આંગળી ખેંચો. સ્ક્રીન રીડર સાથે, ડબલ-ટેપ કરીને દબાવી રાખો, પછી ખેંચો. સતત કંપન એક રેખા છે, બે નાના ઝટકા એક ખૂણો છે, અને ઊંચો સૂર એટલે ઉપર.',
   'help.back': 'બહાર નીકળવા માટે બે આંગળીઓથી નીચે સ્વાઇપ કરો, અથવા પાછા દબાવો.',
   'help.ask': 'પ્રશ્ન પૂછવા માટે બે આંગળીઓથી દબાવી રાખો, અથવા પૂછો બટન વાપરો.',
   'help.guide': 'માર્ગદર્શન મેળવવા માટે બોલો ખૂણાનું નામ અને પછી પર લઈ જાઓ, અથવા બોલો શિખર શોધો.',
@@ -2009,7 +2056,8 @@ const gu: Record<string, string> = {
   'host.teach.next': 'બિંદુ ઉમેરો અથવા કાંઠો ઉમેરો પસંદ કરો, અથવા આકૃતિ ખોલવા માટે લોડ દબાવો.',
   'host.build.next': 'સ્લાઇડર પર x અને y પસંદ કરો, પછી પિન કરો દબાવો.',
   'host.saved.next': 'ખોલવા માટે કોઈ સેવ કરેલી આકૃતિ પસંદ કરો, અથવા પાછા જવા માટે બેક દબાવો.',
-  'host.saved.emptyNext': 'બેક દબાવો, પછી ફોટો લો અથવા નમૂનો અજમાવો. તે અહીં સેવ થશે.',
+  'host.saved.emptyNext':
+    'બેક દબાવો, પછી ફોટો લો અથવા ઇમેજ પસંદ કરો. તે અહીં સેવ થશે. નમૂનાઓ હંમેશા પહેલી સ્ક્રીન પર હોય છે.',
   'host.settings.next': 'તમારી ભાષા અને વાણી ગતિ પસંદ કરો, અથવા પૂર્ણ થાય ત્યારે બંધ કરો દબાવો.',
   'host.raw.next': 'કાચી રૂપરેખા અનુભવવા માટે એક આંગળી ખેંચો, અથવા બીજી ઇમેજ અજમાવવા માટે બેક દબાવો.',
 

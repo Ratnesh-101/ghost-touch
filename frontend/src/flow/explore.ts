@@ -288,6 +288,50 @@ export function checkCentreTick(
   };
 }
 
+/**
+ * The engine's own sentence for a bar ("Q2, 25"), or null when the bar is missing or its value is
+ * not finite. It runs the pure engine on a fresh state, so the wording is the bar interior wording
+ * exactly. The tone in that step is thrown away.
+ */
+export function barWords(scene: DiagramScene, barId: string): string | null {
+  const bars = scene.bars ?? [];
+  const bar = bars.find((b) => b.id === barId);
+  if (!bar || !Number.isFinite(bar.value)) return null;
+  const finite = bars.map((b) => b.value).filter((v) => Number.isFinite(v));
+  const maxValue = Math.max(...finite);
+  const { effects } = step(initialState(), {
+    kind: 'move',
+    t: 0,
+    target: { kind: 'bar', id: bar.id, label: bar.label, value: bar.value, maxValue },
+    yNorm: 0,
+  });
+  const speech = effects.find((e) => e.kind === 'speak');
+  return speech?.kind === 'speak' ? speech.text : null;
+}
+
+/**
+ * Words for a hold that starts at the centre (Requirement 13.3, T114). `centreWords` is
+ * `[t('explore.centre')]` when "Centre." is due on this hold, otherwise `[]`.
+ * - Nothing due: nothing is added, whatever the target.
+ * - On a corner or inside a bar: the engine already speaks the name, so "Centre." is left out
+ *   and the name comes first. The 25 ms centre tick still marks the centre.
+ * - On a bar edge: the bar's own "label, value" takes the place of "Centre.".
+ * - Anywhere else (a side, a curve, an axis, empty space): "Centre." as before.
+ */
+export function holdStartWords(
+  scene: DiagramScene,
+  target: Target,
+  centreWords: readonly string[],
+): readonly string[] {
+  if (centreWords.length === 0) return centreWords;
+  if (target.kind === 'vertex' || target.kind === 'bar') return [];
+  if (target.kind === 'line' && target.elementKind === 'bar-edge') {
+    const words = barWords(scene, target.id);
+    return words === null ? centreWords : [words];
+  }
+  return centreWords;
+}
+
 const SENTENCE_END = /[.!?।॥]$/;
 
 /**
