@@ -376,6 +376,8 @@
 html.gt-spooky .gt-intro__fog {
   position: fixed;
   inset: 0;
+  left: -32px;
+  right: -32px;
   pointer-events: none;
   z-index: 0;
   background: linear-gradient(
