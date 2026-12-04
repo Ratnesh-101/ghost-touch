@@ -155,6 +155,10 @@ for (const vp of VIEWPORTS) {
       await expect(canvas).toHaveAttribute('data-highlight', 'none');
       await expect(eyes).toHaveAttribute('data-state', 'rest');
 
+      // Resting on empty space makes the app say where the finger is, once, after a short dwell.
+      // Let that happen before counting, so only something caused by the eyes could add to it.
+      await page.clock.runFor(5000);
+
       const beforeHold = await page.evaluate(() => ({
         spokenLen: window.__pt.utterances.length,
         vibLen: window.__pt.vibrations.length,
