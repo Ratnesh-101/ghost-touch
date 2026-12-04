@@ -83,7 +83,7 @@ function isUnit(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1;
 }
 
-/** Usable samples of each polyline, each oriented left to right. */
+/** Usable samples of each polyline, each sorted left to right. */
 function pieces(scene: DiagramScene): Sample[][] {
   const out: Sample[][] = [];
   if (!Array.isArray(scene.polylines)) return out;
@@ -98,6 +98,9 @@ function pieces(scene: DiagramScene): Sample[][] {
     });
     if (s.length < 2) continue;
     if (s[s.length - 1]!.x < s[0]!.x) s.reverse();
+    // A graph is a function of x: a vision model sometimes lists a few points out of order. The
+    // stable sort keeps the drawn order of samples that share an x (a vertical step).
+    s.sort((a, b) => a.x - b.x);
     out.push(s);
   }
   return out;
@@ -108,15 +111,21 @@ function chains(ps: Sample[][], cfg: LandmarkConfig): Sample[][] {
   const sorted = [...ps].sort((a, b) => a[0]!.x - b[0]!.x);
   const out: Sample[][] = [];
   for (const piece of sorted) {
-    const prev = out[out.length - 1];
-    const end = prev?.[prev.length - 1];
     const start = piece[0]!;
-    if (
-      prev !== undefined &&
-      end !== undefined &&
-      Math.abs(start.x - end.x) <= cfg.joinGapX &&
-      Math.abs(start.y - end.y) <= cfg.joinGapY
-    ) {
+    // The chain whose end is nearest this piece's start, within the gaps. Any chain, not only the
+    // last one: another curve may start between two pieces of a split curve.
+    let prev: Sample[] | undefined;
+    let bestGap = Infinity;
+    for (const chain of out) {
+      const end = chain[chain.length - 1]!;
+      const gap = Math.hypot(start.x - end.x, start.y - end.y);
+      if (Math.abs(start.x - end.x) <= cfg.joinGapX && Math.abs(start.y - end.y) <= cfg.joinGapY && gap < bestGap) {
+        prev = chain;
+        bestGap = gap;
+      }
+    }
+    if (prev !== undefined) {
+      const end = prev[prev.length - 1]!;
       // A shared join sample is kept once.
       const skip = start.x === end.x && start.y === end.y ? 1 : 0;
       prev.push(...piece.slice(skip));
@@ -140,9 +149,13 @@ export function smooth(ys: readonly number[], k: number): number[] {
   return out;
 }
 
-/** Half-width of the smoothing window for a curve of `n` samples: 0 below 40, at most 3. */
+/**
+ * Half-width of the smoothing window for a curve of `n` samples: 0 below 25 (too few to smooth
+ * without flattening real hills), 1 from 25, then `n / 40`, at most 3.
+ */
 function halfWindow(n: number): number {
-  return Math.max(0, Math.min(3, Math.floor(n / 40)));
+  if (n < 25) return 0;
+  return Math.max(1, Math.min(3, Math.floor(n / 40)));
 }
 
 interface Hill {
@@ -241,8 +254,8 @@ function crossings(chain: Sample[], sm: number[], axisY: number, cfg: LandmarkCo
       i = j + 1;
     } else {
       if (i + 1 < n && side[i + 1] !== 0 && side[i + 1] !== side[i]) {
-        // Jumps across the band between two samples: a sparse curve.
-        out.push(toLandmark('zero', nearest(i, i + 1), 'low'));
+        // Jumps across the band between two samples: a steep curve. Only uncertain when sparse.
+        out.push(toLandmark('zero', nearest(i, i + 1), sparse ? 'low' : 'high'));
       }
       i++;
     }

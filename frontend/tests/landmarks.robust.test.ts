@@ -91,7 +91,7 @@ describe('landmarks robustness on vision-model-like polylines', () => {
   });
 
   // halfWindow(n) is 0 for n < 40, so +/-0.025 jitter on a 28-point curve is unsmoothed and creates 0.05 > 0.04 phantom peaks.
-  it.fails('28-point sine wave with +/-0.025 vision-model jitter does not invent phantom peaks', () => {
+  it('28-point sine wave with +/-0.025 vision-model jitter does not invent phantom peaks', () => {
     const pts: Pt[] = Array.from({ length: 28 }, (_, i) => {
       const x = 0.1 + (0.8 * i) / 27;
       const jitter = i % 2 === 0 ? 0.025 : -0.025;
@@ -173,7 +173,7 @@ describe('landmarks robustness on vision-model-like polylines', () => {
   });
 
   // chains() sorts all pieces by start x, so an overlapping curve between two halves of a split curve blocks chaining and drops a peak at the split.
-  it.fails('two overlapping curves where one is split at its peak still preserve that peak', () => {
+  it('two overlapping curves where one is split at its peak still preserve that peak', () => {
     const sinePts: Pt[] = Array.from({ length: 31 }, (_, i) => {
       const x = 0.1 + (0.8 * i) / 30;
       return [x, sineY(x)];
@@ -230,7 +230,7 @@ describe('landmarks robustness on vision-model-like polylines', () => {
   });
 
   // pieces() only reverses when s[last].x < s[0].x and never sorts by x, so interior out-of-order points create phantom peaks/troughs.
-  it.fails('NaN-free rising line with two interior points out of x-order has 0 peaks and 0 troughs', () => {
+  it('NaN-free rising line with two interior points out of x-order has 0 peaks and 0 troughs', () => {
     const pts: Pt[] = Array.from({ length: 28 }, (_, i) => {
       const x = 0.1 + (0.8 * i) / 27;
       return [x, 0.85 - 0.7 * ((x - 0.1) / 0.8)];
@@ -246,7 +246,7 @@ describe('landmarks robustness on vision-model-like polylines', () => {
   });
 
   // pieces() does not sort by x, so two swapped points near an x-axis crossing trigger extra crossings.
-  it.fails('NaN-free sine wave with two swapped points near the middle crossing still has 3 crossings', () => {
+  it('NaN-free sine wave with two swapped points near the middle crossing still has 3 crossings', () => {
     const pts: Pt[] = Array.from({ length: 30 }, (_, i) => {
       const x = 0.1 + (0.8 * i) / 29;
       return [x, sineY(x)];
