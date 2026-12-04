@@ -346,6 +346,8 @@ interface ExploreProps {
   announced: string;
   drivers: Drivers;
   onBack: () => void;
+  onHome?: () => void;
+  confirmHome?: () => boolean;
   onCorrect?: () => void;
   isRaw?: boolean;
   /** Show the cursor-offset debug line (off in production; Requirement 53.19). */
@@ -515,6 +517,8 @@ export function Explore({
   announced,
   drivers,
   onBack,
+  onHome,
+  confirmHome,
   onCorrect,
   isRaw,
   showDebug = false,
@@ -1023,15 +1027,7 @@ export function Explore({
     }
   };
 
-  const handleExit = (): void => {
-    clearLiftSpeechQuietTimer();
-    keepAliveTimer.current?.stop();
-    sendProximityLift();
-    if (guideController.current?.isGuiding()) {
-      guideController.current.stop('back');
-      return;
-    }
-    if (leaving.current) return;
+  const teardownForLeave = (): void => {
     leaving.current = true;
     try {
       drivers.speech.cancelListen?.();
@@ -1059,8 +1055,46 @@ export function Explore({
     walkSpeechRef.current = false;
     walkPhaseRef.current = 'idle';
     setWalkPhase('idle');
+  };
+
+  const handleExit = (): void => {
+    clearLiftSpeechQuietTimer();
+    keepAliveTimer.current?.stop();
+    sendProximityLift();
+    if (guideController.current?.isGuiding()) {
+      guideController.current.stop('back');
+      return;
+    }
+    if (leaving.current) return;
+    teardownForLeave();
     leaveExploreEntry();
     onBack();
+  };
+
+  const handleHome = (): void => {
+    if (!onHome) return;
+    if (leaving.current) return;
+    if (confirmHome && !confirmHome()) return;
+    clearLiftSpeechQuietTimer();
+    keepAliveTimer.current?.stop();
+    sendProximityLift();
+    if (guideController.current?.isGuiding()) {
+      guideController.current.setDeps({
+        drivers: {
+          ...drivers,
+          speech: {
+            ...drivers.speech,
+            speak: () => undefined,
+          },
+        },
+        onStopped: () => {
+          setIsGuiding(false);
+        },
+      });
+      guideController.current.stop('user');
+    }
+    teardownForLeave();
+    onHome();
   };
 
   const speakWalkKey = (
@@ -1250,6 +1284,99 @@ export function Explore({
     return lines;
   };
 
+  /** T123: run an Explore command (Guide, stop, walk, help, ...) from a voice or typed phrase. True when handled locally. */
+  const runLocalCommand = (transcript: string, lang: string): boolean => {
+    const isGuide = isGuideActive();
+    const isWalk = activeWalk !== null && walkRef.current.phase !== 'idle' && walkRef.current.phase !== 'done';
+    // Check if recognized phrase is an Explore voice command
+    const cmd = parseExploreCommand(transcript, { isGuideActive: isGuide, isWalkActive: isWalk });
+    if (cmd.type === 'walk_start') {
+      if (walk !== null) {
+        handleStartWalk(performance.now());
+      } else {
+        speakWalkKey('walk.none');
+      }
+      return true;
+    }
+    if (cmd.type === 'walk_next') {
+      if (activeWalk === null) {
+        speakWalkKey('walk.none');
+      } else if (!isWalk) {
+        speakWalkKey('walk.notRunning');
+      } else {
+        handleWalkNext(performance.now());
+      }
+      return true;
+    }
+    if (cmd.type !== 'unknown') {
+      const currentNorm = pendingCursor.current
+        ? toNorm(pendingCursor.current, viewportRef.current)
+        : null;
+      const currentRate = drivers.speech.getRate ? drivers.speech.getRate() : 'normal';
+      const result = executeExploreCommand(cmd, {
+        scene,
+        view: viewportRef.current,
+        cursorNorm: currentNorm,
+        lastSpoken: lastSpokenRef.current,
+        currentCornerIndex: cornerIndexRef.current,
+        currentRate,
+        isGuiding: guideController.current?.isGuiding(),
+        isGuideActive: isGuide,
+        isWalkActive: isWalk,
+      });
+
+      if (result.walkRepeat) {
+        handleWalkRepeat(performance.now());
+        return true;
+      }
+
+      if (result.stopWalk) {
+        clearWalkInterval();
+        walkRef.current = initialWalkState();
+        walkSpeechRef.current = false;
+        syncWalkPhase('idle');
+      }
+
+      if (result.stopGuide) {
+        guideController.current?.stop('voice');
+      } else if (result.guideTarget) {
+        startGuide(result.guideTarget);
+      }
+
+      if (result.nextCornerIndex !== undefined) {
+        cornerIndexRef.current = result.nextCornerIndex;
+      }
+      if (result.nextCursor) {
+        pendingCursor.current = result.nextCursor;
+        scheduleDraw(viewportRef.current, result.nextCursor);
+      }
+      if (result.nextRate) {
+        drivers.speech.setRate?.(result.nextRate);
+      }
+      if (result.earcon) {
+        try {
+          drivers.audio.playEarcon?.(result.earcon);
+          markSpeechStart();
+        } catch {
+          // ignore
+        }
+      }
+
+      setStatusMessage(result.speech);
+      if (!result.stopGuide && !result.guideTarget) {
+        try {
+          drivers.speech.speak(result.speech, lang);
+          markSpeechStart();
+        } catch {
+          // ignore
+        }
+      }
+      lastSpokenRef.current = result.speech;
+      return true;
+    }
+    return false;
+  };
+
   const handleVoiceAsk = async (): Promise<void> => {
     // GT-01: Re-entry guard for handleVoiceAsk
     if (busyRef.current || askManager.current.isBusy()) return;
@@ -1338,93 +1465,7 @@ export function Explore({
       if (leaving.current) return;
 
       const isGuide = isGuideActive();
-      const isWalk = activeWalk !== null && walkRef.current.phase !== 'idle' && walkRef.current.phase !== 'done';
-      // Check if recognized phrase is an Explore voice command
-      const cmd = parseExploreCommand(transcript, { isGuideActive: isGuide, isWalkActive: isWalk });
-      if (cmd.type === 'walk_start') {
-        if (walk !== null) {
-          handleStartWalk(performance.now());
-        } else {
-          speakWalkKey('walk.none');
-        }
-        return;
-      }
-      if (cmd.type === 'walk_next') {
-        if (activeWalk === null) {
-          speakWalkKey('walk.none');
-        } else if (!isWalk) {
-          speakWalkKey('walk.notRunning');
-        } else {
-          handleWalkNext(performance.now());
-        }
-        return;
-      }
-      if (cmd.type !== 'unknown') {
-        const currentNorm = pendingCursor.current
-          ? toNorm(pendingCursor.current, viewportRef.current)
-          : null;
-        const currentRate = drivers.speech.getRate ? drivers.speech.getRate() : 'normal';
-        const result = executeExploreCommand(cmd, {
-          scene,
-          view: viewportRef.current,
-          cursorNorm: currentNorm,
-          lastSpoken: lastSpokenRef.current,
-          currentCornerIndex: cornerIndexRef.current,
-          currentRate,
-          isGuiding: guideController.current?.isGuiding(),
-          isGuideActive: isGuide,
-          isWalkActive: isWalk,
-        });
-
-        if (result.walkRepeat) {
-          handleWalkRepeat(performance.now());
-          return;
-        }
-
-        if (result.stopWalk) {
-          clearWalkInterval();
-          walkRef.current = initialWalkState();
-          walkSpeechRef.current = false;
-          syncWalkPhase('idle');
-        }
-
-        if (result.stopGuide) {
-          guideController.current?.stop('voice');
-        } else if (result.guideTarget) {
-          startGuide(result.guideTarget);
-        }
-
-        if (result.nextCornerIndex !== undefined) {
-          cornerIndexRef.current = result.nextCornerIndex;
-        }
-        if (result.nextCursor) {
-          pendingCursor.current = result.nextCursor;
-          scheduleDraw(viewportRef.current, result.nextCursor);
-        }
-        if (result.nextRate) {
-          drivers.speech.setRate?.(result.nextRate);
-        }
-        if (result.earcon) {
-          try {
-            drivers.audio.playEarcon?.(result.earcon);
-            markSpeechStart();
-          } catch {
-            // ignore
-          }
-        }
-
-        setStatusMessage(result.speech);
-        if (!result.stopGuide && !result.guideTarget) {
-          try {
-            drivers.speech.speak(result.speech, lang);
-            markSpeechStart();
-          } catch {
-            // ignore
-          }
-        }
-        lastSpokenRef.current = result.speech;
-        return;
-      }
+      if (runLocalCommand(transcript, lang)) return;
 
       // If not a local command, submit to Ask backend
       setStatusMessage(t('ask.thinking'));
@@ -1523,6 +1564,13 @@ export function Explore({
         // ignore
       }
       lastSpokenRef.current = msg;
+      return;
+    }
+    // T123: a typed command ("guide me to A", "stop", "help") runs locally, as the same phrase does by voice.
+    if (runLocalCommand(questionText, LANG_BCP47[getLang()] ?? 'en-IN')) {
+      setQuestionText('');
+      setShowTextFallback(false);
+      focusAfterRender(askButtonRef);
       return;
     }
     setIsBusy(true);
@@ -3066,10 +3114,23 @@ export function Explore({
             drivers={drivers}
             speak={(text) => drivers.speech.speak(text, LANG_BCP47[getLang()])}
           />
-          <span className="gt-explore__brand">
-            <Logo variant="mark" decorative height={48} className="gt-explore__brand-mark" />
-            <SpookyHostEyes />
-          </span>
+          {onHome ? (
+            <button
+              type="button"
+              className="gt-control gt-explore__brand gt-explore__home"
+              aria-label={t('explore.home')}
+              data-testid="explore-home"
+              onClick={handleHome}
+            >
+              <Logo variant="mark" decorative height={48} className="gt-explore__brand-mark" />
+              <SpookyHostEyes />
+            </button>
+          ) : (
+            <span className="gt-explore__brand">
+              <Logo variant="mark" decorative height={48} className="gt-explore__brand-mark" />
+              <SpookyHostEyes />
+            </span>
+          )}
         </div>
         <div className="gt-explore__title-row">
           <h1 className="gt-explore__title">{sceneName(scene)}</h1>

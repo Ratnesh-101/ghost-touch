@@ -79,6 +79,19 @@
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
+  margin-left: auto;
+}
+
+.gt-control.gt-explore__home {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gt-explore__home:focus-visible {
+  outline: 3px solid var(--gt-green);
+  outline-offset: 2px;
 }
 
 .gt-explore__brand-mark {
@@ -90,7 +103,6 @@
   border-radius: 10px;
   background: var(--gt-surface-card);
   border: 1px solid var(--gt-green-dim);
-  margin-left: auto;
   pointer-events: none;
   filter: drop-shadow(0 0 6px var(--gt-green-glow));
 }

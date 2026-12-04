@@ -59,6 +59,7 @@ import '../styles/topbar.css';
 export interface BuildProps {
   drivers: Drivers;
   onBack: () => void;
+  onHome?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
   onFeelChange?: (feel: boolean) => void;
   onRegisterBackToForm?: (backToForm: () => void) => void;
@@ -98,6 +99,7 @@ function getCanvasScale(): number {
 export function Build({
   drivers,
   onBack,
+  onHome,
   onDirtyChange,
   onFeelChange,
   onRegisterBackToForm,
@@ -273,6 +275,14 @@ export function Build({
     drivers.speech.speak(t('build.backToForm'), LANG_BCP47[getLang()]);
   }, [drivers.speech]);
 
+  const confirmHome = useCallback((): boolean => {
+    if (pinCount === 0) return true;
+    drivers.speech.speak(t('build.leaveConfirm'), LANG_BCP47[getLang()]);
+    return typeof window !== 'undefined' && typeof window.confirm === 'function'
+      ? window.confirm(t('build.leaveConfirm'))
+      : true;
+  }, [pinCount, drivers.speech]);
+
   let shareLink = '';
   if (canHandIn(scene)) {
     try {
@@ -311,6 +321,8 @@ export function Build({
             announced={buildAnnounced(scene)}
             drivers={drivers}
             onBack={handleFeelBack}
+            onHome={onHome}
+            confirmHome={onHome ? confirmHome : undefined}
           />
         </div>
       ) : (

@@ -22,6 +22,7 @@ export interface NavigationDriver {
   onCaptureBack(handler: () => void): () => void;
   replaceSavedEntryWithExplore(): void;
   leaveBuildEntry(): void;
+  leaveExploreAndBuildEntries(): void;
 }
 
 let explorePushed = false;
@@ -292,6 +293,20 @@ export function leaveBuildEntry(): void {
 }
 
 /**
+ * Pops both Explore and Build history entries when leaving Build Feel via the Home logo (T121).
+ * Resets explorePushed first and arms one popstate suppression before calling history.go(-2).
+ */
+export function leaveExploreAndBuildEntries(): void {
+  if (explorePushed) {
+    explorePushed = false;
+  }
+  if (typeof window !== 'undefined' && window.history && window.history.state?.screen === 'explore') {
+    armSuppression();
+    window.history.go(-2);
+  }
+}
+
+/**
  * Reset module-internal state (useful for tests).
  */
 export function _resetNavigationState(): void {
@@ -319,5 +334,6 @@ export function createBrowserNavigation(): NavigationDriver {
     onCaptureBack,
     replaceSavedEntryWithExplore,
     leaveBuildEntry,
+    leaveExploreAndBuildEntries,
   };
 }

@@ -150,6 +150,7 @@ const en: Record<string, string> = {
   'explore.debugWaiting': 'Relative cursor: waiting for touch',
   'explore.debugOffset': 'First hold: dx={dx}px, dy={dy}px from centre',
   'explore.correct': 'Correct',
+  'explore.home': 'Home: take a photo or try a sample',
   // Teacher Correct mode
   'correct.title': 'Teacher Correction',
   'correct.intro': 'Correction mode. Tap elements to select, drag points to adjust, and save when done.',
@@ -834,6 +835,7 @@ const hi: Record<string, string> = {
   'explore.debugWaiting': 'सापेक्ष कर्सर: स्पर्श की प्रतीक्षा',
   'explore.debugOffset': 'पहला स्पर्श: dx={dx}px, dy={dy}px केंद्र से',
   'explore.correct': 'सुधारें',
+  'explore.home': 'होम: फोटो लें या नमूना आज़माएं',
   // Teacher Correct mode
   'correct.title': 'शिक्षक सुधार',
   'correct.intro': 'सुधार मोड। चुनने के लिए तत्वों पर टैप करें, समायोजित करने के लिए बिंदुओं को खींचें, और पूरा होने पर सहेजें।',
@@ -1508,6 +1510,7 @@ const gu: Record<string, string> = {
   'explore.debugWaiting': 'સાપેક્ષ કર્સર: સ્પર્શની રાહ',
   'explore.debugOffset': 'પ્રથમ સ્પર્શ: dx={dx}px, dy={dy}px કેન્દ્રથી',
   'explore.correct': 'સુધારો',
+  'explore.home': 'હોમ: ફોટો લો અથવા નમૂનો અજમાવો',
   // Teacher Correct mode
   'correct.title': 'શિક્ષક સુધારણા',
   'correct.intro': 'સુધારણા મોડ. પસંદ કરવા માટે ઘટકો પર ટેપ કરો, ગોઠવવા માટે બિંદુઓને ખેંચો અને પૂર્ણ થાય ત્યારે સાચવો.',

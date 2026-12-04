@@ -34,6 +34,8 @@ import {
   leaveBuildEntry,
   leaveCaptureEntry,
   leaveCorrectEntry,
+  leaveExploreAndBuildEntries,
+  leaveExploreEntry,
   leaveSavedEntry,
   onCaptureBack,
   onCorrectBack,
@@ -807,6 +809,17 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     setView({ screen: 'capture', announced });
   };
 
+  const handleExploreHome = (): void => {
+    updatePhotoUrl(null);
+    leaveExploreEntry();
+    if (view.screen === 'explore' && view.fromShare) {
+      clearHash();
+    }
+    const announced = t('host.capture.next');
+    drivers.speech.speak(announced, LANG_BCP47[currentLang]);
+    setView({ screen: 'capture', announced });
+  };
+
   const handleGoToStart = (): void => {
     clearHash();
     // Task 98 / G2: if the app cold-loaded on shareError, speak the error on the first gesture
@@ -857,6 +870,15 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     buildFeel.current = false;
     leaveBuildEntry();
     const announced = t(step.announceKey);
+    drivers.speech.speak(announced, LANG_BCP47[currentLang]);
+    setView({ screen: 'capture', announced });
+  }, [currentLang, drivers]);
+
+  const handleBuildHome = useCallback((): void => {
+    buildDirty.current = false;
+    buildFeel.current = false;
+    leaveExploreAndBuildEntries();
+    const announced = t('host.capture.next');
     drivers.speech.speak(announced, LANG_BCP47[currentLang]);
     setView({ screen: 'capture', announced });
   }, [currentLang, drivers]);
@@ -982,6 +1004,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
         <Build
           drivers={drivers}
           onBack={handleBuildBack}
+          onHome={handleBuildHome}
           onDirtyChange={(dirty) => {
             buildDirty.current = dirty;
           }}
@@ -1000,6 +1023,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
           announced={view.announced}
           drivers={drivers}
           onBack={handleBack}
+          onHome={handleExploreHome}
           onCorrect={isTeacherActive() ? handleCorrect : undefined}
           verified={view.verified}
         />
