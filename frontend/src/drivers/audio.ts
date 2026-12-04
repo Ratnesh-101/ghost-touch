@@ -35,11 +35,12 @@ export function getEarconSteps(kind: EarconKind): readonly EarconToneStep[] {
         { hz: 784, durationMs: 140, delayMs: 180, gain: 0.08 },
       ];
     case 'awaken':
-      // Eerie descending augmented triad: G4 -> Eb4 -> B3 (same timing as success)
+      // Eerie descending augmented triad, one octave above the speaking voice so it does not mask
+      // the first words of the entry summary (T114): G5 -> Eb5 -> B4 (same timing as success)
       return [
-        { hz: 392, durationMs: 80, delayMs: 0, gain: 0.07 },
-        { hz: 311, durationMs: 80, delayMs: 90, gain: 0.07 },
-        { hz: 247, durationMs: 140, delayMs: 180, gain: 0.08 },
+        { hz: 784, durationMs: 80, delayMs: 0, gain: 0.07 },
+        { hz: 622, durationMs: 80, delayMs: 90, gain: 0.07 },
+        { hz: 494, durationMs: 140, delayMs: 180, gain: 0.08 },
       ];
     case 'error':
       // Descending low alert: 320 Hz -> 220 Hz
