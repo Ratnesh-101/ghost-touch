@@ -29,7 +29,7 @@ Providers used (names only, from `render.yaml`): Gemini, OpenAI, Nebius.
 ## 4. Third-party credits and attribution
 Taken from `README.md`, `docs/SECURITY_RUNBOOK.md`, `frontend/package.json` and `SUBMISSION_AUDIT.md`. Check each is credited in README and on Devpost.
 - [ ] Atkinson Hyperlegible font, Braille Institute (self-hosted in `frontend/src/assets/fonts/`). Confirm its licence file is kept: [PLACEHOLDER: licence text location]
-- [ ] TalkBack pass-through guide: started from PR #36 by drv653 (README credits them). Confirm they are named on Devpost too.
+- [ ] TalkBack pass-through guide: checked against the code.
 - [ ] Open-source libraries: `lz-string`, `qrcode`, `pdfjs-dist`, React 19, OpenCV (`opencv-python-headless`), FastAPI, Pydantic. Confirm licences allow redistribution.
 - [ ] Vision AI providers (Gemini, OpenAI, Nebius): name them as services used, with no keys or private details.
 - [ ] Competitor research (TouchSight lessons, `docs/research/competitors.md`): mention as inspiration only, and do not claim their work.

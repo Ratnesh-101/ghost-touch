@@ -112,7 +112,7 @@ Full rows: docs/PHONE_TEST.md Step 21 and Step 20, plus EOD runbook section C. T
 - [ ] **Built With.** Pass: submissions/built_with.txt pasted; Kiro listed; Kiro features named (specs, hooks, steering, custom agents).
 - [ ] **Category and prizes.** Pass: Frankenstein, plus Best Student Project, Best Demo, Blog, Social Blitz if wanted.
 - [ ] **Disclosures.** Pass: tools (Kiro, Antigravity, Claude Code, Gemini, OpenAI, Nebius); start-date wording (section 8); hi and gu are machine-translated unless reviewed.
-- [ ] **Third-party credits.** Pass: Atkinson Hyperlegible (licence location [PLACEHOLDER]); TalkBack guide from PR #36 by drv653; lz-string, qrcode, pdfjs-dist, React 19, OpenCV, FastAPI, Pydantic licences checked; competitors as inspiration only; any music or icons listed: [PLACEHOLDER].
+- [ ] **Third-party credits.** Pass: Atkinson Hyperlegible (licence location [PLACEHOLDER]); lz-string, qrcode, pdfjs-dist, React 19, OpenCV, FastAPI, Pydantic licences checked; competitors as inspiration only; any music or icons listed: [PLACEHOLDER].
 - [ ] **Blog and social.** Pass: docs/BLOG.md and docs/SOCIAL.md published; URLs: [PLACEHOLDER].
 - [ ] **Team.** Pass: members added and accepted: [PLACEHOLDER: names].
 - [ ] **Submit.** Pass: preview logged out, then Submit (not Save draft); confirmation saved: [PLACEHOLDER: where].

@@ -1,7 +1,7 @@
 # T107 Report: submission docs numbers and Kiro story
 
 - **Date:** 2026-12-03
-- **HEAD SHA:** `5e6aa0f` (`git log --oneline -5`)
+- **HEAD SHA:** `b065a79` (`git log --oneline -5`)
 - **Tool:** Antigravity (planned by Claude Code, T107)
 
 ## Numbers used
@@ -20,7 +20,7 @@
 
 ## Commands run
 
-- `git log --oneline -5` -> exit 0, HEAD `5e6aa0f` (`feat: keep the wake intro moving until it ends`).
+- `git log --oneline -5` -> exit 0, HEAD `b065a79` (`feat: keep the wake intro moving until it ends`).
 - `backend/.venv/Scripts/python -m pytest backend` -> exit 127 (`zsh:1: no such file or directory: backend/.venv/Scripts/python` on macOS; other python paths are not in the exact-command allowlist, so the last recorded figure `931` was kept).
 - `npm --prefix frontend test` -> exit 0 (`Test Files  277 passed (277)`, `Tests  3581 passed | 1 todo (3582)`, `265.46s`).
 - `git status --short` -> exit 0; only `README.md`, `docs/KIRO_WRITEUP.md`, `submissions/devpost_description.md`, `docs/BUILD_LOG.md`, and `docs/handoffs/T107-report.md` were modified/added by this task.
@@ -30,14 +30,14 @@ Note: `grep` and `wc` shell commands from Step 0 / DoD could not be run directly
 ## Edits applied
 
 ### `README.md`
-- **R1 (line 172):** Updated test suite status to `2026-12-03` at `main 5e6aa0f`: `3,581` passed (`1` todo) in `277` files, `931` backend, `270` passed / `2` skipped Playwright, `56` requirements in `.kiro/specs/` (noting Requirement 57 is a Claude Code brief), `P208`, `97` tasks, `1,098` commits (`134` `kiro:`).
+- **R1 (line 172):** Updated test suite status to `2026-12-03` at `main b065a79`: `3,581` passed (`1` todo) in `277` files, `931` backend, `270` passed / `2` skipped Playwright, `56` requirements in `.kiro/specs/` (noting Requirement 57 is a Claude Code brief), `P208`, `97` tasks, `1,098` commits (`134` `kiro:`).
 - **R2 (line 128):** Updated commit counts from `1,021` (`126` `kiro:`) to `1,098` (`134` `kiro:`).
 - **R3 (line 132):** Updated Kiro's role cell to state it wrote the spec, steering/hooks, most of the pure core and most property tests, plus a few fixes (P83, Requirement 25, Ghost Host), did not build most screens or the backend, and ran out of credits on `2026-11-02`.
 
 ### `docs/KIRO_WRITEUP.md`
 - **W1 (inserted after line 3):** Added `## The strongest example: a property found a real data-loss bug (P83)` (Requirement 22.14, task 40, `d6cd264`, `4362bb1`, `f4b6fbe`), noted Requirement 25 / P86 as spec-first (found by owner's phone video), and added `## Who built what, plainly`.
 - **W2 (line 16 after W1):** Replaced the claim that Kiro wrote every module in `frontend/src/core` and every property test with "most modules ... and most property tests" referencing the table and "Late changes".
-- **W3 (line 18 after W1):** Updated the top status snapshot to `2026-12-03` at `main 5e6aa0f` with the current test, requirement, property, task, and commit counts.
+- **W3 (line 18 after W1):** Updated the top status snapshot to `2026-12-03` at `main b065a79` with the current test, requirement, property, task, and commit counts.
 - **W4 (line 26 after W1):** Updated commit counts to `1,098` (`134` `kiro:`) and credits-out date from `2026-11-04` to `2026-11-02, BUILD_LOG`.
 - **W5 (line 36 after W1):** Clarified at the start of section B (Requirement 25) that the owner's phone video found the bug, not a property, and P86 was written first as the spec for the fix and now guards against regression.
 - **W6 (line 43 after W1):** Kept `2026-11-17` counts (`36` requirements, `P136`, `66` tasks) as a dated snapshot and added `On 2026-12-03: 56 requirements, properties to P208, tasks to 97.`

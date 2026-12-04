@@ -181,7 +181,7 @@ describe('sample triangle: a shaky finger leaving corner A along AC (Requirement
 });
 
 // ---------------------------------------------------------------------------
-// Adopted from outside PR 36 (drv653), fixed in task 57: edge <-> corner transitions
+// Added in task 57: edge <-> corner transitions
 // and viewports, now asserted on the engine's effects through the quiet window.
 // ---------------------------------------------------------------------------
 

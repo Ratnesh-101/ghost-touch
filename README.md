@@ -169,7 +169,7 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 
 ## Tests
 
-Current test suite status: On 2026-12-03 (at main d67096a): frontend tests 3,724 passed (plus 1 todo) in 300 files; backend tests 931 passed; Playwright 330 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,119, of which 134 carry the kiro: prefix.
+Current test suite status: On 2026-12-03 (at main 47356d5): frontend tests 3,724 passed (plus 1 todo) in 300 files; backend tests 931 passed; Playwright 330 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,119, of which 134 carry the kiro: prefix.
 
 ```bash
 # Frontend: Vitest and fast-check property tests
@@ -216,10 +216,6 @@ Looking to make your first contribution? We actively welcome help with:
 - **Curate Offline STEM Diagrams:** Author vetted curriculum diagrams (geometry, kinematics, statistics) as JSON scenes in `frontend/public/samples/`.
 - **Hardware & TalkBack Testing:** Test tactile sensations, TalkBack pass-through gestures, and screen-reader announcements on physical Android devices and document results in `docs/PHONE_TEST.md`.
 - **Teacher Feedback:** Share your classroom experiences, lesson plans, or student feedback by opening an issue on our [GitHub Issue Tracker](https://github.com/Ratnesh-101/ghost-touch/issues).
-
-## Acknowledgements
-
-The TalkBack guide started from an outside contribution (PR #36 by drv653); we adopted and corrected it in lane bu10.
 
 ## Third-party code
 

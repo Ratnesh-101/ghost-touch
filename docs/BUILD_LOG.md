@@ -5187,7 +5187,7 @@ Format for each entry:
 - Files touched: `frontend/src/flow/introTypes.ts`, `frontend/src/flow/introMotion.ts`, `frontend/src/flow/intro.ts`, `frontend/src/components/start/WakeIntro.tsx`, `frontend/src/components/SpookyScene.tsx`, `frontend/src/styles/intro.css`, `frontend/tests/intro.test.ts`, `docs/handoffs/T104-report.md`, `docs/BUILD_LOG.md`.
 
 ## 2026-12-03 — Antigravity (planned by Claude Code, T107) — submission docs numbers and Kiro story
-- Reconciled requirement count (56 in `.kiro/specs/`), commit counts (1,098 total, 134 `kiro:` prefix), test counts (`3,581` passed + 1 todo in 277 frontend files, 931 backend, 270 passed / 2 skipped Playwright), SHA (`5e6aa0f`), and Kiro credits-out date (`2026-11-02`) across `README.md`, `docs/KIRO_WRITEUP.md`, and `submissions/devpost_description.md`.
+- Reconciled requirement count (56 in `.kiro/specs/`), commit counts (1,098 total, 134 `kiro:` prefix), test counts (`3,581` passed + 1 todo in 277 frontend files, 931 backend, 270 passed / 2 skipped Playwright), SHA (`b065a79`), and Kiro credits-out date (`2026-11-02`) across `README.md`, `docs/KIRO_WRITEUP.md`, and `submissions/devpost_description.md`.
 - Added P83 (Requirement 22.14, saved-diagram write order) as the lead "property caught a real bug" story in `docs/KIRO_WRITEUP.md` and `submissions/devpost_description.md`, clarified Requirement 25 / P86 as spec-first (bug found by owner's S24+ video), added plain "Who built what" sections, and softened Devpost's Ask voice claim.
 - Left all 8 owner-only placeholders (6 in `submissions/devpost_description.md`, 2 `[OWNER: ...]` in `docs/KIRO_WRITEUP.md`) untouched.
 - Files touched: `README.md`, `docs/KIRO_WRITEUP.md`, `submissions/devpost_description.md`, `docs/BUILD_LOG.md`, `docs/handoffs/T107-report.md`.
@@ -5235,3 +5235,7 @@ Format for each entry:
 ## 2026-12-04: Commit authorship corrected
 **Tools:** Claude Code, at the owner's request.
 The owner's Mac had no Git identity, so commits from 2 to 4 December were recorded under the Mac's automatic account name and an address linked to no GitHub account. They were re-authored to the owner's usual name and email, the Mac's username was removed from file paths in `docs/`, and `main` was force-pushed. App code is unchanged; commit hashes from 2 December on changed. Other authors (an outside contributor, Kiro, dependabot) were left as they were. Hashes cited in the documents were updated.
+
+## 2026-12-04: Two 11 November commits re-authored
+**Tools:** Claude Code, at the owner's request.
+The owner states that they did the work in two 11 November commits themselves, on a colleague's laptop. Those commits were re-authored to the owner, the outside-contribution credit lines were removed, 346 commits received new ids, cited ids were updated, and `main` was force-pushed. File contents were unchanged by the rewrite. The GitHub pull request pages and older log entries still show the original account.

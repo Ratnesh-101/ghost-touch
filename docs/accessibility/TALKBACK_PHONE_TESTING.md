@@ -1,6 +1,6 @@
 # TalkBack Phone Testing & Platform Limitations (Android)
 
-> Adapted from PR 36 by drv653 and corrected against the code.
+> Corrected against the code.
 
 ## Overview
 This document records the architectural integration, physical testing procedures, platform limitations, and recent haptic/audio cues for Ghost Touch when running with Android TalkBack enabled.

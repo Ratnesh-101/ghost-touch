@@ -1,7 +1,7 @@
 # T109 Report: two defects from the second judging round
 
 - **Date:** 2026-12-03
-- **HEAD SHA:** `5e6aa0f` (`git log --oneline -5`)
+- **HEAD SHA:** `b065a79` (`git log --oneline -5`)
 - **Tool:** Antigravity (planned by Claude Code, T109)
 - **Brief:** `docs/briefs/T109-judge-round2.md`
 
