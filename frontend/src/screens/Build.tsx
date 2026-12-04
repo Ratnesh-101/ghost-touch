@@ -22,7 +22,15 @@ import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type
 import type { DiagramScene } from '../core/scene';
 import { VIEW_INSET_PX } from '../core/geometry';
 import type { Drivers } from '../drivers';
-import { canFeel, canHandIn, describeWork, handInList, pinSpacingOk, pinsOf } from '../core/pegboard';
+import {
+  canFeel,
+  canHandIn,
+  describeWork,
+  gridToNorm,
+  handInList,
+  pinSpacingOk,
+  pinsOf,
+} from '../core/pegboard';
 import { joinAnnouncements } from '../flow/explore';
 import {
   buildStatusText,
@@ -38,12 +46,15 @@ import {
   type BuildSpeech,
 } from '../flow/build';
 import { getLang, LANG_BCP47, t, tf } from '../i18n';
+import { BackChevron } from '../components/BackChevron';
+import { Logo } from '../components/Logo';
 import { StatusText } from '../components/StatusText';
 import { copyToClipboard, getShareOrigin } from '../drivers/clipboard';
 import { encodeShare, shareUrl, ShareError, type ShareErrorCode } from '../share';
 import { shareErrorMessage } from './ShareError';
 import { Explore } from './Explore';
 import '../styles/build.css';
+import '../styles/topbar.css';
 
 export interface BuildProps {
   drivers: Drivers;
@@ -51,6 +62,12 @@ export interface BuildProps {
   onDirtyChange?: (dirty: boolean) => void;
   onFeelChange?: (feel: boolean) => void;
   onRegisterBackToForm?: (backToForm: () => void) => void;
+}
+
+const PREVIEW_PAD = 10;
+
+function toPreviewCoord(norm: number): number {
+  return PREVIEW_PAD + norm * (100 - 2 * PREVIEW_PAD);
 }
 
 function buildAnnounced(scene: DiagramScene): string {
@@ -106,6 +123,8 @@ export function Build({
   const pinCount = pins.length;
   const segmentCount = scene.segments?.length ?? 0;
   const hasPins = canFeel(scene);
+  const pointById = new Map((scene.points ?? []).map((p) => [p.id, p]));
+  const cursorNorm = gridToNorm({ gx: sliders.x, gy: sliders.y });
 
   useEffect(() => {
     onDirtyChange?.(pinCount > 0);
@@ -296,14 +315,16 @@ export function Build({
         </div>
       ) : (
         <main className="gt-build__form">
-          <header className="gt-build__header">
-            <h1 className="gt-build__title" tabIndex={-1} ref={headingRef}>{t('build.title')}</h1>
+          <header className="gt-build__header gt-topbar">
+            <Logo variant="mark" decorative height={32} className="gt-topbar__logo" />
+            <h1 className="gt-build__title gt-topbar__title" tabIndex={-1} ref={headingRef}>{t('build.title')}</h1>
             <button
               type="button"
-              className="gt-control gt-build__button"
+              className="gt-control gt-build__button gt-topbar__back"
               onClick={onBack}
               aria-label={t('common.back')}
             >
+              <BackChevron />
               {t('common.back')}
             </button>
           </header>
@@ -311,6 +332,64 @@ export function Build({
           <StatusText className="gt-build__status" spoken={drivers.speech.canSpeak}>
             {buildStatusText(scene, lastSpeech)}
           </StatusText>
+
+          <svg
+            className="gt-build__preview"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {typeof scene.axes?.x_axis_y === 'number' && (
+              <line
+                className="gt-build__preview-axis"
+                x1={PREVIEW_PAD}
+                y1={toPreviewCoord(scene.axes.x_axis_y)}
+                x2={100 - PREVIEW_PAD}
+                y2={toPreviewCoord(scene.axes.x_axis_y)}
+              />
+            )}
+            {typeof scene.axes?.y_axis_x === 'number' && (
+              <line
+                className="gt-build__preview-axis"
+                x1={toPreviewCoord(scene.axes.y_axis_x)}
+                y1={PREVIEW_PAD}
+                x2={toPreviewCoord(scene.axes.y_axis_x)}
+                y2={100 - PREVIEW_PAD}
+              />
+            )}
+            {(scene.segments ?? []).map((seg) => {
+              const pa = pointById.get(seg.a);
+              const pb = pointById.get(seg.b);
+              if (!pa || !pb) return null;
+              return (
+                <line
+                  key={seg.id}
+                  className="gt-build__preview-segment"
+                  x1={toPreviewCoord(pa.x)}
+                  y1={toPreviewCoord(pa.y)}
+                  x2={toPreviewCoord(pb.x)}
+                  y2={toPreviewCoord(pb.y)}
+                />
+              );
+            })}
+            {(scene.points ?? []).map((pt) => (
+              <circle
+                key={pt.id}
+                className="gt-build__preview-point"
+                cx={toPreviewCoord(pt.x)}
+                cy={toPreviewCoord(pt.y)}
+                r={3}
+              />
+            ))}
+            <circle
+              className="gt-build__preview-cursor"
+              cx={toPreviewCoord(cursorNorm.x)}
+              cy={toPreviewCoord(cursorNorm.y)}
+              r={5.5}
+              fill="none"
+            />
+          </svg>
 
           <div className="gt-build__sliders">
             <div className="gt-build__slider-group">

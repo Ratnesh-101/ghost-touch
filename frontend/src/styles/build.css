@@ -11,7 +11,6 @@
   width: 100%;
   min-height: 100dvh;
   box-sizing: border-box;
-  background-color: var(--gt-bg, #0b0e0c);
   color: var(--gt-text, #eafff5);
   font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -61,6 +60,47 @@
   font-size: 0.95rem;
   color: var(--gt-bone, #ded6c4);
   line-height: 1.4;
+}
+
+.gt-build__preview {
+  display: block;
+  width: 100%;
+  height: 30vh;
+  max-height: 220px;
+  min-height: 120px;
+  flex-shrink: 1;
+  background-color: var(--gt-surface-card, #121814);
+  border: 1px solid var(--gt-border, rgba(57, 255, 136, 0.22));
+  border-radius: 12px;
+  box-shadow:
+    var(--gt-shadow-card, 0 6px 24px rgba(0, 0, 0, 0.6)),
+    0 0 14px var(--gt-green-subtle, rgba(57, 255, 136, 0.08));
+  box-sizing: border-box;
+}
+
+.gt-build__preview-axis {
+  stroke: var(--gt-border-subtle, #233028);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.gt-build__preview-segment {
+  stroke: var(--gt-line, #39ff88);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--gt-green-glow, rgba(57, 255, 136, 0.35)));
+}
+
+.gt-build__preview-point {
+  fill: var(--gt-line, #39ff88);
+  filter: drop-shadow(0 0 3px var(--gt-green-glow, rgba(57, 255, 136, 0.35)));
+}
+
+.gt-build__preview-cursor {
+  fill: none;
+  stroke: var(--gt-line, #39ff88);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 4px var(--gt-green-glow, rgba(57, 255, 136, 0.35)));
 }
 
 .gt-build__sliders {

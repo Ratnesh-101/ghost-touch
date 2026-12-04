@@ -31,13 +31,17 @@ import {
   TEACH_HASH,
 } from './drivers/hashRoute';
 import {
+  leaveBuildEntry,
+  leaveCaptureEntry,
   leaveCorrectEntry,
   leaveSavedEntry,
+  onCaptureBack,
   onCorrectBack,
   onSavedBack,
+  pushCaptureEntry,
   pushCorrectEntry,
   pushSavedEntry,
-  replaceSavedEntry,
+  replaceSavedEntryWithExplore,
 } from './drivers/navigation';
 import { withAskBoxNext } from './flow/host';
 import { capturePrompt } from './flow/start';
@@ -553,6 +557,14 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   }, [hash, drivers, currentLang]);
 
   useEffect(() => {
+    if (view.screen === 'capture') {
+      pushCaptureEntry();
+      return onCaptureBack(() => {
+        const step = leaveByBack('capture', { dirty: false, fromShare: false });
+        drivers.speech.speak(t(step.announceKey), LANG_BCP47[getLang()]);
+        setView({ screen: 'start' });
+      });
+    }
     if (view.screen === 'saved') {
       return onSavedBack(() => {
         const announced = t('host.capture.next');
@@ -654,6 +666,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   }, [drivers]);
 
   const handleReplayIntro = useCallback((): void => {
+    leaveCaptureEntry();
     setView({ screen: 'start', startInIntro: true });
   }, []);
 
@@ -842,6 +855,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     }
     buildDirty.current = false;
     buildFeel.current = false;
+    leaveBuildEntry();
     const announced = t(step.announceKey);
     drivers.speech.speak(announced, LANG_BCP47[currentLang]);
     setView({ screen: 'capture', announced });
@@ -898,7 +912,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   };
 
   const handleSavedOpen = (scene: DiagramScene, title: string, id?: string): void => {
-    replaceSavedEntry();
+    replaceSavedEntryWithExplore();
     updatePhotoUrl(null);
     lastExploreScene.current = scene;
     lastSavedDiagramId.current = id ?? null;
