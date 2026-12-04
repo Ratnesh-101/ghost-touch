@@ -9,13 +9,13 @@ An audit said a failed save could lose a saved diagram "because the delete succe
 Second example, spec first but not caught by a property: the canvas that grew on a Galaxy S24+ (Requirement 25, P86). The owner's phone video found it. Kiro wrote the requirement and properties before the fix, and P86 now guards it (section 1B).
 
 ## Who built what, plainly
-- **Kiro:** the spec (56 requirements, properties to P208, tasks to 97), steering, 6 of the 9 hooks (`regenerate-scene-types`, `review-builder-handoff`, `run-tests-on-core-save`, `prop-tests-on-save`, `review-on-stop`, `verify-tests-on-save`; Antigravity wrote 3: `css-guard-on-save`, `a11y-on-save`, `pre-commit-build-log`), most of `frontend/src/core` and most property tests, plus some fixes and wiring (P83, the canvas, Ghost Host). 134 of 1,109 commits carry the `kiro:` prefix. Its credits ran out on 2026-11-02; it returned on 7 Nov for the spec-driven rebuild.
+- **Kiro:** the spec (56 requirements, properties to P208, tasks to 97), steering, 6 of the 9 hooks (`regenerate-scene-types`, `review-builder-handoff`, `run-tests-on-core-save`, `prop-tests-on-save`, `review-on-stop`, `verify-tests-on-save`; Antigravity wrote 3: `css-guard-on-save`, `a11y-on-save`, `pre-commit-build-log`), most of `frontend/src/core` and most property tests, plus some fixes and wiring (P83, the canvas, Ghost Host). 134 of 1,111 commits carry the `kiro:` prefix. Its credits ran out on 2026-11-02; it returned on 7 Nov for the spec-driven rebuild.
 - **Antigravity:** most screens, the browser drivers, the Lab redesign, the backend vision pipeline, Raw Mode and Ask, the saved-diagram core (P14/P15) and Spec Ghost.
 - **Claude Code:** briefs, reviews, verification and some direct fixes. It also wrote backend properties P40-P42 and P45-P46 and Requirement 57 (a brief, not in `.kiro/`).
 
 **The unusual story:** Kiro wrote the specification and most modules in `frontend/src/core` and most property tests (exceptions are listed in the table below and in "Late changes"); other agents may not edit Kiro's files without the owner's say-so (`AGENTS.md` rule 1). Kiro did not build most of the screens. Kiro was the *specifier and judge* of other agents. It wrote the requirements, design properties and test-first oracles; faster builders (Antigravity, "agy", supervised by Claude Code) had to turn those tests green.
 
-On 2026-12-03 (at main ad80e6c): frontend tests 3,696 passed (plus 1 todo) in 297 files; backend tests 931 passed; Playwright 318 passed, 2 skipped; requirements 56; properties numbered to P208; tasks numbered to 97; commits 1,109, of which 134 carry the kiro: prefix. Older figures further down are dated snapshots.
+On 2026-12-03 (at main 466fd64): frontend tests 3,706 passed (plus 1 todo) in 298 files; backend tests 931 passed; Playwright 330 passed, 2 skipped; requirements 56; properties numbered to P208; tasks numbered to 97; commits 1,111, of which 134 carry the kiro: prefix. Older figures further down are dated snapshots.
 
 | Area | Kiro | Antigravity (agy) | Claude Code |
 |---|---|---|---|
@@ -23,7 +23,7 @@ On 2026-12-03 (at main ad80e6c): frontend tests 3,696 passed (plus 1 todo) in 29
 | Pure core | haptic engine, geometry, hit test, pitch, validator, Ghostwriter and delete edits | saved-diagram core and tests (P14/P15), Teacher Correct, Spec Ghost module (P47-P50) | backend properties P40-P42, P45-P46 |
 | App and backend | round-2 backend fixes, Explore canvas fix | Lab redesign, screens, drivers, vision providers, Raw Mode, Ask, Ghostwriter UI | supervision, gating, reviews |
 
-Basis: `docs/BUILD_LOG.md` (each entry names its tool), `docs/reviews/`, `git log`. Git authorship does not separate the tools: of 1,109 commits (2026-12-03), 134 carry the `kiro:` prefix. The Lab redesign, most screens and the backend vision pipeline were **not** built by Kiro; BUILD_LOG says agents took over when Kiro's credits ran out (2026-11-02, BUILD_LOG).
+Basis: `docs/BUILD_LOG.md` (each entry names its tool), `docs/reviews/`, `git log`. Git authorship does not separate the tools: of 1,111 commits (2026-12-03), 134 carry the `kiro:` prefix. The Lab redesign, most screens and the backend vision pipeline were **not** built by Kiro; BUILD_LOG says agents took over when Kiro's credits ran out (2026-11-02, BUILD_LOG).
 
 ## 1. Vibe coding
 
@@ -147,3 +147,4 @@ Full trace with file paths: `docs/kiro-evidence/t92-spec-first.md`.
 - **Usability rounds (2026-12-04):** also planned by Opus agents and built by Antigravity: the logo and header, system Back, the read-all sheet, the typed Ask box, bar and axis labels, a centre ring, and the fix for "Centre." being spoken over a bar. Not Kiro's work, and not yet tried on a phone.
 - **Stay on line and Guide (2026-12-04):** the owner found both did nothing on their phone. Planned by an Opus agent, built by Antigravity. Stay on line's hold changed from 200 ms to 60 ms and its reach from 24 px to 32 px in `core/sticky.ts`, and **Kiro's property test `tests/sticky.prop.test.ts` was edited by a non-Kiro tool** so its expected values match the new numbers (owner's decision). Guide my finger is now on by default (`VITE_FEATURE_GUIDE=0` turns it off). Neither has been confirmed on a phone. `.kiro/` is not updated.
 - **Logo to Home (2026-12-04):** the Explore logo became a button that returns to the capture screen. Not Kiro's work.
+- **Logo top left (2026-12-04):** the brand logo sits at the top left on every screen after Start and goes home (decorative on Capture and Saved). Planned by Opus agents, built by Antigravity.

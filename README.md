@@ -125,7 +125,7 @@ ghost-touch/
 
 ## Built with Kiro, Antigravity and Claude Code
 
-Ghost Touch was built collaboratively using three agent tools. Git log history shows 1,109 commits (of which 134 carry the kiro: prefix) authored under the repository owner's identity, so commit authorship does not reflect individual tool contributions. See [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md), [docs/kiro-evidence/round2.md](docs/kiro-evidence/round2.md), and [docs/BUILD_LOG.md](docs/BUILD_LOG.md) for complete verifiable evidence.
+Ghost Touch was built collaboratively using three agent tools. Git log history shows 1,111 commits (of which 134 carry the kiro: prefix) authored under the repository owner's identity, so commit authorship does not reflect individual tool contributions. See [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md), [docs/kiro-evidence/round2.md](docs/kiro-evidence/round2.md), and [docs/BUILD_LOG.md](docs/BUILD_LOG.md) for complete verifiable evidence.
 
 | Tool | Role & Contributions | Evidence / Key Files |
 |---|---|---|
@@ -169,7 +169,7 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 
 ## Tests
 
-Current test suite status: On 2026-12-03 (at main ad80e6c): frontend tests 3,696 passed (plus 1 todo) in 297 files; backend tests 931 passed; Playwright 318 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,109, of which 134 carry the kiro: prefix.
+Current test suite status: On 2026-12-03 (at main 466fd64): frontend tests 3,706 passed (plus 1 todo) in 298 files; backend tests 931 passed; Playwright 330 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,111, of which 134 carry the kiro: prefix.
 
 ```bash
 # Frontend: Vitest and fast-check property tests
