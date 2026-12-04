@@ -37,12 +37,15 @@ export {
   guideStep,
 } from './machine';
 
-export type { SemanticName } from './semantic';
+export type { SemanticName, LandmarkAction, LandmarkCommand, LandmarkStep } from './semantic';
 
 export {
   SEMANTIC_NAMES,
   normalizeSemanticInput,
   matchSemanticPhrase,
   resolveSemantic,
+  matchLandmarkCommand,
+  resolveLandmarkStep,
+  landmarkCountSpeech,
 } from './semantic';
 

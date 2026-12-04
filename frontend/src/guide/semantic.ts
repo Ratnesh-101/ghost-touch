@@ -9,7 +9,8 @@
  */
 
 import type { DiagramScene } from '../types/scene.gen';
-import { t } from '../i18n';
+import { t, tf } from '../i18n';
+import { findLandmarks, nextLandmark, type Landmark, type LandmarkKind } from '../core/landmarks';
 import { resolveTarget, type ResolvedTarget } from './geometry';
 
 export type SemanticName =
@@ -611,4 +612,128 @@ export function resolveSemantic(
   } catch {
     return null;
   }
+}
+
+// ---------------------------------------------------------------------------
+// Graph landmarks: "next peak", "previous trough", "next zero", "how many peaks"
+// ---------------------------------------------------------------------------
+
+export type LandmarkAction = 'next' | 'previous' | 'count';
+
+export interface LandmarkCommand {
+  action: LandmarkAction;
+  kind: LandmarkKind;
+}
+
+const LANDMARK_PHRASES: ReadonlyArray<readonly [LandmarkAction, LandmarkKind, readonly string[]]> = [
+  ['next', 'peak', [
+    'next peak', 'next maximum', 'next high point',
+    'अगला शिखर', 'अगले शिखर', 'अगला अधिकतम',
+    'આગલું શિખર', 'આગળનું શિખર', 'આગલા શિખર',
+  ]],
+  ['previous', 'peak', [
+    'previous peak', 'previous maximum', 'previous high point',
+    'पिछला शिखर', 'पिछले शिखर', 'पिछला अधिकतम',
+    'પાછલું શિખર', 'પાછલા શિખર',
+  ]],
+  ['next', 'trough', [
+    'next trough', 'next minimum', 'next low point', 'next valley',
+    'अगला गर्त', 'अगले गर्त', 'अगला न्यूनतम',
+    'આગલો ગર્ત', 'આગળનો ગર્ત', 'આગલા ગર્ત',
+  ]],
+  ['previous', 'trough', [
+    'previous trough', 'previous minimum', 'previous low point', 'previous valley',
+    'पिछला गर्त', 'पिछले गर्त', 'पिछला न्यूनतम',
+    'પાછલો ગર્ત', 'પાછલા ગર્ત',
+  ]],
+  ['next', 'zero', [
+    'next zero', 'next zero crossing', 'next crossing', 'next root', 'next x intercept', 'next xintercept',
+    'अगला शून्य', 'अगले शून्य', 'अगला शून्य बिंदु',
+    'આગલું શૂન્ય', 'આગળનું શૂન્ય', 'આગલા શૂન્ય',
+  ]],
+  ['previous', 'zero', [
+    'previous zero', 'previous zero crossing', 'previous crossing', 'previous root',
+    'previous x intercept', 'previous xintercept',
+    'पिछला शून्य', 'पिछले शून्य',
+    'પાછલું શૂન્ય', 'પાછલા શૂન્ય',
+  ]],
+  ['count', 'peak', [
+    'how many peaks', 'how many peaks are there', 'count peaks', 'count the peaks', 'number of peaks',
+    'how many maxima',
+    'कितने शिखर', 'कितने शिखर हैं', 'शिखर कितने हैं',
+    'કેટલા શિખર', 'કેટલા શિખર છે', 'શિખર કેટલા છે',
+  ]],
+  ['count', 'trough', [
+    'how many troughs', 'how many troughs are there', 'count troughs', 'count the troughs',
+    'number of troughs', 'how many minima', 'how many valleys',
+    'कितने गर्त', 'कितने गर्त हैं', 'गर्त कितने हैं',
+    'કેટલા ગર્ત', 'કેટલા ગર્ત છે', 'ગર્ત કેટલા છે',
+  ]],
+  ['count', 'zero', [
+    'how many zeros', 'how many zeros are there', 'how many zero crossings', 'how many roots',
+    'count zeros', 'count the zeros', 'number of zeros', 'how many crossings',
+    'कितने शून्य', 'कितने शून्य हैं', 'शून्य कितने हैं',
+    'કેટલા શૂન્ય', 'કેટલા શૂન્ય છે', 'શૂન્ય કેટલા છે',
+  ]],
+];
+
+const LANDMARK_TABLE: ReadonlyMap<string, LandmarkCommand> = new Map(
+  LANDMARK_PHRASES.flatMap(([action, kind, phrases]) =>
+    phrases.map((p) => [normalizeSemanticInput(p), { action, kind }] as const),
+  ),
+);
+
+/**
+ * Match a whole landmark command phrase ("next peak", "how many zeros", "अगला शिखर", ...), also
+ * after a "go to / take me to" prefix or a Hindi / Gujarati "take me" suffix. Never matches a word
+ * inside a longer question, so questions still reach Ask.
+ */
+export function matchLandmarkCommand(input: string): LandmarkCommand | null {
+  if (typeof input !== 'string' || input === '') return null;
+  const norm = normalizeSemanticInput(input);
+  if (!norm) return null;
+  return LANDMARK_TABLE.get(norm) ?? LANDMARK_TABLE.get(stripCommandAffixes(norm)) ?? null;
+}
+
+export type LandmarkStep =
+  | { status: 'ok'; target: ResolvedTarget; landmark: Landmark; n: number; total: number; about: boolean }
+  | { status: 'none' | 'noMore' | 'noAxis' | 'notGraph' };
+
+/**
+ * The next (or previous) landmark of `kind` from the finger's x, as a Guide target labelled
+ * "peak 2 of 3" ("peak 2 of about 3" when the count is uncertain).
+ */
+export function resolveLandmarkStep(
+  scene: DiagramScene | null | undefined,
+  kind: LandmarkKind,
+  fromX: number | null,
+  direction: 'next' | 'previous',
+): LandmarkStep {
+  const lm = scene ? findLandmarks(scene) : null;
+  if (lm === null) return { status: 'notGraph' };
+  const list = kind === 'peak' ? lm.peaks : kind === 'trough' ? lm.troughs : lm.zeros;
+  if (list === null) return { status: 'noAxis' };
+  if (list.length === 0) return { status: 'none' };
+  const landmark = nextLandmark(list, fromX, direction);
+  if (landmark === null) return { status: 'noMore' };
+  const about = lm.lowConfidence[kind];
+  const n = list.indexOf(landmark) + 1;
+  const label = tf(about ? 'landmark.labelAbout' : 'landmark.label', {
+    kind: t(`landmark.kind.${kind}`),
+    n: String(n),
+    total: String(list.length),
+  });
+  return { status: 'ok', target: { x: landmark.x, y: landmark.y, label }, landmark, n, total: list.length, about };
+}
+
+/** The spoken count of landmarks of `kind`, or why there is none to count. */
+export function landmarkCountSpeech(scene: DiagramScene | null | undefined, kind: LandmarkKind): string {
+  const lm = scene ? findLandmarks(scene) : null;
+  if (lm === null) return t('landmark.notGraph');
+  const list = kind === 'peak' ? lm.peaks : kind === 'trough' ? lm.troughs : lm.zeros;
+  if (list === null) return t('landmark.noAxis');
+  if (list.length === 0) return t(`landmark.none.${kind}`);
+  const about = lm.lowConfidence[kind];
+  const form = list.length === 1 ? (about ? 'aboutOne' : 'one') : about ? 'aboutMany' : 'many';
+  return tf(`landmark.count.${kind}.${form}`, { n: String(list.length) });
 }

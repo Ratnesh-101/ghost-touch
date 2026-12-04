@@ -8,6 +8,7 @@
  * - "describe" (read scene name + facts)
  * - "help" (list commands)
  * - "faster" / "slower" / "normal speed" (speech rate setting)
+ * - "next peak" / "previous trough" / "next zero" / "how many peaks" (graph landmarks)
  *
  * All functions are pure and use scene data and geometry public exports only.
  */
@@ -21,6 +22,10 @@ import {
   resolveSemantic,
   matchSemanticPhrase,
   type SemanticName,
+  matchLandmarkCommand,
+  resolveLandmarkStep,
+  landmarkCountSpeech,
+  type LandmarkCommand,
 } from '../guide';
 import { directionOf, nearestElement, type NearestElement } from '../core/compass';
 import { DEFAULT_RADII, hitTest } from '../core/hitTest';
@@ -43,6 +48,7 @@ export type CommandType =
   | 'stop'
   | 'walk_start'
   | 'walk_next'
+  | 'landmark'
   | 'unknown';
 
 export interface ParsedCommand {
@@ -51,6 +57,7 @@ export interface ParsedCommand {
   readonly rateSetting?: SpeechRateSetting;
   readonly targetLabel?: string;
   readonly semanticTarget?: SemanticName;
+  readonly landmark?: LandmarkCommand;
 }
 
 export interface ExploreCommandContext {
@@ -301,6 +308,12 @@ export function parseExploreCommand(
   }
   if (walkCmd === 'next') {
     return { type: 'walk_next', raw: transcript };
+  }
+
+  // Graph landmarks work with Guide on (it leads the finger) or off (the place is spoken).
+  const landmark = matchLandmarkCommand(transcript);
+  if (landmark) {
+    return { type: 'landmark', landmark, raw: transcript };
   }
 
   const norm = normalizeInput(transcript);
@@ -792,6 +805,43 @@ export function executeExploreCommand(
       return {
         speech: t('guide.start').replace('{label}', resolved.label),
         guideTarget: resolved,
+        earcon: 'success',
+      };
+    }
+
+    case 'landmark': {
+      const lmCmd = cmd.landmark;
+      if (!lmCmd) {
+        return { speech: t('commands.unrecognized'), earcon: 'error' };
+      }
+      if (lmCmd.action === 'count') {
+        return { speech: landmarkCountSpeech(scene, lmCmd.kind), earcon: 'success' };
+      }
+      const step = resolveLandmarkStep(scene, lmCmd.kind, cursorNorm?.x ?? null, lmCmd.action);
+      if (step.status !== 'ok') {
+        const key =
+          step.status === 'noMore'
+            ? `landmark.noMore.${lmCmd.kind}`
+            : step.status === 'none'
+              ? `landmark.none.${lmCmd.kind}`
+              : step.status === 'noAxis'
+                ? 'landmark.noAxis'
+                : 'landmark.notGraph';
+        return { speech: t(key), earcon: 'error' };
+      }
+      // Moving the cursor there means a second "next peak" goes on to the one after.
+      const nextCursor = toScreen(step.target, view);
+      if (ctx.isGuideActive) {
+        return {
+          speech: t('guide.start').replace('{label}', step.target.label),
+          guideTarget: step.target,
+          nextCursor,
+          earcon: 'success',
+        };
+      }
+      return {
+        speech: tf('landmark.at', { label: step.target.label, pos: getCoarsePosition(step.target) }),
+        nextCursor,
         earcon: 'success',
       };
     }
