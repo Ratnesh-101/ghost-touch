@@ -233,31 +233,40 @@ describe('T124: Brand logo at the top left on every screen', () => {
     expect(settingsRule?.declarations['margin-left']).toBe('auto');
   });
 
-  it('3. Saved: header first child is the decorative logo (aria-hidden span, not a button: Back already goes to Capture), order logo -> h1 -> Back', async () => {
+  it('3. Saved: header first child is Home button with aria-hidden gt-logo-mark, clicks call onBack once, order logo -> h1 -> Back', async () => {
     const { drivers } = makeFakeDrivers();
+    const onBack = vi.fn();
     await act(async () => {
       root.render(
         <SavedDiagrams
           diagramStore={drivers.diagramStore}
           speech={drivers.speech}
           onOpen={vi.fn()}
-          onBack={vi.fn()}
+          onBack={onBack}
         />,
       );
     });
 
     const header = container.querySelector('header')!;
-    const first = header.firstElementChild as HTMLElement;
-    expect(first.tagName.toLowerCase()).toBe('span');
+    const first = header.firstElementChild as HTMLButtonElement;
+    expect(first.tagName.toLowerCase()).toBe('button');
     expect(first.classList.contains('gt-home-logo')).toBe(true);
-    expect(first.getAttribute('aria-hidden')).toBe('true');
-    expect(first.querySelector('[data-testid="gt-logo-mark"]')).not.toBeNull();
-    expect(header.querySelector('[data-testid="home-logo"]')).toBeNull();
+    expect(first.getAttribute('aria-label')).toBe(t('explore.home'));
+    expect(first.getAttribute('data-testid')).toBe('home-logo');
+
+    const svg = first.querySelector('[data-testid="gt-logo-mark"]')!;
+    expect(svg).not.toBeNull();
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
 
     const h1 = header.querySelector('h1')!;
     const backBtn = header.querySelector('.gt-topbar__back')!;
     expect(first.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(h1.compareDocumentPosition(backBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    act(() => {
+      first.click();
+    });
+    expect(onBack).toHaveBeenCalledTimes(1);
   });
 
   it('4. Build form: header first child is Home button with aria-hidden gt-logo-mark, clicks call onBack once, order logo -> h1 -> Back', () => {
