@@ -79,8 +79,10 @@
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
-  margin-left: auto;
 }
+
+/* T124: logo at the left, Settings pushed to the right. */
+.gt-explore .gt-toolbar .gt-settings-launcher__button { margin-left: auto; }
 
 .gt-control.gt-explore__home {
   padding: 0;

@@ -105,7 +105,7 @@ describe('Explore top bar brand mark (T111)', () => {
     expect(svgMarkup).not.toContain('<title');
   });
 
-  it('places the brand mark inside gt-toolbar after gt-settings-launcher__button and outside h1', () => {
+  it('places the brand mark inside gt-toolbar before gt-settings-launcher__button and outside h1', () => {
     const html = renderExplore();
     const toolbarIdx = html.indexOf('class="gt-toolbar"');
     const settingsIdx = html.indexOf('gt-settings-launcher__button');
@@ -114,9 +114,9 @@ describe('Explore top bar brand mark (T111)', () => {
     const h1End = html.indexOf('</h1>', h1Start);
 
     expect(toolbarIdx).toBeGreaterThan(-1);
-    expect(settingsIdx).toBeGreaterThan(toolbarIdx);
-    expect(markIdx).toBeGreaterThan(settingsIdx);
-    expect(h1Start).toBeGreaterThan(markIdx);
+    expect(markIdx).toBeGreaterThan(toolbarIdx);
+    expect(settingsIdx).toBeGreaterThan(markIdx);
+    expect(h1Start).toBeGreaterThan(settingsIdx);
     expect(h1End).toBeGreaterThan(h1Start);
 
     const h1Markup = html.slice(h1Start, h1End + '</h1>'.length);

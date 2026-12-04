@@ -476,11 +476,11 @@ html.gt-spooky .gt-spooky-frame__fog--bottom {
 }
 
 html.gt-spooky .gt-spooky-frame__web {
+  /* T125: top right (the path's own corner), so it never sits under the top-left logo (T112 A3). */
   top: 0;
-  left: 0;
+  right: 0;
   width: 64px;
   height: 64px;
-  transform: scaleX(-1);
   opacity: 0.6;
 }
 

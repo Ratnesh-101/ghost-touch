@@ -19,7 +19,7 @@
   width: 100%;
   margin: 0 auto;
   padding: var(--gt-space-xl, 24px) var(--gt-space-md, 16px) var(--gt-space-3xl, 48px);
-  padding-top: max(var(--gt-space-xl, 24px), env(safe-area-inset-top, 0px));
+  padding-top: max(var(--gt-space-sm, 12px), env(safe-area-inset-top, 0px));
   padding-right: max(var(--gt-space-md, 16px), env(safe-area-inset-right, 0px));
   padding-bottom: max(var(--gt-space-3xl, 48px), env(safe-area-inset-bottom, 0px));
   padding-left: max(var(--gt-space-md, 16px), env(safe-area-inset-left, 0px));

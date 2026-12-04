@@ -18,6 +18,8 @@
 
 .gt-build[data-mode="form"] {
   padding: 16px;
+  padding-top: max(var(--gt-space-sm, 12px), env(safe-area-inset-top, 0px));
+  padding-left: max(var(--gt-space-md, 16px), env(safe-area-inset-left, 0px));
 }
 
 .gt-build[data-mode="feel"] {

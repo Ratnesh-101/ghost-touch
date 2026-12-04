@@ -13,6 +13,20 @@
   pointer-events: none;
   filter: drop-shadow(0 0 6px var(--gt-green-glow));
 }
+/* T125: beat .gt-control (global.css) padding/border/background, as .gt-control.gt-explore__home does. */
+.gt-control.gt-home-logo {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+@media (forced-colors: active) {
+  .gt-topbar .gt-topbar__back {
+    border: 2px solid ButtonText;
+  }
+}
 
 .gt-topbar > h1,
 .gt-topbar .gt-topbar__title {
@@ -57,6 +71,40 @@
 
 .gt-topbar__chevron {
   flex: 0 0 auto;
+}
+
+/* T124: one brand mark, top left, same box on every screen. Fixed px so 200% font never grows it. */
+.gt-home-logo {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+button.gt-home-logo { cursor: pointer; touch-action: manipulation; }
+.gt-home-logo:focus-visible { outline: 3px solid var(--gt-focus); outline-offset: 2px; }
+.gt-home-logo__mark {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--gt-surface-card);
+  border: 1px solid var(--gt-green-dim);
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--gt-green-glow));
+}
+/* T125: beat .gt-control (global.css) padding/border/background, as .gt-control.gt-explore__home does. */
+.gt-control.gt-home-logo {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 @media (forced-colors: active) {
