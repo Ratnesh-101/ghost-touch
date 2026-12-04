@@ -1,8 +1,8 @@
 /**
- * Build-time feature flags for the two flagged features.
- * A flag is ON only when its env value is exactly "1"; unset means OFF.
- * Each feature is active only when the env flag AND the user's settings toggle are both on
- * (the settings toggle is handled by the feature's own lane).
+ * Build-time feature flags.
+ * Guide, Spooky, and Intro are ON by default (off only when their env value is "0").
+ * Share and Hunt are ON only when their env value is exactly "1"; unset means OFF.
+ * Feature-gated toggles are active only when the env flag AND the user's settings toggle are both on.
  */
 import { safeGet, safeRemove, safeSet } from '../drivers/storage';
 
@@ -34,8 +34,9 @@ export function _resetGuideSettingForTesting(): void {
   safeRemove(STORAGE_KEY_GUIDE);
 }
 
+/** Guide my finger: ON by default, off only when VITE_FEATURE_GUIDE is exactly "0". */
 export function isGuideEnvOn(): boolean {
-  return import.meta.env.VITE_FEATURE_GUIDE === '1';
+  return import.meta.env.VITE_FEATURE_GUIDE !== '0';
 }
 
 /** Ghost Hunt on Walk (Requirement 55): env only, no Settings switch. ON only when exactly "1". */

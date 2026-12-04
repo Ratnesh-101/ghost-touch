@@ -6,7 +6,7 @@
 ---
 
 ### (A) Before the Phone Test
-- [ ] **Vercel Feature Flags:** Verify `VITE_FEATURE_GUIDE=1` and `VITE_FEATURE_SHARE=1` are set in Vercel project environment variables (Production & Preview).
+- [ ] **Vercel Feature Flags:** `VITE_FEATURE_GUIDE` is ON by code default (set `0` only to disable); verify `VITE_FEATURE_SHARE=1` is set in Vercel project environment variables (Production & Preview).
 - [ ] **Render Environment Check:** Confirm vision provider keys (`GEMINI_API_KEY`, `OPENAI_API_KEY`) are active on the Render dashboard.
 - [ ] **Redeploy & Confirm Build:** Trigger a fresh Vercel deployment of `main` to serve the current build (creature theme, Guide, and Teacher Share).
 - [ ] **Backend Health Check:** Open `https://ghost-touch-api.onrender.com/api/v1/health` in Chrome; wait for HTTP 200 `{"ok":true}` to warm the container (~32–35 s cold start).

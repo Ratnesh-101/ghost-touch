@@ -97,11 +97,12 @@ describe('Guide UI Explore & LabSettings (Server/Node Markup & Flow)', () => {
     vi.unstubAllEnvs();
   });
 
-  describe('Feature Flag OFF: VITE_FEATURE_GUIDE unset or "0"', () => {
-    it('isGuideEnvOn() returns false and isGuideActive() returns false', () => {
+  describe('Feature Flag: VITE_FEATURE_GUIDE default ON, "0" disables', () => {
+    it('isGuideEnvOn() returns true when unset and false when "0"', () => {
       vi.stubEnv('VITE_FEATURE_GUIDE', '');
-      expect(isGuideEnvOn()).toBe(false);
+      expect(isGuideEnvOn()).toBe(true);
       expect(isGuideActive()).toBe(false);
+      expect(isGuideActive(true)).toBe(true);
 
       vi.stubEnv('VITE_FEATURE_GUIDE', '0');
       expect(isGuideEnvOn()).toBe(false);
