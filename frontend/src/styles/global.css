@@ -1810,3 +1810,14 @@ body {
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--gt-bg, #0b0e0c), 0 0 16px var(--gt-cyan-glow-strong, rgba(0, 240, 255, 0.8));
 }
+
+/* ==========================================================================
+   IN-APP CAMERA OVERLAY (T131)
+   ========================================================================== */
+.gt-camera { position: fixed; inset: 0; z-index: 1000; background: var(--gt-bg); display: flex; flex-direction: column; }
+.gt-camera__video { flex: 1; width: 100%; min-height: 0; object-fit: cover; }
+.gt-camera__controls { display: flex; flex-direction: column-reverse; gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.gt-camera__controls .gt-camera__take, .gt-camera__controls .gt-camera__cancel { flex: 0 0 auto; min-width: 48px; width: 100%; }
+/* Take picture is the large target; Cancel stays smaller so it is not hit by mistake. */
+.gt-camera__controls .gt-camera__take { height: 112px; min-height: 112px; }
+.gt-camera__controls .gt-camera__cancel { height: 56px; min-height: 56px; }

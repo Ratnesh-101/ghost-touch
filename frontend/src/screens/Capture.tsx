@@ -44,6 +44,8 @@ import type { DiagramScene } from '../core/scene';
 import type { Drivers, SpeechRateSetting } from '../drivers';
 import { ACCEPTED_IMAGE_TYPES, HEIC_IMAGE_TYPES, MAX_IMAGE_SIDE, prepareImage } from '../drivers/camera';
 import { setCaptureActive } from '../drivers/captureSession';
+import { isLiveCameraAvailable, type LiveCameraFailure } from '../drivers/liveCamera';
+import { InAppCamera } from '../components/InAppCamera';
 import { defaultPdfLoader, renderFirstPage } from '../drivers/pdf';
 import { processImageFile, type FileSource } from '../flow/capture';
 import { mapRawReason, type RawReason } from '../flow/navigation';
@@ -90,6 +92,8 @@ export function Capture({
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const useFileCameraRef = useRef(false); // after a getUserMedia failure, next Take photo uses the old input
   const takeButton = useRef<HTMLButtonElement>(null);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const photoInput = useRef<HTMLInputElement>(null);
@@ -195,6 +199,10 @@ export function Capture({
       handleCancel();
       return;
     }
+    await processFile(file, source);
+  };
+
+  const processFile = async (file: File, source: FileSource): Promise<void> => {
     if (busy || busyRef.current) {
       say(t('capture.busy'));
       return;
@@ -257,6 +265,42 @@ export function Capture({
       drivers.audio.playEarcon?.('error');
       takeButton.current?.focus();
     }
+  };
+
+  const openTakePhoto = (): void => {
+    if (busy || busyRef.current) {
+      say(t('capture.busy'));
+      return;
+    }
+    if (!useFileCameraRef.current && isLiveCameraAvailable()) {
+      void warmBackend();
+      setCameraOpen(true);
+      return;
+    }
+    openPicker(photoInput); // exactly today's behaviour
+  };
+
+  const closeCamera = (): void => {
+    setCameraOpen(false);
+    // focus back to Take photo after the overlay unmounts
+    setTimeout(() => takeButton.current?.focus(), 0);
+  };
+
+  const handleLiveCapture = (file: File): void => {
+    closeCamera();
+    setCaptureActive(true);
+    void processFile(file, 'camera');
+  };
+
+  const handleLiveCancel = (): void => {
+    closeCamera();
+    say(t('capture.cancelled'));
+  };
+
+  const handleLiveError = (why: LiveCameraFailure): void => {
+    useFileCameraRef.current = true;
+    closeCamera();
+    say(t(why === 'denied' ? 'camera.denied' : 'camera.failed'));
   };
 
   const handleSample = async (id: SampleId): Promise<void> => {
@@ -335,7 +379,7 @@ export function Capture({
         <AccessibleButton
           ref={takeButton}
           className="gt-capture__button gt-capture__button--primary"
-          onClick={() => openPicker(photoInput)}
+          onClick={openTakePhoto}
         >
           {t('capture.takePhoto')}
         </AccessibleButton>
@@ -385,6 +429,15 @@ export function Capture({
           ))}
         </div>
       </section>
+
+      {cameraOpen && (
+        <InAppCamera
+          onCapture={handleLiveCapture}
+          onCancel={handleLiveCancel}
+          onError={handleLiveError}
+          speak={say}
+        />
+      )}
 
       {/* Modal Lab Settings Sheet */}
       <LabSettings

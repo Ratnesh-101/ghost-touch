@@ -328,7 +328,7 @@ html.gt-spooky .gt-saved {
   position: relative;
 }
 
-html.gt-spooky .gt-capture > *:not(.gt-lab-settings):not(.gt-spooky-scene):not(.gt-spooky-ghost),
+html.gt-spooky .gt-capture > *:not(.gt-lab-settings):not(.gt-camera):not(.gt-spooky-scene):not(.gt-spooky-ghost),
 html.gt-spooky .gt-saved > *:not(.gt-spooky-scene) {
   position: relative;
   z-index: 1;

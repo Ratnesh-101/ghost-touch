@@ -738,6 +738,14 @@ const en: Record<string, string> = {
   'intro.label': 'Ghost Touch intro',
   'settings.replayIntro': 'Replay intro',
   'settings.replayIntro.hint': 'Hear and feel the short introduction again.',
+  // In-app camera (T131)
+  'camera.title': 'Camera',
+  'camera.open': 'Camera open. Hold the phone above the diagram, then press Take picture at the bottom of the screen. Cancel is just above it.',
+  'camera.take': 'Take picture',
+  'camera.cancel': 'Cancel',
+  'camera.notReady': 'The camera is still starting. Try again in a moment.',
+  'camera.denied': 'Camera permission was blocked. Press Take photo again to use the phone camera app instead.',
+  'camera.failed': 'The camera could not start. Press Take photo again to use the phone camera app instead.',
 };
 
 // TODO-REVIEW: machine-translated strings for Hindi
@@ -1416,6 +1424,14 @@ const hi: Record<string, string> = {
   'intro.label': 'घोस्ट टच परिचय',
   'settings.replayIntro': 'परिचय फिर से चलाएं',
   'settings.replayIntro.hint': 'संक्षिप्त परिचय फिर से सुनें और महसूस करें।',
+  // In-app camera (T131)
+  'camera.title': 'कैमरा',
+  'camera.open': 'कैमरा खुला है। फ़ोन को चित्र के ऊपर रखें, फिर स्क्रीन के नीचे तस्वीर लें दबाएं। रद्द करें उसके ठीक ऊपर है।',
+  'camera.take': 'तस्वीर लें',
+  'camera.cancel': 'रद्द करें',
+  'camera.notReady': 'कैमरा अभी शुरू हो रहा है। थोड़ी देर में फिर कोशिश करें।',
+  'camera.denied': 'कैमरे की अनुमति रोकी गई। फ़ोन का कैमरा ऐप इस्तेमाल करने के लिए फोटो लें फिर से दबाएं।',
+  'camera.failed': 'कैमरा शुरू नहीं हो सका। फ़ोन का कैमरा ऐप इस्तेमाल करने के लिए फोटो लें फिर से दबाएं।',
 };
 
 // TODO-REVIEW: machine-translated strings for Gujarati
@@ -2095,6 +2111,14 @@ const gu: Record<string, string> = {
   'intro.label': 'ગોસ્ટ ટચ પરિચય',
   'settings.replayIntro': 'પરિચય ફરીથી ચલાવો',
   'settings.replayIntro.hint': 'ટૂંકો પરિચય ફરીથી સાંભળો અને અનુભવો.',
+  // In-app camera (T131)
+  'camera.title': 'કેમેરા',
+  'camera.open': 'કેમેરા ખુલ્લો છે. ફોનને આકૃતિની ઉપર રાખો, પછી સ્ક્રીનના નીચે તસવીર લો દબાવો. રદ કરો તેની બરાબર ઉપર છે.',
+  'camera.take': 'તસવીર લો',
+  'camera.cancel': 'રદ કરો',
+  'camera.notReady': 'કેમેરા હજી શરૂ થઈ રહ્યો છે. થોડી વારમાં ફરી પ્રયાસ કરો.',
+  'camera.denied': 'કેમેરાની પરવાનગી અવરોધિત છે. ફોનની કેમેરા એપ વાપરવા માટે ફરીથી ફોટો લો દબાવો.',
+  'camera.failed': 'કેમેરા શરૂ થઈ શક્યો નહીં. ફોનની કેમેરા એપ વાપરવા માટે ફરીથી ફોટો લો દબાવો.',
 };
 
 /**

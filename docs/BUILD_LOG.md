@@ -5239,3 +5239,8 @@ The owner's Mac had no Git identity, so commits from 2 to 4 December were record
 ## 2026-12-04: Two 11 November commits re-authored
 **Tools:** Claude Code, at the owner's request.
 The owner states that they did the work in two 11 November commits themselves, on a colleague's laptop. Those commits were re-authored to the owner, the outside-contribution credit lines were removed, 346 commits received new ids, cited ids were updated, and `main` was force-pushed. File contents were unchanged by the rewrite. The GitHub pull request pages and older log entries still show the original account.
+
+## 2026-12-05: In-app camera (T131)
+**Tools:** an Opus agent planned, Antigravity built, Claude Code reviewed and fixed a colour token, a style override, button sizes and one test. Not Kiro's work.
+**Why:** Android closed the page while the separate camera app was open. "Take photo" now opens a camera inside the page; if the camera is refused, the next tap uses the camera app as before. `VITE_FEATURE_CAMERA=0` turns it off.
+**Verified:** unit and browser tests, and a simulated camera in Chromium. Not yet tried on a phone.
