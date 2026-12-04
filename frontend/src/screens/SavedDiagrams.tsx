@@ -22,10 +22,14 @@ import { joinAnnouncements } from '../flow/explore';
 import type { DiagramStore } from '../drivers/diagramStore';
 import type { SpeechDriver } from '../drivers/speech';
 import { AccessibleButton } from '../components/AccessibleButton';
+import { BackChevron } from '../components/BackChevron';
+import { Logo } from '../components/Logo';
 import { Mascot } from '../components/Mascot';
+import { SpookyScene } from '../components/SpookyScene';
 import { StatusText } from '../components/StatusText';
 import { getLang, LANG_BCP47, subscribeLang, t, type Lang } from '../i18n';
 import '../styles/saved.css';
+import '../styles/topbar.css';
 
 export interface SavedDiagramsProps {
   diagramStore: DiagramStore;
@@ -162,13 +166,16 @@ export function SavedDiagrams({
 
   return (
     <main className="gt-saved">
-      <header className="gt-saved__header">
+      <SpookyScene />
+      <header className="gt-saved__header gt-topbar">
+        <Logo variant="mark" decorative height={32} className="gt-topbar__logo" />
         <h1 className="gt-saved__heading" tabIndex={-1} ref={headingRef}>{t('saved.heading')}</h1>
         <AccessibleButton
-          className="gt-saved__back gt-control"
+          className="gt-saved__back gt-control gt-topbar__back"
           aria-label={t('saved.back')}
           onClick={onBack}
         >
+          <BackChevron />
           {t('saved.back')}
         </AccessibleButton>
       </header>

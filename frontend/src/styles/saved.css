@@ -26,7 +26,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   box-sizing: border-box;
-  background-color: var(--gt-bg, #0b0e0c);
   color: var(--gt-text, #eafff5);
 }
 
@@ -113,6 +112,14 @@
   border: 1px dashed var(--gt-bone, var(--gt-border-subtle, #30363d));
   border-radius: var(--gt-radius-lg, 16px);
   box-sizing: border-box;
+}
+
+html.gt-spooky .gt-saved__empty-state {
+  border: 2px dashed var(--gt-copper, #c88a4b);
+  box-shadow:
+    var(--gt-shadow-card, 0 6px 24px rgba(0, 0, 0, 0.6)),
+    0 0 24px var(--gt-green-subtle, rgba(57, 255, 136, 0.12)),
+    inset 0 0 20px var(--gt-green-subtle, rgba(57, 255, 136, 0.08));
 }
 
 .gt-saved__mascot {

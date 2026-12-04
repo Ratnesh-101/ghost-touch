@@ -1,0 +1,66 @@
+/* T113: one top bar for Saved and Build. Logo, title, then Back (DOM order = visual order). */
+.gt-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gt-space-sm, 12px);
+}
+
+.gt-topbar .gt-topbar__logo {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--gt-green-glow));
+}
+
+.gt-topbar > h1,
+.gt-topbar .gt-topbar__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--gt-line);
+  text-shadow: 0 0 14px var(--gt-green-glow);
+}
+
+/* Same skin as the Explore Back (global.css .gt-explore__back), compact width. */
+.gt-topbar .gt-topbar__back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--gt-target, 48px);
+  min-height: var(--gt-target, 48px);
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: var(--gt-text-base, 1rem);
+  font-weight: 700;
+  border-radius: var(--gt-radius-lg);
+  border: 2px solid var(--gt-border-subtle);
+  background: var(--gt-surface);
+  color: var(--gt-text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gt-topbar .gt-topbar__back:hover {
+  border-color: var(--gt-line);
+  background: var(--gt-surface-hover);
+}
+
+.gt-topbar .gt-topbar__back:focus-visible {
+  outline: 3px solid var(--gt-focus);
+  outline-offset: 2px;
+}
+
+.gt-topbar__chevron {
+  flex: 0 0 auto;
+}
+
+@media (forced-colors: active) {
+  .gt-topbar .gt-topbar__back {
+    border: 2px solid ButtonText;
+  }
+}

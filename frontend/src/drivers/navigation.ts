@@ -17,11 +17,17 @@ export interface NavigationDriver {
   leaveCorrectEntry(): void;
   onCorrectBack(handler: () => void): () => void;
   replaceSavedEntry(): void;
+  pushCaptureEntry(): void;
+  leaveCaptureEntry(): void;
+  onCaptureBack(handler: () => void): () => void;
+  replaceSavedEntryWithExplore(): void;
+  leaveBuildEntry(): void;
 }
 
 let explorePushed = false;
 let savedPushed = false;
 let correctPushed = false;
+let capturePushed = false;
 
 let suppressNextPop = false;
 let suppressTimer: ReturnType<typeof setTimeout> | null = null;
@@ -219,6 +225,72 @@ export function onCorrectBack(handler: () => void): () => void {
   };
 }
 
+/** Pushes `{ screen: 'capture' }` so system Back on Capture returns to Start (T113). StrictMode-safe. */
+export function pushCaptureEntry(): void {
+  if (typeof window !== 'undefined' && window.history) {
+    if (capturePushed || window.history.state?.screen === 'capture') {
+      capturePushed = true;
+      return;
+    }
+    window.history.pushState({ screen: 'capture' }, '', window.location.href);
+    capturePushed = true;
+  }
+}
+
+/** Pops the capture entry when Capture is left for Start by an on-screen action (Replay intro). */
+export function leaveCaptureEntry(): void {
+  if (typeof window !== 'undefined' && window.history) {
+    if (capturePushed && window.history.state?.screen === 'capture') {
+      armSuppression();
+      window.history.back();
+    }
+    capturePushed = false;
+  }
+}
+
+/**
+ * System / TalkBack Back while on Capture. Ignores: our own suppressed pops, hash navigations
+ * (`#/teach`, `#s=`, `#/debug` fire popstate in Chrome; App's hash effect owns them), and
+ * forward moves into another screen's entry.
+ */
+export function onCaptureBack(handler: () => void): () => void {
+  if (typeof window === 'undefined') return () => undefined;
+  const listener = (event: PopStateEvent): void => {
+    if (suppressNextPop) {
+      clearSuppression();
+      return;
+    }
+    const hash = window.location?.hash ?? '';
+    if (hash !== '' && hash !== '#') return;
+    const screen = event.state?.screen;
+    if (typeof screen === 'string' && screen !== 'capture') return;
+    capturePushed = false;
+    handler();
+  };
+  window.addEventListener('popstate', listener);
+  return () => window.removeEventListener('popstate', listener);
+}
+
+/**
+ * Opening a diagram from Saved: turn the saved entry into the Explore entry, so the stack stays
+ * [launch, capture, explore] with no duplicate capture entry. Explore's pushExploreEntry sees
+ * state 'explore' and does not push again. (replaceSavedEntry is kept for its existing tests.)
+ */
+export function replaceSavedEntryWithExplore(): void {
+  if (typeof window !== 'undefined' && window.history) {
+    savedPushed = false;
+    window.history.replaceState({ screen: 'explore' }, '', window.location.href);
+  }
+}
+
+/** Pops the Build entry when Build is left by its on-screen Back (T113: no stale entry above Capture). */
+export function leaveBuildEntry(): void {
+  if (typeof window !== 'undefined' && window.history && window.history.state?.screen === 'build') {
+    armSuppression();
+    window.history.back();
+  }
+}
+
 /**
  * Reset module-internal state (useful for tests).
  */
@@ -226,6 +298,7 @@ export function _resetNavigationState(): void {
   explorePushed = false;
   savedPushed = false;
   correctPushed = false;
+  capturePushed = false;
   clearSuppression();
 }
 
@@ -241,5 +314,10 @@ export function createBrowserNavigation(): NavigationDriver {
     leaveCorrectEntry,
     onCorrectBack,
     replaceSavedEntry,
+    pushCaptureEntry,
+    leaveCaptureEntry,
+    onCaptureBack,
+    replaceSavedEntryWithExplore,
+    leaveBuildEntry,
   };
 }
