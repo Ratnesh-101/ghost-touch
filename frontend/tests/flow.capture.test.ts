@@ -361,6 +361,23 @@ describe('processImageFile', () => {
     });
     expect(outcome).toEqual({ kind: 'scene', response: raw });
   });
+
+  it('accepts an image/heic file, prepares it once, and uploads', async () => {
+    const { audio, say, controller } = setup();
+    const prepared = jpeg(500, 'image/jpeg');
+    const prepare = vi.fn().mockResolvedValue(prepared);
+    const request = vi.fn().mockResolvedValue(response);
+    const outcome = await processImageFile(jpeg(1000, 'image/heic'), {
+      audio,
+      say,
+      prepare,
+      request,
+      signal: controller.signal,
+    });
+    expect(outcome).toEqual({ kind: 'scene', response });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledWith(prepared, controller.signal);
+  });
 });
 
 describe('Explore announcements', () => {

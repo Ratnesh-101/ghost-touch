@@ -4,6 +4,7 @@ import {
   MAX_IMAGE_SIDE,
   MAX_UPLOAD_BYTES,
   computeTargetSize,
+  isHeicFile,
   validateImageFile,
 } from '../src/drivers/camera';
 
@@ -79,5 +80,35 @@ describe('validateImageFile', () => {
 
   it('rejects an empty file', () => {
     expect(validateImageFile({ type: 'image/png', size: 0 })).toBe('empty');
+  });
+
+  it('accepts HEIC and HEIF by MIME type', () => {
+    expect(validateImageFile({ type: 'image/heic', size: 1000 })).toBeNull();
+    expect(validateImageFile({ type: 'image/heif', size: 1000 })).toBeNull();
+  });
+
+  it('accepts .heic and .heif by filename when MIME is empty or generic', () => {
+    expect(validateImageFile({ type: '', name: 'IMG_0001.HEIC', size: 1000 })).toBeNull();
+    expect(validateImageFile({ type: 'application/octet-stream', name: 'a.heif', size: 1000 })).toBeNull();
+  });
+
+  it('enforces size limits on HEIC files', () => {
+    expect(validateImageFile({ type: 'image/heic', size: MAX_UPLOAD_BYTES + 1 })).toBe('size');
+    expect(validateImageFile({ type: 'image/heic', size: MAX_UPLOAD_BYTES + 1 }, MAX_CAMERA_BYTES)).toBeNull();
+  });
+});
+
+describe('isHeicFile', () => {
+  it('detects HEIC/HEIF by MIME type or fallback extension', () => {
+    expect(isHeicFile({ type: 'image/heic', size: 1000 })).toBe(true);
+    expect(isHeicFile({ type: 'image/heif', size: 1000 })).toBe(true);
+    expect(isHeicFile({ type: '', name: 'IMG_0001.HEIC', size: 1000 })).toBe(true);
+    expect(isHeicFile({ type: 'application/octet-stream', name: 'a.heif', size: 1000 })).toBe(true);
+  });
+
+  it('returns false for non-HEIC MIME types and non-HEIC filenames', () => {
+    expect(isHeicFile({ type: 'image/jpeg', name: 'x.heic', size: 1000 })).toBe(false);
+    expect(isHeicFile({ type: '', name: 'x.txt', size: 1000 })).toBe(false);
+    expect(isHeicFile({ type: '', size: 1000 })).toBe(false);
   });
 });

@@ -42,7 +42,8 @@ import { SpookyScene } from '../components/SpookyScene';
 import { StatusText } from '../components/StatusText';
 import type { DiagramScene } from '../core/scene';
 import type { Drivers, SpeechRateSetting } from '../drivers';
-import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_SIDE, prepareImage } from '../drivers/camera';
+import { ACCEPTED_IMAGE_TYPES, HEIC_IMAGE_TYPES, MAX_IMAGE_SIDE, prepareImage } from '../drivers/camera';
+import { setCaptureActive } from '../drivers/captureSession';
 import { defaultPdfLoader, renderFirstPage } from '../drivers/pdf';
 import { processImageFile, type FileSource } from '../flow/capture';
 import { mapRawReason, type RawReason } from '../flow/navigation';
@@ -130,6 +131,7 @@ export function Capture({
     fileEl?.addEventListener('cancel', handleCancel);
     // Leaving the screen cancels an upload and silences its progress tone.
     return () => {
+      setCaptureActive(false);
       hostFlows.capture.leave();
       controller.abort();
       photoEl?.removeEventListener('cancel', handleCancel);
@@ -163,11 +165,13 @@ export function Capture({
     if (busy || busyRef.current) say(t('capture.busy'));
     else {
       void warmBackend();
+      setCaptureActive(true);
       picker.current?.click();
     }
   };
 
   const handleCancel = (): void => {
+    setCaptureActive(false);
     busyRef.current = false;
     setBusy(false);
     const now = Date.now();
@@ -187,6 +191,7 @@ export function Capture({
     const file = input.files?.[0];
     input.value = ''; // lets the same file be chosen again
     if (file === undefined) {
+      setCaptureActive(false);
       handleCancel();
       return;
     }
@@ -214,6 +219,7 @@ export function Capture({
         return rendered;
       },
     });
+    setCaptureActive(false);
     if (signal.aborted) {
       busyRef.current = false;
       return;
@@ -403,7 +409,7 @@ export function Capture({
       <input
         ref={fileInput}
         type="file"
-        accept={`${ACCEPTED_IMAGE_TYPES.join(',')},application/pdf,.pdf`}
+        accept={`${[...ACCEPTED_IMAGE_TYPES, ...HEIC_IMAGE_TYPES].join(',')},.heic,.heif,application/pdf,.pdf`}
         hidden
         aria-label={t('capture.chooseImage')}
         onChange={(e) => void handleFile(e, 'file')}

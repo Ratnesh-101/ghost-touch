@@ -10,6 +10,8 @@
  */
 
 export const ACCEPTED_IMAGE_TYPES: readonly string[] = ['image/jpeg', 'image/png', 'image/webp'];
+/** iPhone and some Android cameras save HEIC/HEIF; converted to JPEG in the browser (T128). */
+export const HEIC_IMAGE_TYPES: readonly string[] = ['image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence'];
 /** Requirement 2.2: "Choose image" accepts files up to 10 MB. */
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 /**
@@ -39,6 +41,15 @@ export function isPdfFile(file: FileInfo): boolean {
   return false;
 }
 
+/** HEIC/HEIF by MIME type, or by .heic/.heif name when the MIME is empty or generic. */
+export function isHeicFile(file: FileInfo): boolean {
+  const type = file.type.toLowerCase();
+  if (HEIC_IMAGE_TYPES.includes(type)) return true;
+  if (type !== '' && type !== 'application/octet-stream') return false;
+  const name = typeof file.name === 'string' ? file.name.toLowerCase() : '';
+  return name.endsWith('.heic') || name.endsWith('.heif');
+}
+
 /** Returns why the file cannot be used, or null when it is fine. */
 export function validateImageFile(
   file: FileInfo,
@@ -51,7 +62,7 @@ export function validateImageFile(
     if (!allowPdf) return 'pdf';
     return file.size > maxBytes ? 'size' : null;
   }
-  if (!ACCEPTED_IMAGE_TYPES.includes(type)) return 'type';
+  if (!ACCEPTED_IMAGE_TYPES.includes(type) && !isHeicFile(file)) return 'type';
   if (file.size > maxBytes) return 'size';
   return null;
 }
@@ -140,7 +151,32 @@ function decodeWithImageElement(file: Blob): Promise<DecodedImage> {
   });
 }
 
+/** Decode HEIC with a lazily loaded libheif build (separate chunk, loaded only for HEIC files). */
+async function decodeHeic(file: Blob): Promise<DecodedImage> {
+  let bitmap: ImageBitmap;
+  try {
+    const { heicTo } = await import('heic-to/csp');
+    bitmap = await heicTo({ blob: file, type: 'bitmap' });
+  } catch {
+    throw new CameraError();
+  }
+  return {
+    source: bitmap,
+    width: bitmap.width,
+    height: bitmap.height,
+    release: () => bitmap.close(),
+  };
+}
+
 export async function decode(file: Blob): Promise<DecodedImage> {
+  const name = (file as Blob & { name?: unknown }).name;
+  if (isHeicFile({ type: file.type, size: file.size, name: typeof name === 'string' ? name : undefined })) {
+    try {
+      return await decodeWithBitmap(file); // Safari and future Chrome decode HEIC natively.
+    } catch {
+      return decodeHeic(file);
+    }
+  }
   if (typeof createImageBitmap === 'function') {
     try {
       return await decodeWithBitmap(file);
