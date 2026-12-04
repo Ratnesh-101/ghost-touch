@@ -85,9 +85,9 @@ describe('Stay on line wiring (Lane bu12 / Task T58b)', () => {
       expect(getStoredStickyLineSetting()).toBe(false);
     });
 
-    it('proposes STICKY_HOLD_MS as 200 ms and STICKY_RADIUS_PX as 24 px from core', () => {
-      expect(STICKY_HOLD_MS).toBe(200);
-      expect(STICKY_RADIUS_PX).toBe(24);
+    it('proposes STICKY_HOLD_MS as 60 ms and STICKY_RADIUS_PX as 32 px from core', () => {
+      expect(STICKY_HOLD_MS).toBe(60);
+      expect(STICKY_RADIUS_PX).toBe(32);
     });
   });
 
@@ -235,8 +235,8 @@ describe('Stay on line wiring (Lane bu12 / Task T58b)', () => {
       expect(stickyHold.lineTarget?.id).toBe('s2');
       expect(stickyHold.enterTime).toBe(100);
 
-      // Step 2: Finger holds on line until t=400 (300 ms held, >= STICKY_HOLD_MS 200)
-      // Finger drifts 18 px off line s2 to y=358 (normal line radius = 14 px, sticky radius = 24 px)
+      // Step 2: Finger holds on line until t=400 (300 ms held, >= STICKY_HOLD_MS 60)
+      // Finger drifts 18 px off line s2 to y=358 (normal line radius = 14 px, sticky radius = 32 px)
       const t2 = 400;
       const pt2 = { x: 200, y: 358 };
       const heldMs2 = getHeldMs(stickyHold, prevTarget, t2);
@@ -273,9 +273,9 @@ describe('Stay on line wiring (Lane bu12 / Task T58b)', () => {
         pattern: DEFAULT_HAPTICS.lineMs,
       });
 
-      // If finger drifts 30 px off (> 24 px sticky radius), sticky no longer holds
+      // If finger drifts 40 px off (> 32 px sticky radius), sticky no longer holds
       const t3 = 450;
-      const pt3 = { x: 200, y: 370 }; // 30 px off
+      const pt3 = { x: 200, y: 380 }; // 40 px off
       const heldMs3 = getHeldMs(stickyHold, prevTarget, t3);
       const r3 = processPointerMove(
         triangleScene,
@@ -445,7 +445,7 @@ describe('Stay on line wiring (Lane bu12 / Task T58b)', () => {
       );
       prevTarget = { kind: 'line', id: 's2', elementKind: 'segment' };
 
-      // 3. At t=550 (only 50 ms after re-touch, 50 < 200 STICKY_HOLD_MS), finger drifts 18 px off
+      // 3. At t=550 (only 50 ms after re-touch, 50 < 60 STICKY_HOLD_MS), finger drifts 18 px off
       const heldMs = getHeldMs(stickyHold, prevTarget, 550);
       expect(heldMs).toBe(50);
 
@@ -472,7 +472,7 @@ describe('Stay on line wiring (Lane bu12 / Task T58b)', () => {
         },
       );
 
-      // Not sticky yet because 50 ms < 200 ms!
+      // Not sticky yet because 50 ms < 60 ms!
       expect(r.target).toEqual({ kind: 'none' });
     });
 
