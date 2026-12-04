@@ -950,3 +950,11 @@ Hindi and Gujarati are plain and joke-free on purpose. Please check they read na
 | `intro.label` | Ghost Touch intro | घोस्ट टच परिचय | ગોસ્ટ ટચ પરિચય | | | | Lane T99a (Requirement 57); accessible label for intro section; machine-translated Hindi & Gujarati, native review pending |
 | `settings.replayIntro` | Replay intro | परिचय फिर से चलाएं | પરિચય ફરીથી ચલાવો | | | | Lane T99a (Requirement 57); Settings button to replay intro; machine-translated Hindi & Gujarati, native review pending |
 | `settings.replayIntro.hint` | Hear and feel the short introduction again. | संक्षिप्त परिचय फिर से सुनें और महसूस करें। | ટૂંકો પરિચય ફરીથી સાંભળો અને અનુભવો. | | | | Lane T99a (Requirement 57); hint under Replay intro button; machine-translated Hindi & Gujarati, native review pending |
+
+---
+
+## 35. Explore Home Logo (`T121`)
+
+| Key | English | Hindi | Gujarati | Hindi OK? | Gujarati OK? | Better wording | Notes |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
+| `explore.home` | Home: take a photo or try a sample | होम: फोटो लें या नमूना आज़माएं | હોમ: ફોટો લો અથવા નમૂનો અજમાવો | | | | T121; machine, needs review |
