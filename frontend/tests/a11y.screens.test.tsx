@@ -333,7 +333,7 @@ describe('Accessibility validation: all screens in en, hi, gu', () => {
         const result = validateScreenMarkup(html);
         expect(result.violations).toEqual([]);
         expect(result.h1Count).toBe(1);
-        expect(result.interactiveCount).toBe(7);
+        expect(result.interactiveCount).toBe(8);
       });
 
       it('Correct screen passes a11y DOM checks', () => {

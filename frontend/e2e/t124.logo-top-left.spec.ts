@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { t } from '../src/i18n';
 import { installPhoneSpies } from './support/phoneSpies';
 import { openSampleFromStart } from './support/hostProbe';
 
@@ -89,8 +90,10 @@ test.describe('T124: Brand logo at the top left on every screen', () => {
       const savedBox = await measureLogoAndCheckNoOverlap(page);
       near(savedBox);
 
-      // Back -> Capture -> Build form (the Saved logo is decorative: Back already goes to Capture)
-      await page.locator('.gt-topbar__back').click();
+      // Saved Home logo -> Capture -> Build form
+      const savedHomeBtn = page.getByRole('button', { name: t('explore.home') });
+      await expect(savedHomeBtn).toBeVisible();
+      await savedHomeBtn.click();
       await expect(page.locator('.gt-capture')).toBeVisible();
       await page.locator('.gt-capture__button--build').click();
       await expect(page.locator('.gt-build[data-mode="form"]')).toBeVisible();

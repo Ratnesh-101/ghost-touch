@@ -168,7 +168,7 @@ export function SavedDiagrams({
     <main className="gt-saved">
       <SpookyScene />
       <header className="gt-saved__header gt-topbar">
-        <HomeLogo />
+        <HomeLogo onHome={onBack} />
         <h1 className="gt-saved__heading" tabIndex={-1} ref={headingRef}>{t('saved.heading')}</h1>
         <AccessibleButton
           className="gt-saved__back gt-control gt-topbar__back"
