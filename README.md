@@ -221,6 +221,10 @@ Looking to make your first contribution? We actively welcome help with:
 
 The TalkBack guide started from an outside contribution (PR #36 by drv653); we adopted and corrected it in lane bu10.
 
+## Third-party code
+
+- **HEIC photos:** converted to JPEG in the browser with [heic-to](https://github.com/hoppergee/heic-to) 1.6.7, which wraps libheif and is licensed **LGPL-3.0** (not MIT). It is loaded only when a HEIC file is picked, from `node_modules`, unmodified. HEIC is not yet listed in Requirement 2.2 of the spec.
+
 ## License
 
 [MIT License](LICENSE)

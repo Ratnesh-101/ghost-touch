@@ -14,6 +14,7 @@
     "gen:types": "json2ts -i ../backend/scene.schema.json -o src/types/scene.gen.ts --no-additionalProperties"
   },
   "dependencies": {
+    "heic-to": "1.6.7",
     "lz-string": "^1.5.0",
     "pdfjs-dist": "^6.5.438",
     "qrcode": "^1.5.4",

@@ -173,7 +173,7 @@ describe('screen markup (server render)', () => {
     expect(html).not.toMatch(/<button[^>]*aria-hidden="true"/);
     expect(html).toContain('Take a photo.');
     expect(html).toContain('capture="environment"');
-    expect(html).toContain('accept="image/jpeg,image/png,image/webp,application/pdf,.pdf"');
+    expect(html).toContain('accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/heic-sequence,image/heif-sequence,.heic,.heif,application/pdf,.pdf"');
   });
 
   it('Capture turns the status into a live region only when the app cannot speak', () => {

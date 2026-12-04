@@ -125,6 +125,7 @@ const en: Record<string, string> = {
   'capture.errorPdfEmpty': 'That PDF has no pages. Please choose another diagram.',
   'capture.errorPdfTimeout': 'That PDF took too long to read. Try a screenshot of the page.',
   'capture.errorPdf': 'PDF files are not supported yet. Choose a screenshot or photo of the page instead.',
+  'capture.photoLost': 'The app restarted while the camera was open, so the photo was lost. Please try again, or use Choose image.',
   'explore.noVibration':
     'No vibration on this device. You will hear a buzz instead. Use Chrome on Android to feel it.',
   'explore.gestureHint': 'Drag one finger to feel the diagram.',
@@ -811,6 +812,7 @@ const hi: Record<string, string> = {
   'capture.errorPdfEmpty': 'उस पीडीएफ में कोई पृष्ठ नहीं है। कृपया दूसरा चित्र चुनें।',
   'capture.errorPdfTimeout': 'उस पीडीएफ को पढ़ने में बहुत समय लगा। पृष्ठ का स्क्रीनशॉट आज़माएं।',
   'capture.errorPdf': 'पीडीएफ फाइलें अभी समर्थित नहीं हैं। पृष्ठ का स्क्रीनशॉट या फोटो चुनें।',
+  'capture.photoLost': 'कैमरा खुला होने पर ऐप फिर से शुरू हो गया, इसलिए फ़ोटो खो गई। कृपया फिर से कोशिश करें, या छवि चुनें का उपयोग करें।',
   'explore.noVibration':
     'इस डिवाइस पर कंपन नहीं है। इसके बजाय आपको एक बज़ सुनाई देगा। इसे महसूस करने के लिए एंड्रॉइड पर क्रोम का उपयोग करें।',
   'explore.gestureHint': 'चित्र महसूस करने के लिए एक उंगली खींचें।',
@@ -1486,6 +1488,7 @@ const gu: Record<string, string> = {
   'capture.errorPdfEmpty': 'તે પીડીએફમાં કોઈ પાના નથી. કૃપા કરીને બીજી આકૃતિ પસંદ કરો.',
   'capture.errorPdfTimeout': 'તે પીડીએફ વાંચવામાં ઘણો સમય લાગ્યો. સ્ક્રીનશોટ અજમાવો.',
   'capture.errorPdf': 'પીડીએફ ફાઇલો હજી સપોર્ટેડ નથી. પાનાનો સ્ક્રીનશોટ અથવા ફોટો પસંદ કરો.',
+  'capture.photoLost': 'કેમેરા ખુલ્લો હતો ત્યારે એપ ફરી શરૂ થઈ, તેથી ફોટો ખોવાઈ ગયો. કૃપા કરીને ફરી પ્રયાસ કરો, અથવા ઇમેજ પસંદ કરો વાપરો.',
   'explore.noVibration':
     'આ ઉપકરણ પર વાઇબ્રેશન નથી. તેના બદલે તમને બઝ સંભળાશે. તેને અનુભવવા માટે Android પર Chrome વાપરો.',
   'explore.gestureHint': 'આકૃતિ અનુભવવા માટે એક આંગળી ખેંચો.',

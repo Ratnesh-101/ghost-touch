@@ -21,6 +21,8 @@ import {
 } from './core/savedDiagrams';
 import { saveDiagramWithEviction } from './flow/saved';
 import { createBrowserDrivers, renderSceneThumbnail, type Drivers } from './drivers';
+import { isCaptureActive, takeInterruptedCapture } from './drivers/captureSession';
+import { markIntroPlayedThisLaunch } from './drivers/intro';
 import {
   clearHash,
   DEBUG_HASH,
@@ -318,6 +320,10 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
         announced: resolution.errorMessage,
       };
     }
+    if (takeInterruptedCapture()) {
+      markIntroPlayedThisLaunch();
+      return { screen: 'capture', announced: t('capture.photoLost') };
+    }
     return { screen: 'start' };
   });
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
@@ -394,6 +400,25 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   // so we only need to speak for shareError here (the gate is a user-initiated flow anyway).
   useEffect(() => {
     const initView = viewRef.current;
+    if (initView.screen === 'capture') {
+      if (drivers.speech.canSpeak) {
+        drivers.speech.speak(initView.announced, LANG_BCP47[getLang()]);
+      }
+      if (typeof window !== 'undefined') {
+        const onFirstPointerDown = (): void => {
+          drivers.audio.unlock();
+          if (!coldLoadSpeechRef.current && drivers.speech.canSpeak) {
+            coldLoadSpeechRef.current = true;
+            drivers.speech.speak(initView.announced, LANG_BCP47[getLang()]);
+          }
+        };
+        window.addEventListener('pointerdown', onFirstPointerDown, { once: true, capture: true });
+        return () => {
+          window.removeEventListener('pointerdown', onFirstPointerDown, { capture: true });
+        };
+      }
+      return;
+    }
     if (initView.screen !== 'shareError') {
       // If we started on the teach hash but teacher tools are disabled, clear the stale hash
       // so the browser's back-button history is not polluted and the URL is clean.
@@ -412,14 +437,27 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
   useEffect(() => {
     const isSafeScreen = (screen: string): boolean => screen === 'start' || screen === 'capture';
 
+    // T127: never reload while a photo is being picked or uploaded, or while the page is hidden
+    // (camera app open). Poll each second until idle and visible, then reload.
+    const reloadWhenIdle = (): void => {
+      const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+      if (isCaptureActive() || hidden) {
+        reloadTimerRef.current = setTimeout(reloadWhenIdle, 1000);
+        return;
+      }
+      reloadTimerRef.current = null;
+      if (!isSafeScreen(viewRef.current.screen)) {
+        pendingUpdateRef.current = true;
+        return;
+      }
+      activeWatcher.reloadOnce('sw-update');
+    };
+
     if (isSafeScreen(view.screen)) {
       if (pendingUpdateRef.current && !reloadTimerRef.current) {
         pendingUpdateRef.current = false;
         drivers.speech.speak(t('app.updatedReloading'), LANG_BCP47[getLang()]);
-        reloadTimerRef.current = setTimeout(() => {
-          reloadTimerRef.current = null;
-          activeWatcher.reloadOnce('sw-update');
-        }, 2500);
+        reloadTimerRef.current = setTimeout(reloadWhenIdle, 2500);
       }
     } else {
       if (reloadTimerRef.current !== null) {
@@ -434,10 +472,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
       if (isSafeScreen(currentScreen)) {
         if (!reloadTimerRef.current) {
           drivers.speech.speak(t('app.updatedReloading'), LANG_BCP47[getLang()]);
-          reloadTimerRef.current = setTimeout(() => {
-            reloadTimerRef.current = null;
-            activeWatcher.reloadOnce('sw-update');
-          }, 2500);
+          reloadTimerRef.current = setTimeout(reloadWhenIdle, 2500);
         }
       } else {
         pendingUpdateRef.current = true;
