@@ -5244,3 +5244,8 @@ The owner states that they did the work in two 11 November commits themselves, o
 **Tools:** an Opus agent planned, Antigravity built, Claude Code reviewed and fixed a colour token, a style override, button sizes and one test. Not Kiro's work.
 **Why:** Android closed the page while the separate camera app was open. "Take photo" now opens a camera inside the page; if the camera is refused, the next tap uses the camera app as before. `VITE_FEATURE_CAMERA=0` turns it off.
 **Verified:** unit and browser tests, and a simulated camera in Chromium. Not yet tried on a phone.
+
+## 2026-12-05: Graph landmarks
+**Tools:** Claude Code, asked by the owner's planning agent to build it directly. Not Kiro's work.
+**What:** `frontend/src/core/landmarks.ts` (pure) finds a graph's peaks, troughs and x-axis crossings: centred smoothing, a 0.04 prominence threshold so small wiggles are ignored, a 0.02 dead band at the x-axis, split polylines joined, every landmark a real sample. No x-axis means crossings are unknown, never guessed. New commands "next/previous peak", "next/previous trough", "next/previous zero" and "how many peaks/troughs/zeros" (en, hi, gu; Hindi and Gujarati machine translated, rows added to `docs/user-test/translation-review.*`) in `guide/semantic.ts` and `flow/commands.ts`; with Guide on the existing Guide leads the finger. Ask now receives landmark counts and order as facts, with no values. No haptic values or vibration patterns changed.
+**Tests first:** `landmarks.test.ts` (sine gives 1 peak, 1 trough, 3 crossings; noise property; flat line; samples; ordering), `landmarks.commands.test.ts`, `landmarks.explore.test.tsx`, `landmarks.ask.test.ts`. Not yet tried on a phone.
