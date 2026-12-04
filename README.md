@@ -10,6 +10,25 @@
 
 Ghost Touch is a Frankenstein creature stitched from spare phone components: an inexpensive notification buzzer for tactile nerves, a vision LLM for eyes, and a Web Audio theremin synthesizer for voice. It turns photos, screenshots, or PDF pages of STEM diagrams into tactile graphics that blind and low-vision students explore by touch on an ordinary Android phone. Low-vision students use the same touch and sound; the screen has no large-print or contrast options yet. As students trace shapes on the screen, the phone vibrates along lines, pulses at corners, plays rising tones along curves, and answers spoken questions about the picture.
 
+## Built during STEM for Tomorrow (Dec 2026)
+
+Hackathon: "STEM for Tomorrow" on Devpost, deadline Dec 18 2026 11:59 PM PST [CHECK RULES]. Target track: Computer Science & AI, or Open Innovation [CHECK RULES].
+
+New on branch `stem-for-tomorrow` after commit `993f94f`:
+- **Graph landmarks** (`frontend/src/core/landmarks.ts`): finds every local peak, trough and x-axis crossing (zero) on a graph curve, not just the highest and lowest point.
+- **Commands:** "next peak", "previous peak", "next trough", "next zero", and "how many peaks / troughs / zeros", typed or by voice (English, Hindi and Gujarati; Hindi and Gujarati are machine translated).
+- **Guide** leads the finger to the chosen landmark (Guide must be on in Settings).
+- **Ask** receives landmark counts and left-to-right order (no numeric values). If a graph has no x-axis, zeros are reported as unknown.
+- **Verified only on a computer:** type check, 3777 unit tests passed (1 todo), production build, and 334 browser tests passed (2 skipped). **Not verified:** on a phone, real voice recognition, live Ask answers, or a real photographed graph.
+
+AI disclosure: most code in the project was written by AI tools (Kiro, Antigravity "agy" with Gemini models, and Claude Code with Claude models), directed and reviewed by the owner, Ratnesh Singh. The graph landmarks work was written by Claude (Opus) agents through Claude Code. Git author names do not show which tool wrote what. Full credits and licences: [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+
+## Pre-existing work (before Dec 5, 2026)
+
+Everything up to commit `993f94f` (made late on Dec 4 US Pacific time, just after midnight on Dec 5 in India) was built before this hackathon. It was also submitted to other hackathons: STEMergent and Kiroween 2026. The core app existed before this work: diagram upload and vision extraction with a Raw Mode fallback, touch haptics and tones, voice and typed Ask, and graph reading that found only the highest and lowest point of a curve. See [SUMMARY.md](SUMMARY.md) for the wider history.
+
+Third-party libraries, fonts, services and AI tools are listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+
 ## Try it
 
 ### Try it in 60 seconds
