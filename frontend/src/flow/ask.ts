@@ -109,12 +109,15 @@ export function askErrorMessage(
   error: unknown,
   flow: HostFlow = hostFlows.ask,
   isOffline: () => boolean = isNavigatorOffline,
+  opts?: { typed?: boolean },
 ): string {
+  const typed = Boolean(opts?.typed);
   const say = (key: string, jokeless = false): string => flow.errorLine(key, { jokeless });
+  const sayTyped = (key: string): string => (typed ? say(`${key}.typed`, true) : say(key));
   // A network-level failure is sk.errorOffline only when the device is really offline; when it
   // is online the server could not be reached (task 96).
   const sayNetwork = (): string =>
-    say(isOffline() ? 'ask.errorOffline' : 'ask.errorServerUnreachable');
+    isOffline() ? say('ask.errorOffline') : sayTyped('ask.errorServerUnreachable');
 
   if (error instanceof ListenError) {
     switch (error.reason) {
@@ -135,23 +138,23 @@ export function askErrorMessage(
   if (error instanceof AskRequestError) {
     switch (error.failure) {
       case 'timeout':
-        return say('ask.errorTimeout');
+        return sayTyped('ask.errorTimeout');
       case 'network':
         return sayNetwork();
       case 'busy':
-        return say('ask.errorBusy');
+        return sayTyped('ask.errorBusy');
       case 'bad-response':
-        return say('ask.errorBadResponse');
+        return sayTyped('ask.errorBadResponse');
       case 'http':
       default:
-        return say('ask.errorServer');
+        return sayTyped('ask.errorServer');
     }
   }
 
   if (error instanceof Error) {
     const msg = error.message.toLowerCase();
     if (msg.includes('timeout')) {
-      return say('ask.errorTimeout');
+      return sayTyped('ask.errorTimeout');
     }
     if (msg.includes('network') || msg.includes('offline') || msg.includes('fetch')) {
       return sayNetwork();

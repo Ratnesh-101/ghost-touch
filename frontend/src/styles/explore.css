@@ -72,6 +72,29 @@
   min-width: 0;
 }
 
+/* T111/T112: decorative brand mark tile in the top bar. Fixed px so it never outgrows the 48px toolbar row, even at 200% font. */
+.gt-explore__brand {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+}
+
+.gt-explore__brand-mark {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--gt-surface-card);
+  border: 1px solid var(--gt-green-dim);
+  margin-left: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--gt-green-glow));
+}
+
 .gt-explore__canvas-container,
 .gt-lab-specimen-table {
   position: relative;
@@ -224,6 +247,7 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
 
 .gt-explore__status-card,
 .gt-lab-status-card {
+  position: relative;
   background: var(--gt-surface-card, #12121b);
   border: 2px solid var(--gt-line, #39ff88);
   border-radius: var(--gt-radius-md, 12px);
@@ -328,6 +352,7 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
    ========================================================================== */
 
 .gt-explore__footer {
+  position: relative;
   width: 100%;
   margin-top: var(--gt-space-2xs, 4px);
   padding: 0;
@@ -499,8 +524,12 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
 }
 
 .gt-explore__ask-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
   min-height: 48px;
-  min-width: var(--gt-target, 48px);
+  font-size: 16px;
+  box-sizing: border-box;
   background: var(--gt-lab-charcoal, #080a09);
   border: 2px solid var(--gt-copper, var(--gt-border-subtle, #222232));
   color: var(--gt-text, #eafff5);
@@ -511,6 +540,144 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
   outline: 3px solid var(--gt-focus, #39ff88);
   outline-offset: 2px;
   box-shadow: 0 0 0 3px var(--gt-bg, #0b0e0c), 0 0 0 5px var(--gt-focus, #39ff88);
+}
+
+/* ==========================================================================
+   T112 USABILITY FIXES (A2, A4, A5)
+   ========================================================================== */
+
+.gt-explore .gt-explore__footer .gt-explore__ask-form {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  box-sizing: border-box;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--gt-space-xs, 8px);
+  background: var(--gt-bg);
+}
+
+.gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__send,
+.gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__ask-input,
+.gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__ask-close {
+  min-height: 48px;
+  height: 48px;
+  box-sizing: border-box;
+}
+
+.gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__send {
+  flex: 0 0 auto;
+}
+
+.gt-explore__ask-close {
+  min-height: 48px;
+  min-width: 48px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+}
+
+/* The covered Back leaves the a11y tree and hit-testing but keeps its layout box */
+.gt-explore__footer--typing .gt-explore__actions .gt-explore__back {
+  visibility: hidden;
+}
+
+.gt-explore__status-card--clipped {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gt-explore__status-card--clipped.gt-explore__status-card--help {
+  display: flex;
+  overflow: hidden;
+}
+
+.gt-explore__status-card--clipped .gt-explore__status {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gt-explore__status-card--clipped .gt-explore__status--help {
+  overflow: hidden;
+}
+
+.gt-explore__status-open {
+  position: static;
+  flex: 0 0 auto;
+  align-self: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  font-size: var(--gt-text-xs);
+  background: var(--gt-surface-card);
+  border: 1px solid var(--gt-line);
+  border-radius: var(--gt-radius-sm);
+  color: var(--gt-text);
+  z-index: 1;
+}
+
+.gt-explore__sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.gt-explore__sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--gt-bg);
+  opacity: 0.85;
+}
+
+.gt-explore__sheet-panel {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--gt-surface-card);
+  border: 2px solid var(--gt-line);
+  border-radius: var(--gt-radius-xl) var(--gt-radius-xl) 0 0;
+  padding: var(--gt-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gt-space-md);
+  box-sizing: border-box;
+}
+
+.gt-explore__sheet-title {
+  margin: 0;
+  font-size: var(--gt-text-lg);
+  color: var(--gt-line);
+}
+
+.gt-explore__sheet-text {
+  margin: 0;
+  font-size: var(--gt-text-base);
+  line-height: 1.5;
+  color: var(--gt-text);
+  outline: none;
+}
+
+.gt-explore__sheet-close {
+  width: 100%;
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.gt-explore .gt-explore__actions .gt-control:disabled:not([aria-pressed="true"]) {
+  color: var(--gt-text-muted);
+  background: repeating-linear-gradient(135deg, var(--gt-bg) 0 6px, var(--gt-border-subtle) 6px 8px);
+  border: 2px solid var(--gt-border-subtle);
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -1049,6 +1216,38 @@ html.gt-spooky .gt-explore .gt-explore__canvas-container {
     flex: 1 1 0;
     white-space: nowrap;
     box-sizing: border-box;
+  }
+
+  .gt-explore .gt-explore__footer--typing .gt-explore__actions {
+    visibility: hidden;
+  }
+
+  .gt-explore .gt-explore__footer .gt-explore__ask-form {
+    height: 48px;
+  }
+
+  .gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__send,
+  .gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__ask-input,
+  .gt-explore .gt-explore__footer .gt-explore__ask-form .gt-explore__ask-close {
+    min-height: 48px;
+    height: 48px;
+  }
+
+  .gt-explore .gt-explore__status-card--clipped {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gt-explore .gt-explore__status-card--clipped .gt-explore__status {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .gt-explore .gt-explore__status-open {
+    position: static;
+    flex: 0 0 auto;
+    align-self: center;
   }
 }
 

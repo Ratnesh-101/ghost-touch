@@ -27,22 +27,6 @@ export function SpookyExploreFrame(): JSX.Element | null {
       <span className="gt-spooky-frame__fog gt-spooky-frame__fog--bottom" />
 
       <svg
-        className="gt-spooky-frame__moon"
-        viewBox="0 0 160 160"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <circle cx="80" cy="80" r="76" fill="var(--gt-spooky-moon-halo)" />
-        <circle cx="80" cy="80" r="56" fill="var(--gt-spooky-moon-halo)" />
-        <circle cx="80" cy="80" r="42" fill="var(--gt-spooky-moon-disc)" />
-        <circle cx="66" cy="68" r="7" fill="var(--gt-spooky-moon-crater)" />
-        <circle cx="93" cy="76" r="5" fill="var(--gt-spooky-moon-crater)" />
-        <circle cx="76" cy="96" r="6" fill="var(--gt-spooky-moon-crater)" />
-      </svg>
-
-      <svg
         className="gt-spooky-frame__web"
         viewBox="0 0 120 120"
         fill="none"
