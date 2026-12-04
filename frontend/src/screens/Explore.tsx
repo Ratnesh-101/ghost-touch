@@ -7,11 +7,14 @@
  * Pure decisions live in `flow/explore.ts`, `flow/ask.ts`, and `flow/commands.ts`;
  * browser APIs live in `drivers/` (navigation history, canvas context & DOM events here).
  */
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type JSX, type MouseEvent, type PointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type JSX, type MouseEvent, type PointerEvent } from 'react';
 import { AccessibleButton } from '../components/AccessibleButton';
 import { Spark } from '../components/lab/Spark';
+import { Logo } from '../components/Logo';
 import { SettingsLauncher } from '../components/SettingsLauncher';
 import { SpookyExploreFrame } from '../components/SpookyExploreFrame';
+import { SpookyHostEyes } from '../components/SpookyHostEyes';
+import { StatusSheet } from '../components/StatusSheet';
 import { StatusText } from '../components/StatusText';
 import { VerifiedBanner } from '../components/VerifiedBanner';
 import {
@@ -64,6 +67,7 @@ function resolveWalkAnchor(scene: DiagramScene, anchor: WalkAnchor): ResolvedTar
   return null;
 }
 import {
+  CENTRE_RADIUS_PX,
   CENTRE_TICK_MS,
   checkBarRest,
   checkCentreTick,
@@ -83,6 +87,7 @@ import {
   getStoredStickyLineSetting,
   getHeldMs,
   getStoredSpeechDetailSetting,
+  holdStartWords,
   initialAxisState,
   initialCentreTickState,
   initialHeartbeatState,
@@ -704,6 +709,44 @@ export function Explore({
   const isHelpDisplayed =
     isHelpActive && statusMessage === helpTextRef.current && helpTextRef.current !== '';
 
+  const statusCardRef = useRef<HTMLDivElement | null>(null);
+  const statusOpenRef = useRef<HTMLButtonElement | null>(null);
+  const [statusClipped, setStatusClipped] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetText, setSheetText] = useState('');
+
+  useLayoutEffect(() => {
+    const measure = (): void => {
+      const card = statusCardRef.current;
+      const p = card?.querySelector('.gt-explore__status');
+      if (!card || !p) {
+        setStatusClipped(false);
+        return;
+      }
+      if (isHelpDisplayed) {
+        setStatusClipped(card.scrollHeight > card.clientHeight + 1);
+      } else {
+        setStatusClipped(p.scrollHeight > p.clientHeight + 1);
+      }
+    };
+    measure();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', measure);
+    }
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+    return () => {
+      cancelled = true;
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', measure);
+      }
+    };
+  }, [statusMessage, isHelpDisplayed]);
+
   useEffect(() => {
     if (isHelpActive && !isHelpDisplayed) {
       setIsHelpActive(false);
@@ -910,6 +953,16 @@ export function Explore({
   const focusAfterRender = (ref: { current: HTMLElement | null }): void => {
     setTimeout(() => ref.current?.focus(), 0);
   };
+  const focusStatusOpenOrCanvas = (): void => {
+    setTimeout(() => {
+      const btn = statusOpenRef.current;
+      if (btn && btn.isConnected) {
+        btn.focus();
+      } else {
+        canvasRef.current?.focus();
+      }
+    }, 0);
+  };
   // The typing box is disabled while busy, and a disabled input cannot take focus. The timeout
   // can fire before React commits isBusy = false, so focus is also retried after each render.
   const pendingInputFocusRef = useRef(false);
@@ -929,6 +982,11 @@ export function Explore({
     focusInputAfterAskRef.current = true;
     pendingInputFocusRef.current = true;
     setShowTextFallback(true);
+  };
+
+  const handleCloseTextBox = (): void => {
+    setShowTextFallback(false);
+    focusAfterRender(askButtonRef);
   };
 
   const sendProximityLift = (now = performance.now()): void => {
@@ -1530,6 +1588,7 @@ export function Explore({
             setOfferedTarget(outcome.target);
           }
           setQuestionText('');
+          setShowTextFallback(false);
           focusAfterRender(askButtonRef);
         } else {
           // Keep the typed question so it can be retried; return focus to the input.
@@ -1561,17 +1620,21 @@ export function Explore({
     ctx.fillStyle = '#0b0e0c';
     ctx.fillRect(0, 0, w, h);
 
-    // Faint cross at canvas centre for sighted observers
+    // Faint green dashed ring (CENTRE_RADIUS_PX) + 2px centre dot for sighted observers
     const cx = w / 2;
     const cy = h / 2;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.strokeStyle = 'rgba(57, 255, 136, 0.28)';
     ctx.lineWidth = 1;
+    if (typeof ctx.setLineDash === 'function') ctx.setLineDash([3, 4]);
     ctx.beginPath();
-    ctx.moveTo(cx - 16, cy);
-    ctx.lineTo(cx + 16, cy);
-    ctx.moveTo(cx, cy - 16);
-    ctx.lineTo(cx, cy + 16);
+    ctx.arc(cx, cy, CENTRE_RADIUS_PX, 0, Math.PI * 2);
     ctx.stroke();
+    if (typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(57, 255, 136, 0.28)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+    ctx.fill();
 
     // Glowing green lines (#39ff88, lineWidth 4, shadowBlur 12)
     ctx.strokeStyle = '#39ff88';
@@ -1651,6 +1714,53 @@ export function Explore({
         ctx.strokeRect(topLeft.x, topLeft.y, bw, bh);
       }
     }
+
+    // Visible labels on bar charts, polylines, and function_graph axes
+    const clampLabelX = (x: number): number => Math.max(4, Math.min(w - 4, x));
+    const clampLabelY = (y: number): number => Math.max(14, Math.min(h - 4, y));
+
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e8ffe8';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+
+    if (scene.bars) {
+      for (const b of scene.bars) {
+        const baseLeft = toScreen({ x: b.x0, y: b.y_base }, view);
+        const baseRight = toScreen({ x: b.x1, y: b.y_base }, view);
+        const topPos = toScreen({ x: b.x0, y: b.y_top }, view);
+        const cxBar = (baseLeft.x + baseRight.x) / 2;
+        if (b.label) {
+          ctx.fillText(b.label, clampLabelX(cxBar), clampLabelY(baseLeft.y + 18));
+        }
+        ctx.fillText(String(b.value), clampLabelX(cxBar), clampLabelY(topPos.y - 8));
+      }
+    }
+
+    if (scene.polylines) {
+      for (const poly of scene.polylines) {
+        if (poly.label && poly.points && poly.points.length > 0) {
+          const last = poly.points[poly.points.length - 1];
+          if (last) {
+            const sp = toScreen({ x: Number(last[0]), y: Number(last[1]) }, view);
+            ctx.fillText(poly.label, clampLabelX(sp.x), clampLabelY(sp.y - 8));
+          }
+        }
+      }
+    }
+
+    if (scene.kind === 'function_graph' && scene.axes) {
+      if (scene.axes.x_axis_y != null) {
+        const rightEnd = toScreen({ x: 1, y: scene.axes.x_axis_y }, view);
+        ctx.fillText('x', clampLabelX(rightEnd.x - 8), clampLabelY(rightEnd.y - 8));
+      }
+      if (scene.axes.y_axis_x != null) {
+        const topEnd = toScreen({ x: scene.axes.y_axis_x, y: 0 }, view);
+        ctx.fillText('y', clampLabelX(topEnd.x + 10), clampLabelY(topEnd.y + 14));
+      }
+    }
+
+    ctx.textAlign = 'start';
 
     // Vertex dots and labels
     ctx.shadowBlur = 0;
@@ -2483,8 +2593,6 @@ export function Explore({
     if (centreResult.tick) {
       drivers.haptics.vibrate(CENTRE_TICK_MS);
     }
-    // R3-01: Centre announcement merged into applyMoveResult instead of speaking directly
-    const centreAnnouncements = centreResult.speakCentre ? [t('explore.centre')] : [];
 
     // Process move pipeline at the touch point
     const moveResult = processPointerMove(
@@ -2509,6 +2617,22 @@ export function Explore({
       ...stepWalkTouch(moveResult.target, coords, view, now),
     ];
     checkLineDwell(moveResult.target, coords, now, lang);
+    // R3-01 + T114: centre words merged into applyMoveResult; on a corner or bar the name comes
+    // first and "Centre." is left out, and on a bar edge the bar's own sentence replaces it (Req 13.3).
+    const centreAnnouncements = holdStartWords(
+      scene,
+      moveResult.target,
+      centreResult.speakCentre ? [t('explore.centre')] : [],
+    );
+    if (
+      moveResult.target.kind === 'line' &&
+      moveResult.target.elementKind === 'bar-edge' &&
+      centreAnnouncements.length > 0 &&
+      centreAnnouncements[0] !== t('explore.centre')
+    ) {
+      // The bar was just named: the 800 ms line dwell must not say "Q2" again on this rest.
+      lineDwellRef.current = { ...lineDwellRef.current, spoken: true };
+    }
     applyMoveResult(moveResult, lang, centreAnnouncements, compassAnnouncements);
     stickyHoldRef.current = updateStickyHoldState(
       stickyHoldRef.current,
@@ -2942,6 +3066,10 @@ export function Explore({
             drivers={drivers}
             speak={(text) => drivers.speech.speak(text, LANG_BCP47[getLang()])}
           />
+          <span className="gt-explore__brand">
+            <Logo variant="mark" decorative height={48} className="gt-explore__brand-mark" />
+            <SpookyHostEyes />
+          </span>
         </div>
         <div className="gt-explore__title-row">
           <h1 className="gt-explore__title">{sceneName(scene)}</h1>
@@ -2969,7 +3097,8 @@ export function Explore({
       )}
 
       <div
-        className={`gt-explore__status-card gt-lab-status-card${isAlive ? ' gt-lab-status-card--alive' : ''}${isHelpDisplayed ? ' gt-explore__status-card--help gt-explore__status--help' : ''}`}
+        ref={statusCardRef}
+        className={`gt-explore__status-card gt-lab-status-card${isAlive ? ' gt-lab-status-card--alive' : ''}${isHelpDisplayed ? ' gt-explore__status-card--help gt-explore__status--help' : ''}${statusClipped ? ' gt-explore__status-card--clipped' : ''}`}
         tabIndex={isHelpDisplayed ? 0 : undefined}
       >
         <StatusText
@@ -2978,6 +3107,19 @@ export function Explore({
         >
           {statusMessage}
         </StatusText>
+        {statusClipped && (
+          <button
+            type="button"
+            ref={statusOpenRef}
+            className="gt-control gt-explore__status-open"
+            onClick={() => {
+              setSheetText(statusMessage);
+              setSheetOpen(true);
+            }}
+          >
+            {t('explore.readAll')}
+          </button>
+        )}
       </div>
 
       {!drivers.haptics.supported && (
@@ -3063,39 +3205,7 @@ export function Explore({
         </div>
       )}
 
-      {showTextFallback && (
-        <form
-          className="gt-explore__ask-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void handleTextSubmit();
-          }}
-        >
-          <label htmlFor="gt-ask-input" className="gt-visually-hidden">
-            {t('ask.placeholder')}
-          </label>
-          <input
-            id="gt-ask-input"
-            ref={textInputRef}
-            type="text"
-            className="gt-control gt-explore__ask-input"
-            placeholder={t('ask.placeholder')}
-            value={questionText}
-            onChange={(e) => setQuestionText(e.target.value)}
-            maxLength={500}
-            disabled={isBusy}
-          />
-          <AccessibleButton
-            type="submit"
-            className="gt-control gt-explore__send"
-            disabled={isBusy}
-          >
-            {t('ask.send')}
-          </AccessibleButton>
-        </form>
-      )}
-
-      <footer className="gt-explore__footer">
+      <footer className={`gt-explore__footer${showTextFallback ? ' gt-explore__footer--typing' : ''}`}>
         <div className="gt-explore__actions">
           {offeredTarget && isGuideActive() && (
             <AccessibleButton
@@ -3189,7 +3299,64 @@ export function Explore({
             {t('common.back')}
           </AccessibleButton>
         </div>
+        {showTextFallback && (
+          <form
+            className="gt-explore__ask-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleTextSubmit();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && !isBusy) {
+                e.preventDefault();
+                e.stopPropagation();
+                handleCloseTextBox();
+              }
+            }}
+          >
+            <label htmlFor="gt-ask-input" className="gt-visually-hidden">
+              {t('ask.placeholder')}
+            </label>
+            <input
+              id="gt-ask-input"
+              ref={textInputRef}
+              type="text"
+              className="gt-control gt-explore__ask-input"
+              placeholder={t('ask.placeholder')}
+              value={questionText}
+              onChange={(e) => setQuestionText(e.target.value)}
+              maxLength={500}
+              disabled={isBusy}
+            />
+            <AccessibleButton
+              type="submit"
+              className="gt-control gt-explore__send"
+              disabled={isBusy}
+            >
+              {t('ask.send')}
+            </AccessibleButton>
+            <AccessibleButton
+              type="button"
+              className="gt-control gt-explore__ask-close"
+              onClick={handleCloseTextBox}
+              disabled={isBusy}
+            >
+              {t('ask.closeBox')}
+            </AccessibleButton>
+          </form>
+        )}
       </footer>
+      {sheetOpen && (
+        <StatusSheet
+          text={sheetText}
+          title={t('explore.readAllTitle')}
+          closeLabel={t('explore.readAllClose')}
+          onClose={() => {
+            setSheetOpen(false);
+            focusStatusOpenOrCanvas();
+          }}
+        />
+      )}
     </main>
   );
 }
