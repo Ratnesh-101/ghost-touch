@@ -16,6 +16,7 @@ import {
   type GuideTarget,
 } from '../api/ask';
 import { warmBackend } from '../api/health';
+import { withLandmarkFacts } from '../core/landmarks';
 import type { DiagramScene } from '../core/scene';
 import { ListenError, type AudioDriver, type SpeechDriver } from '../drivers';
 import { getLang, LANG_BCP47, tables, t, type Lang } from '../i18n';
@@ -568,9 +569,11 @@ export class AskManager {
     const doRequest =
       deps.request ??
       ((sc, q, l, sig) => requestAsk(sc, q, l, { signal: sig, fetchImpl: deps.fetchImpl }));
+    // A graph's peaks, troughs and crossings go to Ask as facts (counts and order only).
+    const sent = withLandmarkFacts(scene);
 
     try {
-      return await doRequest(scene, question, lang, controller.signal);
+      return await doRequest(sent, question, lang, controller.signal);
     } catch (err: unknown) {
       if (
         controller.signal.aborted ||
@@ -582,7 +585,7 @@ export class AskManager {
       if (isBusyError(err)) {
         const waitSec = err.retryAfterSeconds ?? 3;
         await sleep(waitSec * 1000, controller.signal);
-        return await doRequest(scene, question, lang, controller.signal);
+        return await doRequest(sent, question, lang, controller.signal);
       }
 
       if (isTimeoutError(err) && !isNavigatorOffline()) {
@@ -596,7 +599,7 @@ export class AskManager {
         } catch {
           // non-fatal
         }
-        return await doRequest(scene, question, lang, controller.signal);
+        return await doRequest(sent, question, lang, controller.signal);
       }
 
       throw err;
