@@ -12,6 +12,8 @@
   background-color: var(--gt-charcoal, #0b0e0c);
   color: var(--gt-bone, #ded6c4);
   padding: var(--gt-space-md, 16px);
+  padding-top: max(var(--gt-space-sm, 12px), env(safe-area-inset-top, 0px));
+  padding-left: max(var(--gt-space-md, 16px), env(safe-area-inset-left, 0px));
   box-sizing: border-box;
 }
 
@@ -30,6 +32,8 @@
 }
 
 .gt-teach__title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;

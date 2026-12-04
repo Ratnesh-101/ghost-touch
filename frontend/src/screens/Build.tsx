@@ -47,7 +47,7 @@ import {
 } from '../flow/build';
 import { getLang, LANG_BCP47, t, tf } from '../i18n';
 import { BackChevron } from '../components/BackChevron';
-import { Logo } from '../components/Logo';
+import { HomeLogo } from '../components/HomeLogo';
 import { StatusText } from '../components/StatusText';
 import { copyToClipboard, getShareOrigin } from '../drivers/clipboard';
 import { encodeShare, shareUrl, ShareError, type ShareErrorCode } from '../share';
@@ -328,7 +328,7 @@ export function Build({
       ) : (
         <main className="gt-build__form">
           <header className="gt-build__header gt-topbar">
-            <Logo variant="mark" decorative height={32} className="gt-topbar__logo" />
+            <HomeLogo onHome={onBack} />
             <h1 className="gt-build__title gt-topbar__title" tabIndex={-1} ref={headingRef}>{t('build.title')}</h1>
             <button
               type="button"

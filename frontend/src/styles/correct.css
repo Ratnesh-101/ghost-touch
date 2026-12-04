@@ -20,7 +20,7 @@
   color: var(--gt-text, #f0f6fc);
   box-sizing: border-box;
   padding: var(--gt-space-md, 16px);
-  padding-top: max(var(--gt-space-md, 16px), env(safe-area-inset-top, 0px));
+  padding-top: max(var(--gt-space-sm, 12px), env(safe-area-inset-top, 0px));
   padding-right: max(var(--gt-space-md, 16px), env(safe-area-inset-right, 0px));
   padding-bottom: max(var(--gt-space-md, 16px), env(safe-area-inset-bottom, 0px));
   padding-left: max(var(--gt-space-md, 16px), env(safe-area-inset-left, 0px));
@@ -32,6 +32,7 @@
 
 .gt-correct__header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: var(--gt-space-sm, 12px);
@@ -40,6 +41,8 @@
 }
 
 .gt-correct__title {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: var(--gt-text-xl, 1.25rem);
   font-family: inherit;
   font-weight: 700;

@@ -15,6 +15,7 @@ export interface NavigationDriver {
   onSavedBack(handler: () => void): () => void;
   pushCorrectEntry(): void;
   leaveCorrectEntry(): void;
+  leaveCorrectAndExploreEntries(): void;
   onCorrectBack(handler: () => void): () => void;
   replaceSavedEntry(): void;
   pushCaptureEntry(): void;
@@ -201,6 +202,18 @@ export function leaveCorrectEntry(): void {
   }
 }
 
+/** T124: Home from Correct pops both the correct and the explore entries with one suppressed popstate. */
+export function leaveCorrectAndExploreEntries(): void {
+  if (typeof window === 'undefined' || !window.history) return;
+  const wasPushed = correctPushed;
+  correctPushed = false;
+  explorePushed = false;
+  if (wasPushed && window.history.state?.screen === 'correct') {
+    armSuppression();
+    window.history.go(-2);
+  }
+}
+
 /**
  * Listens for back navigation away from Teacher Correct mode back to Explore
  * (system Back or TalkBack gesture).
@@ -327,6 +340,7 @@ export function createBrowserNavigation(): NavigationDriver {
     onSavedBack,
     pushCorrectEntry,
     leaveCorrectEntry,
+    leaveCorrectAndExploreEntries,
     onCorrectBack,
     replaceSavedEntry,
     pushCaptureEntry,

@@ -33,6 +33,7 @@ import {
 import {
   leaveBuildEntry,
   leaveCaptureEntry,
+  leaveCorrectAndExploreEntries,
   leaveCorrectEntry,
   leaveExploreAndBuildEntries,
   leaveExploreEntry,
@@ -920,6 +921,16 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
     });
   };
 
+  const handleCorrectHome = (): void => {
+    if (view.screen !== 'correct') return;
+    correctDirty.current = false;
+    leaveCorrectAndExploreEntries();
+    updatePhotoUrl(null);
+    const announced = t('host.capture.next');
+    drivers.speech.speak(announced, LANG_BCP47[currentLang]);
+    setView({ screen: 'capture', announced });
+  };
+
   const openSaved = (): void => {
     pushSavedEntry();
     // The Saved screen speaks its heading, next step and list as one utterance on load.
@@ -972,6 +983,16 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
       drivers.speech.speak(announced, LANG_BCP47[currentLang]);
       setView({ screen: 'capture', announced });
     }
+  };
+
+  const handleTeachHome = (): void => {
+    teachDirty.current = false;
+    lastProcessedHash.current = '';
+    clearHash();
+    leaveExploreEntry();
+    const announced = t('host.capture.next');
+    drivers.speech.speak(announced, LANG_BCP47[currentLang]);
+    setView({ screen: 'capture', announced });
   };
 
   // Every hook above runs on every render. Returning earlier crashed React (error #300) when
@@ -1044,6 +1065,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
           drivers={drivers}
           onSave={handleSaveCorrect}
           onCancel={handleCancelCorrect}
+          onHome={handleCorrectHome}
           onDirtyChange={(dirty) => {
             correctDirty.current = dirty;
           }}
@@ -1066,6 +1088,7 @@ export function App({ watcher, drivers: initialDrivers }: AppProps = {}): JSX.El
           currentExploreScene={lastExploreScene.current}
           drivers={drivers}
           onBack={handleTeachBack}
+          onHome={handleTeachHome}
           onDirtyChange={setTeachDirty}
         />
       );

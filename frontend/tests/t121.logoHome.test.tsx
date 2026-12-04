@@ -506,13 +506,13 @@ describe('T121: Explore logo goes Home', () => {
     }
   });
 
-  it('10. CSS: .gt-explore__brand is 48x48 with margin-left: auto; .gt-explore__home:focus-visible has outline; no hex', () => {
+  it('10. CSS: .gt-explore__brand is 48x48 with no margin-left; .gt-explore__home:focus-visible has outline; no hex', () => {
     const rules = parseCssRules(exploreCss);
     const brandRule = rules.find((r) => r.selectors.includes('.gt-explore__brand'));
     expect(brandRule).toBeDefined();
     expect(brandRule?.declarations['width']).toBe('48px');
     expect(brandRule?.declarations['height']).toBe('48px');
-    expect(brandRule?.declarations['margin-left']).toBe('auto');
+    expect(brandRule?.declarations['margin-left']).toBeUndefined();
 
     const focusRule = rules.find((r) => r.selectors.includes('.gt-explore__home:focus-visible'));
     expect(focusRule).toBeDefined();

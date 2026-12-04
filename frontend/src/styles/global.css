@@ -565,7 +565,7 @@ body {
   max-width: 520px;
   width: 100%;
   margin: 0 auto;
-  padding-top: max(var(--gt-space-xl), env(safe-area-inset-top, 0px));
+  padding-top: max(var(--gt-space-sm, 12px), env(safe-area-inset-top, 0px));
   padding-right: max(var(--gt-space-md), env(safe-area-inset-right, 0px));
   padding-bottom: max(var(--gt-space-3xl), env(safe-area-inset-bottom, 0px));
   padding-left: max(var(--gt-space-md), env(safe-area-inset-left, 0px));
@@ -599,6 +599,8 @@ body {
 
 .gt-capture__brand-logo {
   flex-shrink: 0;
+  /* T125: top of the row, so it lines up with the 48 px logo on Explore, Saved and Build. */
+  align-self: flex-start;
 }
 
 .gt-capture__brand-text {
@@ -1624,6 +1626,11 @@ body {
   .gt-capture {
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  /* T125: the column is 12 px here, the other screens 16 px; keep the logo at the same x. */
+  .gt-capture__brand-logo {
+    margin-left: 4px;
   }
 
   .gt-capture__samples-grid {

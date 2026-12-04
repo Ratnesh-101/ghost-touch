@@ -18,6 +18,7 @@ import {
   type ValidateResponse,
 } from '../api/validate';
 import { AccessibleButton } from '../components/AccessibleButton';
+import { HomeLogo } from '../components/HomeLogo';
 import { StatusText } from '../components/StatusText';
 import {
   applyEdit,
@@ -58,6 +59,7 @@ export interface CorrectProps {
   drivers: Drivers;
   onSave: (scene: DiagramScene, notice?: string) => void;
   onCancel: () => void;
+  onHome?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
 }
 
@@ -159,6 +161,7 @@ export function Correct({
   drivers,
   onSave,
   onCancel,
+  onHome,
   onDirtyChange,
 }: CorrectProps): JSX.Element {
   const [history, setHistory] = useState<HistoryState>(() => createHistory(scene));
@@ -663,6 +666,25 @@ export function Correct({
     });
   };
 
+  const handleHome = (): void => {
+    if (!onHome) return;
+    executeCorrectLeave(isDirty, {
+      speak,
+      confirm: (msg) =>
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm(msg)
+          : true,
+      sayAndStatus,
+      focusHeading: () => headingRef.current?.focus(),
+      onLeave: () => {
+        isMountedRef.current = false;
+        saveAbortControllerRef.current?.abort();
+        onDirtyChange?.(false);
+        onHome();
+      },
+    });
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLCanvasElement>): void => {
     if (e.key === 'Escape') {
       setSelection(null);
@@ -696,6 +718,7 @@ export function Correct({
   return (
     <main className="gt-correct">
       <header className="gt-correct__header">
+        <HomeLogo onHome={onHome ? handleHome : undefined} />
         <h1 className="gt-correct__title" tabIndex={-1} ref={headingRef}>
           {t('correct.title')}
         </h1>

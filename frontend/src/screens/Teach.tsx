@@ -24,6 +24,7 @@ import {
   type JSX,
 } from 'react';
 import { AccessibleButton } from '../components/AccessibleButton';
+import { HomeLogo } from '../components/HomeLogo';
 import { StatusText } from '../components/StatusText';
 import { TeachCanvas } from '../components/teach/TeachCanvas';
 import { VerifyForm } from '../components/teach/VerifyForm';
@@ -79,6 +80,7 @@ export interface TeachProps {
   currentExploreScene?: DiagramScene | null;
   drivers: Drivers;
   onBack: () => void;
+  onHome?: () => void;
   /** Told whenever the editor gains or loses unsaved changes, so Back can ask first. */
   onDirtyChange?: (dirty: boolean) => void;
 }
@@ -180,6 +182,7 @@ export function Teach({
   currentExploreScene,
   drivers,
   onBack,
+  onHome,
   onDirtyChange,
 }: TeachProps): JSX.Element {
   const activeLang = useSyncExternalStore(subscribeLang, getLang, getLang);
@@ -321,6 +324,23 @@ export function Teach({
       onBack: () => {
         onDirtyChange?.(false);
         onBack();
+      },
+    });
+  };
+
+  const handleHome = (): void => {
+    if (!onHome) return;
+    executeTeachBack(isDirty, {
+      speak,
+      confirm: (msg) =>
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm(msg)
+          : true,
+      sayAndStatus,
+      focusHeading: () => headingRef.current?.focus(),
+      onBack: () => {
+        onDirtyChange?.(false);
+        onHome();
       },
     });
   };
@@ -622,6 +642,7 @@ export function Teach({
     <main className="gt-teach">
       {/* Header */}
       <header className="gt-teach__header">
+        <HomeLogo onHome={onHome ? handleHome : undefined} />
         <h1 className="gt-teach__title" tabIndex={-1} ref={headingRef}>
           {t('teach.title')}
         </h1>

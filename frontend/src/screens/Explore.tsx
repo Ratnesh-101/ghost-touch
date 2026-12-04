@@ -3110,10 +3110,6 @@ export function Explore({
       <SpookyExploreFrame />
       <header className="gt-explore__header gt-lab-header">
         <div className="gt-toolbar">
-          <SettingsLauncher
-            drivers={drivers}
-            speak={(text) => drivers.speech.speak(text, LANG_BCP47[getLang()])}
-          />
           {onHome ? (
             <button
               type="button"
@@ -3131,6 +3127,10 @@ export function Explore({
               <SpookyHostEyes />
             </span>
           )}
+          <SettingsLauncher
+            drivers={drivers}
+            speak={(text) => drivers.speech.speak(text, LANG_BCP47[getLang()])}
+          />
         </div>
         <div className="gt-explore__title-row">
           <h1 className="gt-explore__title">{sceneName(scene)}</h1>
