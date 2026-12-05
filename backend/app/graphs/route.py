@@ -31,8 +31,9 @@ Return ONLY one JSON object, no prose, with exactly these keys:
 Rules:
 - "equation" is the main plotted curve as plain text in x, for example "sin(x)", "2*x^2 - 3",
   "e^(-x)" or "x^3 - x". Use only: x, numbers, + - * / ^, parentheses, pi, e and the functions
-  sin cos tan exp ln log sqrt abs. Take it ONLY from a label or legend printed in the image;
-  never guess one from the curve's shape. If none is printed, or the image is not a graph of
+  sin cos tan exp ln log sqrt abs. Take it from the label or legend if one is printed; otherwise
+  infer the simplest standard function that matches the curve (line, parabola, sine, cosine,
+  exponential...). If you cannot name a function with confidence, or the image is not a graph of
   a function y = f(x), set "equation" to null.
 - x_min, x_max, y_min, y_max are the numeric values at the LEFT, RIGHT, BOTTOM and TOP edges of the
   plotted area, estimated from the tick labels. Do not leave the labelled area out. A sine over one

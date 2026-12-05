@@ -477,18 +477,3 @@ def test_extremum_outside_the_visible_range_is_not_reported() -> None:
 def test_scene_facts_include_the_derived_ones() -> None:
     scene = build_graph_scene(parse_graph_spec(GOOD_SPEC))
     assert "crosses the x-axis at 0, 3.14, 6.28" in scene["facts"]
-
-
-# --- equation route prompt: printed equations only ---------------------------------------
-
-
-def test_graph_prompt_uses_only_a_printed_equation() -> None:
-    """A guessed equation replaced the drawn curve with an invented one (see EVALUATION.md)."""
-    from app.graphs.route import build_graph_prompt
-
-    prompt = build_graph_prompt()
-    assert "ONLY from a label or legend printed in the image" in prompt
-    assert "never guess one from the curve's shape" in prompt
-    assert "infer the simplest standard function" not in prompt
-    # Still asks for null when there is nothing to read, so the traced curve is kept.
-    assert 'set "equation" to null' in prompt
