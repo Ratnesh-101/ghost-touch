@@ -66,11 +66,11 @@ With no equation, the pipeline keeps the model's traced curve (`test_unreadable_
 
 ### Attempt to deploy it (5 December)
 
-The owner approved the change. It was committed as `da7e821` with a test (`test_graph_prompt_uses_only_a_printed_equation`); the full backend suite passed locally under Python 3.11 and GitHub CI passed on that commit. The rollback point was `27e5afc`.
+The owner approved the change. It was committed as `c4cff0c` with a test (`test_graph_prompt_uses_only_a_printed_equation`); the full backend suite passed locally under Python 3.11 and GitHub CI passed on that commit. The rollback point was `bdd57dc`.
 
-**It was never live.** `GET /api/v1/status` on the live backend reported commit `7eb5e7c` before the push and still after 25 minutes of polling. That commit is from before the history rewrite of 4 December, so Render seems to have stopped deploying from `main` (the T129 prompt change on `main` is not live either). With nothing deployed there was no "after" to measure, so the before/after table below has no after column filled, and the change was reverted on `main` (`269b6e9`) under the rule "keep only if clearly better".
+**It was never live.** `GET /api/v1/status` on the live backend reported commit `7eb5e7c` before the push and still after 25 minutes of polling. That commit is from before the history rewrite of 4 December, so Render seems to have stopped deploying from `main` (the T129 prompt change on `main` is not live either). With nothing deployed there was no "after" to measure, so the before/after table below has no after column filled, and the change was reverted on `main` (`b9690f1`) under the rule "keep only if clearly better".
 
-| Image | Before (live, 7eb5e7c) | After (da7e821) |
+| Image | Before (live, 7eb5e7c) | After (c4cff0c) |
 |---|---|---|
 | g1 sine, formula printed | 2/2/4 right, curve shifted | not measured: not deployed |
 | g2 damped, formula printed | 2/3/6 right | not measured |
@@ -82,7 +82,7 @@ The owner approved the change. It was committed as `da7e821` with a test (`test_
 | g8 no formula | 3/2/6 wrong, invented formula | not measured |
 | triangle, bar chart | not sent | not sent |
 
-New test images (each 1 degree more rotation, so they miss the cache), a triangle with side lengths and a bar chart are ready in the evaluation scratch folder; none were sent, because the live backend had not changed. **To finish:** the owner redeploys the Render service by hand from the latest `main` (check `/api/v1/status` shows the new commit), re-applies the change with `git revert 269b6e9`, redeploys, and reruns this test.
+New test images (each 1 degree more rotation, so they miss the cache), a triangle with side lengths and a bar chart are ready in the evaluation scratch folder; none were sent, because the live backend had not changed. **To finish:** the owner redeploys the Render service by hand from the latest `main` (check `/api/v1/status` shows the new commit), re-applies the change with `git revert b9690f1`, redeploys, and reruns this test.
 
 ## Limits
 

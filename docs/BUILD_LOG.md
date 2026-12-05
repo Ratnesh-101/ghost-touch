@@ -5261,4 +5261,8 @@ The owner states that they did the work in two 11 November commits themselves, o
 
 ## 2026-12-05: Equation-route prompt change tried and reverted
 **Tools:** Claude Code, with the owner's approval. Not Kiro's work.
-`GRAPH_PROMPT` changed to use only a printed equation (`da7e821`, new test in `backend/tests/test_graphs.py`); backend suite passed locally (Python 3.11 via uv) and CI passed. Render never deployed it: `/api/v1/status` stayed at `7eb5e7c` for 25+ minutes, so it could not be tested live and was reverted on `main` (`269b6e9`). Render needs a manual redeploy. Details: `docs/stem/EVALUATION.md`.
+`GRAPH_PROMPT` changed to use only a printed equation (`c4cff0c`, new test in `backend/tests/test_graphs.py`); backend suite passed locally (Python 3.11 via uv) and CI passed. Render never deployed it: `/api/v1/status` stayed at `7eb5e7c` for 25+ minutes, so it could not be tested live and was reverted on `main` (`b9690f1`). Render needs a manual redeploy. Details: `docs/stem/EVALUATION.md`.
+
+## 2026-12-05: Co-author lines removed; camera confirmed
+**Tools:** Claude Code, at the owner's request.
+Co-author trailers naming Claude were removed from 15 commit messages' range on `main` and `stem-for-tomorrow` and both were force-pushed; file contents did not change. AI use stays disclosed in README, `ACKNOWLEDGMENTS.md` and the Devpost draft. The owner confirmed on their phone that the in-app camera takes a photo without a restart. Render was found not to be deploying from `main` (it reports a commit from 18 November); the owner has to deploy it by hand.

@@ -41,7 +41,8 @@ Most code in this project was written by AI tools: Kiro, Antigravity (`agy`, wit
 
 ## Testing status
 - Verified on a computer: 3777 unit tests passed (1 todo) and 334 browser tests passed (2 skipped) on the latest local run; GitHub CI passed on the merge commit.
-- Not verified: on a phone, real voice recognition, live Ask answers, graph landmarks on a phone, or a real photographed graph.
+- Checked on the owner's phone: the in-app camera takes a photo without the app restarting (5 Dec).
+- Not verified: real voice recognition, graph landmarks on a phone, or a real photographed graph.
 
 ## Limitations
 - No blind or low-vision student has tried the app.

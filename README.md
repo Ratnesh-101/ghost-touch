@@ -20,14 +20,14 @@ New since commit `b46a823` (30 Nov 2026, 9:21 AM IST): 48 commits; 57 files chan
 - **Guide my finger on by default** (off only with `VITE_FEATURE_GUIDE=0`); typed guide commands work.
 - **Stay on line tuned:** hold 60 ms, reach 32 px.
 - **Spoken side lengths** written on a diagram.
-- **In-app camera:** the photo is taken inside the app so Android cannot close it. HEIC photos are accepted (`heic-to`, LGPL-3.0).
+- **In-app camera:** the photo is taken inside the app so Android cannot close it (confirmed on the owner's phone, 5 Dec). HEIC photos are accepted (`heic-to`, LGPL-3.0).
 - **Usability and navigation:** the logo at top left goes home, system Back works, shared header, Settings as a popup, a "Read all" sheet.
 - **Bar chart:** says the bar's label, not "Centre".
 - **Graph landmarks** (`frontend/src/core/landmarks.ts`): finds every local peak, trough and x-axis crossing (zero) on a graph curve, not just the highest and lowest point.
 - **Commands:** "next peak", "previous peak", "next trough", "next zero", and "how many peaks / troughs / zeros", typed or by voice (English, Hindi and Gujarati; Hindi and Gujarati are machine translated).
 - **Guide** leads the finger to the chosen landmark (Guide must be on in Settings).
 - **Ask** receives landmark counts and left-to-right order (no numeric values). If a graph has no x-axis, zeros are reported as unknown.
-- **Verified only on a computer:** 3777 unit tests passed (1 todo) and 334 browser tests passed (2 skipped) on the latest local run; GitHub CI passed on the merge commit. **Not verified:** on a phone, real voice recognition, live Ask answers, or a real photographed graph.
+- **Verified only on a computer:** 3777 unit tests passed (1 todo) and 334 browser tests passed (2 skipped) on the latest local run; GitHub CI passed on the merge commit. **Not verified (apart from the in-app camera):** on a phone, real voice recognition, live Ask answers, or a real photographed graph.
 
 AI disclosure: most code in the project was written by AI tools (Kiro, Antigravity "agy" with Gemini models, and Claude Code with Claude models), directed and reviewed by the owner, Ratnesh Singh. The graph landmarks work was written by Claude (Opus) agents through Claude Code. Git author names do not show which tool wrote what. Full credits and licences: [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
