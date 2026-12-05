@@ -5253,3 +5253,8 @@ The owner states that they did the work in two 11 November commits themselves, o
 ## 2026-12-05: STEM for Tomorrow, graph landmarks (branch stem-for-tomorrow)
 **Tools:** Opus agents audited, debated and judged three features (graph landmarks won) and built it; Antigravity stress-tested it and found four failures on rough curves; the Opus builder fixed them; Haiku drafted ACKNOWLEDGMENTS.md and the submission documents; Claude Code orchestrated and reviewed. Not Kiro's work.
 **Not verified:** on a phone, with a real photographed graph, with real voice recognition, or by a blind user. The hackathon's rules and start date were not verified.
+
+## 2026-12-05: Graph landmarks evaluated with the live backend
+**Tools:** Claude Code. Not Kiro's work.
+**What:** 8 synthetic textbook-style graphs, made to look like phone photos, sent to the live `/api/v1/scene` (14 requests); the real `findLandmarks` run on each returned scene. Counts right on 7 of 8 (one needed a second try after `provider_error`); the misses came from the backend equation route (`backend/app/graphs/`), which replaces the traced curve with one sampled from a printed or model-guessed formula and a model-read x range. No bug in `landmarks.ts`, no code changed. A change to `GRAPH_PROMPT` is proposed, not applied; the owner decides. Details: `docs/stem/EVALUATION.md`.
+**Not verified:** with real photos of textbooks.
