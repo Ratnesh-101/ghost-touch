@@ -47,7 +47,7 @@ Every function_graph scene except the line's second try came from the equation r
 
 **No bug was found in `landmarks.ts` or in the landmark commands.** On every returned polyline, the counts it gave matched what that polyline contains.
 
-## Proposed prompt change (not applied)
+## Proposed prompt change (tried, reverted, never live)
 
 A first draft proposed changing the `function_graph` line of `BASE_PROMPT_TEMPLATE` in `backend/app/vision/prompts.py`. **That would not help:** the traced curve it shapes is thrown away whenever the equation route returns an equation. The change belongs in `GRAPH_PROMPT` in `backend/app/graphs/route.py`. Smallest version, replace
 
@@ -63,6 +63,26 @@ with
 ```
 
 With no equation, the pipeline keeps the model's traced curve (`test_unreadable_equation_keeps_the_traced_polyline`). That fixes invented curves like g8, but unlabelled graphs then depend on tracing, which the equation route was added to avoid. It does not fix the wrong x range on g1, g6 and g7. **This is the owner's decision.** Retest with new images (results are cached by image hash) and on real photos before relying on it.
+
+### Attempt to deploy it (5 December)
+
+The owner approved the change. It was committed as `da7e821` with a test (`test_graph_prompt_uses_only_a_printed_equation`); the full backend suite passed locally under Python 3.11 and GitHub CI passed on that commit. The rollback point was `27e5afc`.
+
+**It was never live.** `GET /api/v1/status` on the live backend reported commit `7eb5e7c` before the push and still after 25 minutes of polling. That commit is from before the history rewrite of 4 December, so Render seems to have stopped deploying from `main` (the T129 prompt change on `main` is not live either). With nothing deployed there was no "after" to measure, so the before/after table below has no after column filled, and the change was reverted on `main` (`269b6e9`) under the rule "keep only if clearly better".
+
+| Image | Before (live, 7eb5e7c) | After (da7e821) |
+|---|---|---|
+| g1 sine, formula printed | 2/2/4 right, curve shifted | not measured: not deployed |
+| g2 damped, formula printed | 2/3/6 right | not measured |
+| g3 cubic, formula printed | 1/1/3 right | not measured |
+| g4 parabola, formula printed | 0/1/2 right | not measured |
+| g5 line, formula printed | Raw Mode, then 0/0/about 1 by luck | not measured |
+| g6 4 peaks, formula printed | 4/about 3/7 wrong | not measured |
+| g7 hand-drawn, formula printed | 2/1/3 right, clean formula curve | not measured |
+| g8 no formula | 3/2/6 wrong, invented formula | not measured |
+| triangle, bar chart | not sent | not sent |
+
+New test images (each 1 degree more rotation, so they miss the cache), a triangle with side lengths and a bar chart are ready in the evaluation scratch folder; none were sent, because the live backend had not changed. **To finish:** the owner redeploys the Render service by hand from the latest `main` (check `/api/v1/status` shows the new commit), re-applies the change with `git revert 269b6e9`, redeploys, and reruns this test.
 
 ## Limits
 

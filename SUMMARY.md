@@ -75,7 +75,7 @@ The Frankenstein idea: the buzzer is the creature's nerves, the vision AI its ey
 - Finds every peak, trough and x-axis crossing on a graph curve (before: only the highest and lowest point).
 - Commands, typed or spoken: next or previous peak, next trough, next zero, and how many peaks, troughs or zeros.
 - Guide leads the finger to the landmark. Ask receives the counts and left-to-right order, not numeric values.
-- Accuracy (owner-reported, synthetic images, not photos): counts right on 7 of 8; 4 of those 7 were luck, because the backend infers an equation rather than tracing the curve.
+- Accuracy (our test with the live backend, synthetic images, not photos): counts right on 7 of 8; 4 of those 7 were luck, because the backend infers an equation rather than tracing the curve. A fix was made but not deployed (Render still serves an old commit), so it was reverted.
 
 ## Where the work departs from Kiro's spec
 `.kiro/` was **not** updated. A judge who reads it could notice:

@@ -5258,3 +5258,7 @@ The owner states that they did the work in two 11 November commits themselves, o
 **Tools:** Claude Code. Not Kiro's work.
 **What:** 8 synthetic textbook-style graphs, made to look like phone photos, sent to the live `/api/v1/scene` (14 requests); the real `findLandmarks` run on each returned scene. Counts right on 7 of 8 (one needed a second try after `provider_error`); the misses came from the backend equation route (`backend/app/graphs/`), which replaces the traced curve with one sampled from a printed or model-guessed formula and a model-read x range. No bug in `landmarks.ts`, no code changed. A change to `GRAPH_PROMPT` is proposed, not applied; the owner decides. Details: `docs/stem/EVALUATION.md`.
 **Not verified:** with real photos of textbooks.
+
+## 2026-12-05: Equation-route prompt change tried and reverted
+**Tools:** Claude Code, with the owner's approval. Not Kiro's work.
+`GRAPH_PROMPT` changed to use only a printed equation (`da7e821`, new test in `backend/tests/test_graphs.py`); backend suite passed locally (Python 3.11 via uv) and CI passed. Render never deployed it: `/api/v1/status` stayed at `7eb5e7c` for 25+ minutes, so it could not be tested live and was reverted on `main` (`269b6e9`). Render needs a manual redeploy. Details: `docs/stem/EVALUATION.md`.
