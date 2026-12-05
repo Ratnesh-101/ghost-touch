@@ -14,7 +14,7 @@ Ghost Touch is a Frankenstein creature stitched from spare phone components: an 
 
 Hackathon: "STEM for Tomorrow" on Devpost, deadline Dec 18 2026 11:59 PM PST [CHECK RULES]. Target track: Computer Science & AI, or Open Innovation [CHECK RULES].
 
-New on branch `stem-for-tomorrow` after commit `993f94f`:
+New since commit `993f94f`:
 - **Graph landmarks** (`frontend/src/core/landmarks.ts`): finds every local peak, trough and x-axis crossing (zero) on a graph curve, not just the highest and lowest point.
 - **Commands:** "next peak", "previous peak", "next trough", "next zero", and "how many peaks / troughs / zeros", typed or by voice (English, Hindi and Gujarati; Hindi and Gujarati are machine translated).
 - **Guide** leads the finger to the chosen landmark (Guide must be on in Settings).

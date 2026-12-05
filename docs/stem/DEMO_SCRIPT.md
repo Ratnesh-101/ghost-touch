@@ -16,7 +16,7 @@ Only claims that are true are in this script. The graph landmarks feature was te
 - Say plainly: this is new work done for the hackathon, built on an app that already existed.
 
 ## 3. Live demo: graph landmarks (about 1:20 to 2:50)
-Exact phone steps (Chrome on Android). **The new feature is not on the main live site**: use the preview address Vercel creates for the `stem-for-tomorrow` branch (Vercel, Deployments), or merge the branch into `main` first. The backend's allowed origins may need that preview address for photo and Ask requests; the samples and typed commands work without it.
+Exact phone steps (Chrome on Android). Use the live app, https://ghost-touch-iota.vercel.app; close and reopen it once so the newest version is active.
 
 1. Open the app and tap **"Wake the creature"**.
 2. Open **Capture** and choose the **Sample: sine graph** (Sine wave) sample. It loads without a network call.
