@@ -63,4 +63,4 @@ Declared in `backend/pyproject.toml`. Pinned versions are from `backend/requirem
 
 - **Kiro** (IDE and CLI): wrote the spec (requirements, design properties, tasks), steering docs, hooks, most of the pure core and most property tests (`README.md`, `docs/BUILD_LOG.md`).
 - **Antigravity (`agy`)**: built the redesign, screens, browser drivers and backend vision pipeline, and some hooks (`README.md`, `docs/BUILD_LOG.md`). The Gemini model it used is not recorded in the repository.
-- **Claude Code** (Anthropic, Claude models): reviewed diffs, wrote briefs, supervised lanes, ran a Playwright review of its own tests, and kept the build log (`README.md`, `docs/BUILD_LOG.md`).
+- **Claude Code** (Anthropic, Claude models): reviewed diffs, wrote briefs, supervised lanes, ran a Playwright review of its own tests, and kept the build log (`README.md`, `docs/BUILD_LOG.md`). Graph landmarks (after 30 Nov 2026) was built by a Claude Opus agent, stress-tested by Antigravity, and reviewed by Claude Code (`docs/BUILD_LOG.md`).

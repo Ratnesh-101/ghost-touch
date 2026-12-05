@@ -10,22 +10,30 @@
 
 Ghost Touch is a Frankenstein creature stitched from spare phone components: an inexpensive notification buzzer for tactile nerves, a vision LLM for eyes, and a Web Audio theremin synthesizer for voice. It turns photos, screenshots, or PDF pages of STEM diagrams into tactile graphics that blind and low-vision students explore by touch on an ordinary Android phone. Low-vision students use the same touch and sound; the screen has no large-print or contrast options yet. As students trace shapes on the screen, the phone vibrates along lines, pulses at corners, plays rising tones along curves, and answers spoken questions about the picture.
 
-## Built during STEM for Tomorrow (Dec 2026)
+## Built during STEM for Tomorrow (30 Nov - 18 Dec 2026)
 
-Hackathon: "STEM for Tomorrow" on Devpost, deadline Dec 18 2026 11:59 PM PST [CHECK RULES]. Target track: Computer Science & AI, or Open Innovation [CHECK RULES].
+Hackathon: "STEM for Tomorrow" on Devpost. Track: Biology & Healthcare (accessibility). Submission window: 30 Nov 2026 10:30 AM IST to 19 Dec 2026 1:30 PM IST (18 Dec 11:59 PM PST).
 
-New since commit `993f94f`:
+New since commit `b46a823` (30 Nov 2026, 9:21 AM IST): 48 commits; 57 files changed in `frontend/src` and `backend/app` (+6,056 / -246 lines). Main additions:
+- **Spoken wake intro and creature visuals:** the intro speaks every line and plays on each app launch; the Ghost Host's eyes wake one at a time; floating ghost and Halloween layer. Turn off with `VITE_FEATURE_INTRO=0` or `VITE_FEATURE_SPOOKY=0`.
+- **Corner heartbeat on by default.**
+- **Guide my finger on by default** (off only with `VITE_FEATURE_GUIDE=0`); typed guide commands work.
+- **Stay on line tuned:** hold 60 ms, reach 32 px.
+- **Spoken side lengths** written on a diagram.
+- **In-app camera:** the photo is taken inside the app so Android cannot close it. HEIC photos are accepted (`heic-to`, LGPL-3.0).
+- **Usability and navigation:** the logo at top left goes home, system Back works, shared header, Settings as a popup, a "Read all" sheet.
+- **Bar chart:** says the bar's label, not "Centre".
 - **Graph landmarks** (`frontend/src/core/landmarks.ts`): finds every local peak, trough and x-axis crossing (zero) on a graph curve, not just the highest and lowest point.
 - **Commands:** "next peak", "previous peak", "next trough", "next zero", and "how many peaks / troughs / zeros", typed or by voice (English, Hindi and Gujarati; Hindi and Gujarati are machine translated).
 - **Guide** leads the finger to the chosen landmark (Guide must be on in Settings).
 - **Ask** receives landmark counts and left-to-right order (no numeric values). If a graph has no x-axis, zeros are reported as unknown.
-- **Verified only on a computer:** type check, 3777 unit tests passed (1 todo), production build, and 334 browser tests passed (2 skipped). **Not verified:** on a phone, real voice recognition, live Ask answers, or a real photographed graph.
+- **Verified only on a computer:** 3777 unit tests passed (1 todo) and 334 browser tests passed (2 skipped) on the latest local run; GitHub CI passed on the merge commit. **Not verified:** on a phone, real voice recognition, live Ask answers, or a real photographed graph.
 
 AI disclosure: most code in the project was written by AI tools (Kiro, Antigravity "agy" with Gemini models, and Claude Code with Claude models), directed and reviewed by the owner, Ratnesh Singh. The graph landmarks work was written by Claude (Opus) agents through Claude Code. Git author names do not show which tool wrote what. Full credits and licences: [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-## Pre-existing work (before Dec 5, 2026)
+## Pre-existing work (before 30 November 2026)
 
-Everything up to commit `993f94f` (made late on Dec 4 US Pacific time, just after midnight on Dec 5 in India) was built before this hackathon. It was also submitted to other hackathons: STEMergent and Kiroween 2026. The core app existed before this work: diagram upload and vision extraction with a Raw Mode fallback, touch haptics and tones, voice and typed Ask, and graph reading that found only the highest and lowest point of a curve. See [SUMMARY.md](SUMMARY.md) for the wider history.
+Everything up to and including commit `b46a823` (30 Nov 2026, 9:21 AM IST) was built before the STEM for Tomorrow window. It was also submitted to other hackathons: STEMergent and Kiroween 2026 (the Kiroween submission on 5 Dec includes much of the new work). The core app existed before this work: diagram upload and vision extraction with a Raw Mode fallback, touch haptics and tones, voice and typed Ask, and graph reading that found only the highest and lowest point of a curve. See [SUMMARY.md](SUMMARY.md) for the wider history.
 
 Third-party libraries, fonts, services and AI tools are listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
@@ -36,7 +44,7 @@ Third-party libraries, fonts, services and AI tools are listed in [ACKNOWLEDGMEN
 2. Pick the **Right triangle** sample diagram (loads instantly offline, no server needed).
 3. On an **Android phone in Chrome**, drag a finger along a line to feel continuous vibration, and feel a double pulse at corners.
 4. On a **laptop or iPhone** (no Vibration API), you will hear an audible buzz, see a pulse ring at the cursor, and hear: *"No vibration on this device. You will hear a buzz instead. Use Chrome on Android to feel it."*
-5. Try the **Sine wave** sample: pitch rises and falls continuously with curve height.
+5. Try the **Sine wave** sample: pitch rises and falls continuously with curve height. In Ask, type "how many peaks" or "next peak".
 6. Tap **Ask** and type *"How long is AC?"* (typed Ask is the reliable fallback if microphone is unavailable).
 7. If uploading your own textbook photo, note the Render backend free tier cold start: the first photo after idle can take about 30 s.
 
@@ -65,13 +73,13 @@ Haptic and auditory feedback is tuned to keep tactile sensations distinct:
 - **Ghost Hand, "Make my own graph":** A blind student plots her own graph on a fixed grid (x 0 to 6, y 0 to 8) with x and y sliders and a Pin button, joins the pins in order, feels the result in the unchanged Explore screen, and hands it in as a share link plus a plain list of points marked "not checked" (Requirement 52). Sliders under TalkBack and the share hand-in are untested on a phone; the live build must have `VITE_FEATURE_SHARE=1` for the link to open.
 - **Ghostwriter in Teach mode:** Sighted teachers can add points and join edges at `#/teach` with "Add point" and "Add edge" controls (minimum 48×48 CSS px touch targets, spoken confirmations, and spoken undo), capped at 300 points and 300 segments.
 - **Spec Ghost fact check:** A client-side geometric check (`frontend/src/core/verify.ts`) compares printed facts against diagram geometry. If facts contradict the drawing, it speaks a localized caveat ("Facts and drawing disagree on {name}. I can't tell which is right.", using localized angle naming such as "angle C", "कोण C", "ખૂણા C"). It stays silent when consistent or uncertain, and never claims "verified".
-- **Guide my finger (Off by default in Settings):** Guide and Share ship in the live app but stay off until the user turns them on in Settings; neither has been tested on a phone. When enabled, provides directional audio/haptic guidance toward diagram elements, peaks, or Ask targets (e.g. "take me to B", "find the peak", or Ask followed by "Guide me"). Pulses accelerate as the finger approaches, Web Audio pitch indicates vertical direction, and dynamic stereo pan guides horizontal position on headphones. Phone speakers receive spoken directional hints ("left", "up-right", "here"). Cancelable at any time by voice ("stop"), Back button, or a 20-second timeout, concluding with a distinct arrival buzz. (Requires `VITE_FEATURE_GUIDE=1` and Settings toggle).
-- **Teacher verify & share (Off by default in Settings):** Guide and Share ship in the live app but stay off until the user turns them on in Settings; neither has been tested on a phone. Sighted teachers can review, adjust, and stamp diagrams with their name and note at `#/teach`. Diagrams are compressed into URL fragment hashes (`#s=...`) using `lz-string` and shared via direct link or on-screen QR code. Students open shared diagrams offline via an accessible tap-to-open gate, greeted by an honest "Shared by [Name], not checked" banner and speech announcement with zero server round-trips. Names and titles are stripped of spoofed badges and checkmarks. (Requires `VITE_FEATURE_SHARE=1` and Settings toggle).
+- **Guide my finger (on by default; off in Settings or with `VITE_FEATURE_GUIDE=0`):** Not yet tested on a phone. Provides directional audio/haptic guidance toward diagram elements, peaks, or Ask targets (e.g. "take me to B", "find the peak", or Ask followed by "Guide me"). Pulses accelerate as the finger approaches, Web Audio pitch indicates vertical direction, and dynamic stereo pan guides horizontal position on headphones. Phone speakers receive spoken directional hints ("left", "up-right", "here"). Cancelable at any time by voice ("stop"), Back button, or a 20-second timeout, concluding with a distinct arrival buzz. (On unless `VITE_FEATURE_GUIDE=0`; Settings toggle.)
+- **Teacher verify & share (Off by default in Settings):** Not yet tested on a phone. Sighted teachers can review, adjust, and stamp diagrams with their name and note at `#/teach`. Diagrams are compressed into URL fragment hashes (`#s=...`) using `lz-string` and shared via direct link or on-screen QR code. Students open shared diagrams offline via an accessible tap-to-open gate, greeted by an honest "Shared by [Name], not checked" banner and speech announcement with zero server round-trips. Names and titles are stripped of spoofed badges and checkmarks. (Requires `VITE_FEATURE_SHARE=1` and Settings toggle).
   > **Note on verification:** Ghost Touch does not verify shared diagrams: a shared link is announced as "Shared by <name>, not checked". Shared links live in the URL fragment and never reach our server.
 
 Experimental, off by default or awaiting a phone test: highlight and outlines, Help button, Planchette, Ghost Hand, corner compass, where-am-I, near-line click, graph scan, stay on line, short speech detail, page-edge cue, settings presets. Their values are proposals, not tuned.
 
-On by default but awaiting a phone test: the corner heartbeat (on since 2026-12-02), the spoken wake intro (`VITE_FEATURE_INTRO=0` turns it off) and the Halloween layer (`VITE_FEATURE_SPOOKY=0` turns it off).
+On by default but awaiting a phone test: the corner heartbeat, the spoken wake intro (`VITE_FEATURE_INTRO=0` turns it off) and the Halloween layer (`VITE_FEATURE_SPOOKY=0` turns it off).
 
 Known limitation: A share link is capped at 12,000 characters and 200,000 decompressed characters. The decompressed cap is checked after decompression, so a crafted link can briefly use about 38 MB (about 10 ms on a laptop) before it is cleanly rejected with a too-large message. A bounded streaming decoder is planned (task 63.4, option c) and deferred until after the Kiroween submission. Teacher sharing is off by default (VITE_FEATURE_SHARE).
 
@@ -152,6 +160,8 @@ Ghost Touch was built collaboratively using three agent tools. Git log history s
 | **Antigravity** (agy) | Built the Frankenstein Laboratory redesign, screens, browser drivers, and backend vision pipeline; see [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `docs/BUILD_LOG.md`<br>`frontend/src/`<br>`backend/app/`<br>`docs/reports/` |
 | **Claude Code** (Anthropic) | Supervised development lanes, authored briefs, reviewed diffs, and gated integration; ran a four-agent feature tournament with Opus-model agents (their pitches, rebuttals and verdicts are in `docs/reports/idea-tournament/`; they are model agents, not users), and a Playwright review of its own tests; see [docs/KIRO_WRITEUP.md](docs/KIRO_WRITEUP.md). | `docs/briefs/`<br>`docs/reviews/`<br>`scripts/agy-run.sh` |
 
+Graph landmarks (after 30 Nov) was built by a Claude Opus agent, stress-tested by Antigravity, and reviewed by Claude Code (see `docs/BUILD_LOG.md`).
+
 ## Run it locally
 
 Run the idempotent setup script from the repository root:
@@ -183,12 +193,12 @@ uvicorn app.main:app --app-dir backend --reload --port 8000
 | `GEMINI_THINKING` | Backend | Thinking level budget (default: `minimal`) |
 | `ALLOWED_ORIGINS` | Backend | CORS allowed frontend URLs |
 | `VITE_API_URL` | Frontend | Backend API endpoint URL |
-| `VITE_FEATURE_GUIDE` | Frontend | Feature flag: "Guide my finger" (`1` = ON, unset = OFF; default OFF) |
+| `VITE_FEATURE_GUIDE` | Frontend | Feature flag: "Guide my finger" (ON by default; `0` = OFF) |
 | `VITE_FEATURE_SHARE` | Frontend | Feature flag: "Teacher verify & share" (`1` = ON, unset = OFF; default OFF) |
 
 ## Tests
 
-Current test suite status: On 2026-12-03 (at main 0f78a31): frontend tests 3,731 passed (plus 1 todo) in 301 files; backend tests 931 passed; Playwright 330 passed, 2 skipped, across two Galaxy phone viewports, with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,122, of which 134 carry the kiro: prefix.
+Latest local run: frontend unit tests 3,777 passed (plus 1 todo); Playwright 334 passed, 2 skipped, across two Galaxy phone viewports; GitHub CI passed on the merge commit; backend tests last recorded at 931 passed on 2026-12-03 (not re-run for this update); with emulated checks of the rows of docs/PHONE_TEST.md (see its results table); requirements 56 in `.kiro/specs/` (Requirement 57, the wake intro, is a Claude Code brief and not part of the Kiro spec); properties numbered to P208; tasks numbered to 97; commits 1,122, of which 134 carry the kiro: prefix.
 
 ```bash
 # Frontend: Vitest and fast-check property tests
@@ -206,12 +216,13 @@ backend/.venv/Scripts/python -m ruff format --check backend
 
 - **New features and the phone:** The highlight, outlines, Help button, Planchette and Ghost Hand were built on 2026-11-20 to 2026-11-22 on the owner's instruction to assume the teammate's phone pass would succeed. That pass has not been observed. Everything is covered by unit, property and Playwright tests (touch emulation in Chrome), and none of it has been felt, heard or used with TalkBack on a real phone. [docs/PHONE_TEST.md](docs/PHONE_TEST.md) has the steps. A teacher guide is in [docs/TEACHER_GUIDE.md](docs/TEACHER_GUIDE.md).
 - **Hardware testing status:** The installed app has been run on one phone (Samsung Galaxy S24+); that run found one layout bug and confirmed its fix. A full test pass has not been recorded yet. The vibration timings were tuned by hand on a OnePlus Nord CE6 in the prototype.
-- **Guide and Share:** Guide and Share ship in the live app but stay off until the user turns them on in Settings; neither has been tested on a phone. Ghost Touch does not verify shared diagrams. Shared links live in the URL fragment and never reach our server. Link content is announced as "Shared by <name>, not checked".
+- **Guide and Share:** Guide is on by default (off only with `VITE_FEATURE_GUIDE=0`); Share stays off until the user turns it on in Settings. Neither has been tested on a phone. Ghost Touch does not verify shared diagrams. Shared links live in the URL fragment and never reach our server. Link content is announced as "Shared by <name>, not checked".
 - **Security & bug audits ongoing (no "bug free" or "secure" claims):** Comprehensive audits are actively ongoing. Round 2 items CORE-09 (pointer capture) and NEEDS-KIRO-02 (tone sequencing) were resolved by Kiro in Round 3. Round-5 audit fixes hardened backend permits and MIME acceptance, IndexedDB atomic eviction and in-place diagram updates, share-name prefix sanitization, and accessible control labels. Kiro authored test-first property oracles P66–P78 for Round 5 invariants: passing in the repository are P71 (template replacer safety), P72 (saved diagram cap invariant), P73 (pinned diagram immunity), P75 (in-place save preservation), and P66–P70 (prefix sanitization resolved by agy lane q1). Remaining pending oracles from Kiro T38: P74 (non-atomic save path over-cap on delete failure; latent as shipped stores are atomic), P76 (in-place update taking pinned/createdAt from caller contract question), and P77/P78 (share honesty copy and legacy key cleanup).
 - **Spec Ghost status:** Spec Ghost (`frontend/src/core/verify.ts`) is a client-side geometric consistency check between printed facts and diagram drawings, wired into Explore and Ask by lane k1. Disputed angles are localized per language ("angle C" in English, "कोण C" in Hindi, "ખૂણા C" in Gujarati per Kiro Task 35). It never claims "verified", remains silent when uncertain, and parses facts on ~35% of sample and research scenes (21 of 60, measured on the sample set).
 - **Data privacy:** All image processing is stateless and in-memory. Diagrams are not stored; a large upload may pass through a temporary file that is deleted when the request ends. For detailed data flows, third-party AI provider disclosures, and local storage bounds, see [docs/PRIVACY.md](docs/PRIVACY.md).
 - **Machine-translated Hindi and Gujarati:** Interface text and speech synthesis support English, Hindi (`hi`), and Gujarati (`gu`); Hindi and Gujarati translations are machine-translated and have not yet been reviewed by native speakers.
 - **AI fallback to Raw Mode on free tier:** The Render backend free tier spins down on idle (~30 to 60s cold start). If upstream vision providers time out or encounter rate limits, the backend drops into OpenCV edge detection (Raw Mode) so students can still feel the outlines.
+- **Graph landmarks (computer only so far):** checked with synthetic images, not real photographs. On 8 synthetic graphs the counts were right on 7 of 8, but 4 of those 7 were luck: the backend computes the curve from an equation the model infers rather than tracing the curve in the picture. Counts are only as good as that inferred equation. Real voice recognition has not been tested.
 - **Android only:** The application targets Android Chrome because iOS Safari does not support the Web Vibration API.
 
 ## Deployment
