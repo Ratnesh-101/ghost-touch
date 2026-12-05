@@ -4,7 +4,7 @@ Date: 5 December 2026. Done by Claude Code. Not Kiro's work.
 
 **Question:** when a textbook-style graph is photographed and read by the live backend, are the peak, trough and zero (x-axis crossing) counts right?
 
-**Short answer:** on 7 of 8 synthetic graphs the counts matched. No miss was caused by `frontend/src/core/landmarks.ts`. But in 4 of those 7 matches the returned curve was not the drawn curve, and the count matched by luck. The cause is our backend's **equation route** (`backend/app/graphs/`): it asks the model for an equation and axis range, then replaces the traced curve with one sampled from that equation. When no formula is printed, its prompt tells the model to "infer the simplest standard function", so it invents one. So a matching count does not yet mean the app reads graphs correctly.
+**Short answer:** on 7 of 8 synthetic graphs the counts matched with the live backend. A change to stop guessing equations was tried live and made it worse (4 of 8), so it was reverted. No miss was caused by `frontend/src/core/landmarks.ts`. But in 4 of those 7 matches the returned curve was not the drawn curve, and the count matched by luck. The cause is our backend's **equation route** (`backend/app/graphs/`): it asks the model for an equation and axis range, then replaces the traced curve with one sampled from that equation. When no formula is printed, its prompt tells the model to "infer the simplest standard function", so it invents one. So a matching count does not yet mean the app reads graphs correctly.
 
 ## Method
 
@@ -47,7 +47,7 @@ Every function_graph scene except the line's second try came from the equation r
 
 **No bug was found in `landmarks.ts` or in the landmark commands.** On every returned polyline, the counts it gave matched what that polyline contains.
 
-## Proposed prompt change (tried, reverted, never live)
+## Prompt change tried live and reverted
 
 A first draft proposed changing the `function_graph` line of `BASE_PROMPT_TEMPLATE` in `backend/app/vision/prompts.py`. **That would not help:** the traced curve it shapes is thrown away whenever the equation route returns an equation. The change belongs in `GRAPH_PROMPT` in `backend/app/graphs/route.py`. Smallest version, replace
 
@@ -62,27 +62,28 @@ with
   never guess one from the curve's shape. If none is printed, or the image is not a graph of
 ```
 
-With no equation, the pipeline keeps the model's traced curve (`test_unreadable_equation_keeps_the_traced_polyline`). That fixes invented curves like g8, but unlabelled graphs then depend on tracing, which the equation route was added to avoid. It does not fix the wrong x range on g1, g6 and g7. **This is the owner's decision.** Retest with new images (results are cached by image hash) and on real photos before relying on it.
+With no equation, the pipeline keeps the model's traced curve (`test_unreadable_equation_keeps_the_traced_polyline`). That fixes invented curves like g8, but unlabelled graphs then depend on tracing, which the equation route was added to avoid. It does not fix the wrong x range on g1, g6 and g7. The owner approved trying it.
 
-### Attempt to deploy it (5 December)
+### Live before/after test (5 December)
 
-The owner approved the change. It was committed as `c4cff0c` with a test (`test_graph_prompt_uses_only_a_printed_equation`); the full backend suite passed locally under Python 3.11 and GitHub CI passed on that commit. The rollback point was `bdd57dc`.
+The change (`700f5fc`, with a test in `backend/tests/test_graphs.py`; backend suite and CI passed) was deployed by hand; `/api/v1/status` reported `700f5fc` before the test. Ten new images were sent: the same 8 graphs re-rendered 1 degree more rotated (so the cache could not answer), a right triangle labelled 3, 4 and 5 cm, and a bar chart (12, 7, 15, 9). "Before" is the first run on the old prompt; "after" is this run. One model answer per image each time, so some difference is run-to-run variation.
 
-**It was never live.** `GET /api/v1/status` on the live backend reported commit `7eb5e7c` before the push and still after 25 minutes of polling. That commit is from before the history rewrite of 4 December, so Render seems to have stopped deploying from `main` (the T129 prompt change on `main` is not live either). With nothing deployed there was no "after" to measure, so the before/after table below has no after column filled, and the change was reverted on `main` (`b9690f1`) under the rule "keep only if clearly better".
+| Image | Expected | Before | After | Route after |
+|---|---|---|---|---|
+| g1 sine, formula printed | 2/2/4 | 2/2/4 | 2/2/4 | equation |
+| g2 damped, formula printed (in t) | 2/3/6 | 2/3/6 | **2/2/4 wrong** | traced, 11 points |
+| g3 cubic, formula printed | 1/1/3 | 1/1/3 | 1/1/3 | equation |
+| g4 parabola, formula printed | 0/1/2 | 0/1/2 | 0/1/2 | equation |
+| g5 line, formula printed | 0/0/1 | Raw Mode, then 0/0/about 1 by luck | 0/0/1, axis now right | equation |
+| g6 4 peaks, formula printed | 4/4/8 | 4/about 3/7 wrong | 4/about 3/7 wrong | equation |
+| g7 hand-drawn, "Sketch of y = sin x" | 2/1/3 | 2/1/3 | **0/1/1 wrong** | traced, 22 points |
+| g8 no formula | 3/2/4 | 3/2/6 wrong | **1/1/3 wrong** (about) | traced, 16 points |
+| triangle 3-4-5 cm | A, B, C, 3 sides, lengths | not sent | A, B, C, 3 sides, AB = 3 cm, BC = 4 cm, AC = 5 cm, angle B = 90° | geometry |
+| bar chart 12/7/15/9 | 4 bars | not sent | Mon 12, Tue 7, **Wed 16**, Thu 9 | bar chart |
 
-| Image | Before (live, 7eb5e7c) | After (c4cff0c) |
-|---|---|---|
-| g1 sine, formula printed | 2/2/4 right, curve shifted | not measured: not deployed |
-| g2 damped, formula printed | 2/3/6 right | not measured |
-| g3 cubic, formula printed | 1/1/3 right | not measured |
-| g4 parabola, formula printed | 0/1/2 right | not measured |
-| g5 line, formula printed | Raw Mode, then 0/0/about 1 by luck | not measured |
-| g6 4 peaks, formula printed | 4/about 3/7 wrong | not measured |
-| g7 hand-drawn, formula printed | 2/1/3 right, clean formula curve | not measured |
-| g8 no formula | 3/2/6 wrong, invented formula | not measured |
-| triangle, bar chart | not sent | not sent |
+**Verdict: worse, reverted.** Graph counts right on 4 of 8 after, against 7 of 8 before (6 of 8 on first tries). Without a guessed equation the model's own traces had only 11 to 22 points, far below the 40 to 150 the prompt asks for, and lost peaks; g8 (the case the change was for) got no better. Two graphs with a printed formula (g2 written in t, g7 as "Sketch of …") also fell back to tracing. Geometry and bar reading were not affected by this change (it touches only the graph route); the bar Wed read 16 instead of 15 is a model misreading. The revert is `c370e542`. The equation route as it was, with an inferred equation, is again what `main` holds.
 
-New test images (each 1 degree more rotation, so they miss the cache), a triangle with side lengths and a bar chart are ready in the evaluation scratch folder; none were sent, because the live backend had not changed. **To finish:** the owner redeploys the Render service by hand from the latest `main` (check `/api/v1/status` shows the new commit), re-applies the change with `git revert b9690f1`, redeploys, and reruns this test.
+**Better next step (not done):** the trace itself is the weak part. Ideas for the owner: reject a traced function_graph with fewer than 40 points and retry, or keep the guessed equation but only when its curve stays close to the traced one.
 
 ## Limits
 

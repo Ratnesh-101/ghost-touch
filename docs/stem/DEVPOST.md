@@ -27,7 +27,7 @@ Ghost Touch is a web app (PWA) for Android Chrome. A student photographs a diagr
 - **Tests:** Vitest with fast-check (property tests), Playwright (browser tests), pytest.
 
 ## Graph landmark accuracy (evaluation)
-In our test on 8 synthetic graph images (not real photographs; details in `docs/stem/EVALUATION.md`): the landmark counts were right on 7 of 8. Four of those 7 were luck. The backend computes the curve from an equation the model infers rather than tracing the curve in the picture, so counts are only as good as that inferred equation. This is a real limitation. A fix (use an equation only when one is printed) passed our tests but could not be deployed, so it is not live.
+In our test on 8 synthetic graph images (not real photographs; details in `docs/stem/EVALUATION.md`): the landmark counts were right on 7 of 8. Four of those 7 were luck. The backend computes the curve from an equation the model infers rather than tracing the curve in the picture, so counts are only as good as that inferred equation. This is a real limitation. We tried using an equation only when one is printed; on the live backend it got 4 of 8 right instead of 7 of 8, because the model's own tracing is too coarse, so we kept the original.
 
 ## Technologies
 React 19, Vite 8, TypeScript, Vitest, fast-check, Playwright, vite-plugin-pwa, FastAPI, Pydantic, Python, OpenCV (headless), Google Gemini (vision), Web Speech API, Web Audio API, Vibration API. Deployed on Vercel (frontend) and Render (backend). Live app: https://ghost-touch-iota.vercel.app. Full list: `ACKNOWLEDGMENTS.md`.
